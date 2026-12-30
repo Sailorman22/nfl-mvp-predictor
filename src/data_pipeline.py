@@ -32,7 +32,7 @@ _OLD_DIVISIONS = {
 
 
 def load_data(live: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return season-level player stats and schedules, using local snapshots by default."""
+    """Return season stats and schedules. Report the actual source in players.attrs."""
     if live:
         try:
             import nflreadpy as nfl
@@ -40,14 +40,16 @@ def load_data(live: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
             seasons = list(SEASONS)
             players = nfl.load_player_stats(seasons, summary_level="reg").to_pandas()
             schedules = nfl.load_schedules(seasons).to_pandas()
+            if any(set(seasons) - set(frame.season) for frame in (players, schedules)):
+                raise ValueError("Incomplete season coverage from nflreadpy")
+            players.attrs["source"] = "live"
             return players, schedules
         except Exception as exc:
             warnings.warn(f"Live NFL data unavailable, using both snapshots: {exc}", stacklevel=2)
 
-    return (
-        pd.read_parquet(RAW_DIR / "player_stats_1999_2026.parquet"),
-        pd.read_parquet(RAW_DIR / "schedules_1999_2026.parquet"),
-    )
+    players = pd.read_parquet(RAW_DIR / "player_stats_1999_2026.parquet")
+    players.attrs["source"] = "live_snapshot"
+    return players, pd.read_parquet(RAW_DIR / "schedules_1999_2026.parquet")
 
 
 def _win_pct(margins):
