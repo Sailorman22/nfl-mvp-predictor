@@ -232,8 +232,11 @@ def build_candidates(players: pd.DataFrame, schedules: pd.DataFrame) -> pd.DataF
     # CPOE coverage begins in 2006. Earlier seasons have no CPOE signal.
     df["cpoe"] = df.passing_cpoe.where(df.position.eq("QB"), 0.0).fillna(0.0)
 
+    # Compare production with positional peers. Non-QBs have no CPOE signal,
+    # and only the aware model gets an explicit QB indicator.
+    df["peer_group"] = df.position.replace({"WR": "WR/TE", "TE": "WR/TE"})
     features = ["total_epa", "epa_per_play", "total_tds", "total_yards", "cpoe"]
-    groups = df.groupby("season")[features]
+    groups = df.groupby(["season", "peer_group"])[features]
     z = (df[features] - groups.transform("mean")) / groups.transform("std", ddof=0).replace(0, 1)
     df[["total_epa_z", "epa_per_play_z", "total_tds_z", "volume_z", "cpoe_z"]] = z
     return df
