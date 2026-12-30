@@ -1,0 +1,2722 @@
+{
+  "meta": {
+    "season": 2026,
+    "completed_week": 16,
+    "remaining_weeks": [
+      17,
+      18
+    ],
+    "generated_at_utc": "2026-12-30T09:49:45Z",
+    "model_name": "Regularized Logistic Regression (L2)",
+    "training_seasons": "1999-2025 (27 seasons)",
+    "data_sources": [
+      {
+        "name": "nflverse (nflreadpy)",
+        "status": "live_snapshot",
+        "pulled_at": "2026-12-30",
+        "note": "1999-2026 regular season stats and schedules through Week 16 (cached parquet snapshot of live data)."
+      },
+      {
+        "name": "Historical AP MVP Labels",
+        "status": "live_fallback",
+        "pulled_at": "2026-12-30",
+        "note": "Wikipedia AP MVP table (1999-2025). Pro-Football-Reference (PFR) returned HTTP 403."
+      },
+      {
+        "name": "Sportsbook & Market Odds",
+        "status": "live_snapshot",
+        "pulled_at": "2026-12-30T09:15:00Z",
+        "note": "Dec 30 odds from CypherOdds (Polymarket, Kalshi, FanDuel NJ, BetRivers NJ) and BettorEdge"
+      },
+      {
+        "name": "Week 17 News Headlines",
+        "status": "live_snapshot",
+        "pulled_at": "2026-12-30T09:15:00Z",
+        "note": "11 MVP articles. Narrative scoring uses neutral 0.5 (no scorer or saved scores)."
+      },
+      {
+        "name": "Week 17 X Posts",
+        "status": "live_snapshot",
+        "pulled_at": "2026-12-30T09:39:34.900Z",
+        "note": "249 posts from X API via connectors/x (search_posts_all, max 25 results/candidate, last 7 days)."
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "player_id": "00-0037834",
+      "position": "QB",
+      "team": "SF",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xs2fyj1sqdgwvt9ihbri",
+      "games": 14,
+      "team_record": "13-2",
+      "team_win_pct": 0.8666666666666667,
+      "playoff_seed": 1,
+      "mvp_prob": 0.3994299213744947,
+      "mvp_prob_position_blind": 0.41822145362814567,
+      "model_score": -0.7257254083505771,
+      "market_implied_prob": 0.69,
+      "market_odds_american": "-223",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Brock Purdy",
+      "stats": {
+        "passing_yards": 3682,
+        "passing_tds": 32,
+        "interceptions": 8,
+        "rushing_yards": 279,
+        "rushing_tds": 2,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "receptions": 0,
+        "scrimmage_yards": 279,
+        "total_tds": 34,
+        "total_epa": 133.75365002385172,
+        "epa_per_play": 0.26804338682134615,
+        "cpoe": 6.245321211991487
+      },
+      "historical_comps": [
+        {
+          "season": 2020,
+          "player": "Aaron Rodgers",
+          "position": "QB",
+          "team": "GB",
+          "label": "Aaron Rodgers 2020 (GB)",
+          "won_mvp": true,
+          "vote_share": 0.88,
+          "similarity": 0.4776375220345471
+        },
+        {
+          "season": 2009,
+          "player": "Peyton Manning",
+          "position": "QB",
+          "team": "IND",
+          "label": "Peyton Manning 2009 (IND)",
+          "won_mvp": true,
+          "vote_share": 0.79,
+          "similarity": 0.4497925262263898
+        },
+        {
+          "season": 2021,
+          "player": "Aaron Rodgers",
+          "position": "QB",
+          "team": "GB",
+          "label": "Aaron Rodgers 2021 (GB)",
+          "won_mvp": true,
+          "vote_share": 0.78,
+          "similarity": 0.4363241722336785
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs PHI",
+        "Week 18 @ ARI"
+      ]
+    },
+    {
+      "rank": 2,
+      "player_id": "00-0034857",
+      "position": "QB",
+      "team": "BUF",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ynrhq9iv30ysjpwmrfdv",
+      "games": 15,
+      "team_record": "13-2",
+      "team_win_pct": 0.8666666666666667,
+      "playoff_seed": 1,
+      "mvp_prob": 0.3068220113449019,
+      "mvp_prob_position_blind": 0.09831056841152398,
+      "model_score": -0.9894959304854059,
+      "market_implied_prob": 0.165,
+      "market_odds_american": "+525",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Josh Allen",
+      "stats": {
+        "passing_yards": 3668,
+        "passing_tds": 27,
+        "interceptions": 14,
+        "rushing_yards": 524,
+        "rushing_tds": 12,
+        "receiving_yards": 1,
+        "receiving_tds": 0,
+        "receptions": 1,
+        "scrimmage_yards": 525,
+        "total_tds": 39,
+        "total_epa": 117.11830506842685,
+        "epa_per_play": 0.19918079093269872,
+        "cpoe": 1.4852571322621289
+      },
+      "historical_comps": [
+        {
+          "season": 2015,
+          "player": "Cam Newton",
+          "position": "QB",
+          "team": "CAR",
+          "label": "Cam Newton 2015 (CAR)",
+          "won_mvp": true,
+          "vote_share": 0.96,
+          "similarity": 0.543823074771571
+        },
+        {
+          "season": 2010,
+          "player": "Tom Brady",
+          "position": "QB",
+          "team": "NE",
+          "label": "Tom Brady 2010 (NE)",
+          "won_mvp": true,
+          "vote_share": 1.0,
+          "similarity": 0.502018841891889
+        },
+        {
+          "season": 2024,
+          "player": "Josh Allen",
+          "position": "QB",
+          "team": "BUF",
+          "label": "Josh Allen 2024 (BUF)",
+          "won_mvp": true,
+          "vote_share": 0.55,
+          "similarity": 0.4748950472861425
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 @ MIA",
+        "Week 18 vs NYJ"
+      ]
+    },
+    {
+      "rank": 3,
+      "player_id": "00-0038543",
+      "position": "WR",
+      "team": "SEA",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yx1xjrupbqdknnjaq4a6",
+      "games": 15,
+      "team_record": "10-5",
+      "team_win_pct": 0.6666666666666666,
+      "playoff_seed": 7,
+      "mvp_prob": 0.09221118139541089,
+      "mvp_prob_position_blind": 0.17770984553945615,
+      "model_score": -2.191682345857556,
+      "market_implied_prob": 0.145,
+      "market_odds_american": "+590",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Jaxon Smith-Njigba",
+      "stats": {
+        "passing_yards": 14,
+        "passing_tds": 0,
+        "interceptions": 0,
+        "rushing_yards": 30,
+        "rushing_tds": 0,
+        "receiving_yards": 1734,
+        "receiving_tds": 16,
+        "receptions": 109,
+        "scrimmage_yards": 1764,
+        "total_tds": 16,
+        "total_epa": 92.95468583661453,
+        "epa_per_play": 0.6036018560819125,
+        "cpoe": 0.0
+      },
+      "historical_comps": [
+        {
+          "season": 2000,
+          "player": "Marshall Faulk",
+          "position": "RB",
+          "team": "LA",
+          "label": "Marshall Faulk 2000 (LA)",
+          "won_mvp": true,
+          "vote_share": 0.48,
+          "similarity": 0.3612108187300201
+        },
+        {
+          "season": 2012,
+          "player": "Adrian Peterson",
+          "position": "RB",
+          "team": "MIN",
+          "label": "Adrian Peterson 2012 (MIN)",
+          "won_mvp": true,
+          "vote_share": 0.61,
+          "similarity": 0.3052183871143476
+        },
+        {
+          "season": 2025,
+          "player": "Matthew Stafford",
+          "position": "QB",
+          "team": "LA",
+          "label": "Matthew Stafford 2025 (LA)",
+          "won_mvp": true,
+          "vote_share": 0.48,
+          "similarity": 0.29349130887391245
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 @ CAR",
+        "Week 18 @ LA"
+      ]
+    },
+    {
+      "rank": 4,
+      "player_id": "00-0036442",
+      "position": "QB",
+      "team": "CIN",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gnnvcgui1cijybukk2w7",
+      "games": 15,
+      "team_record": "10-5",
+      "team_win_pct": 0.6666666666666666,
+      "playoff_seed": 4,
+      "mvp_prob": 0.0730771330601673,
+      "mvp_prob_position_blind": 0.09444467249636777,
+      "model_score": -2.424248241752352,
+      "market_implied_prob": 0.013,
+      "market_odds_american": "+7500",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Joe Burrow",
+      "stats": {
+        "passing_yards": 4133,
+        "passing_tds": 36,
+        "interceptions": 8,
+        "rushing_yards": 146,
+        "rushing_tds": 5,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "receptions": 0,
+        "scrimmage_yards": 146,
+        "total_tds": 41,
+        "total_epa": 99.16778517749535,
+        "epa_per_play": 0.16283708567733227,
+        "cpoe": 7.048873896199154
+      },
+      "historical_comps": [
+        {
+          "season": 2016,
+          "player": "Matt Ryan",
+          "position": "QB",
+          "team": "ATL",
+          "label": "Matt Ryan 2016 (ATL)",
+          "won_mvp": true,
+          "vote_share": 0.5,
+          "similarity": 0.40912934138200774
+        },
+        {
+          "season": 2020,
+          "player": "Aaron Rodgers",
+          "position": "QB",
+          "team": "GB",
+          "label": "Aaron Rodgers 2020 (GB)",
+          "won_mvp": true,
+          "vote_share": 0.88,
+          "similarity": 0.35508974899318024
+        },
+        {
+          "season": 2021,
+          "player": "Aaron Rodgers",
+          "position": "QB",
+          "team": "GB",
+          "label": "Aaron Rodgers 2021 (GB)",
+          "won_mvp": true,
+          "vote_share": 0.78,
+          "similarity": 0.3476784941426
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs BAL",
+        "Week 18 vs CLE"
+      ]
+    },
+    {
+      "rank": 5,
+      "player_id": "00-0036555",
+      "position": "RB",
+      "team": "CAR",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/rzsvnt0pxsaize2ndhxm",
+      "games": 15,
+      "team_record": "9-6",
+      "team_win_pct": 0.6,
+      "playoff_seed": 3,
+      "mvp_prob": 0.02126940541770601,
+      "mvp_prob_position_blind": 0.054510349815664626,
+      "model_score": -3.6584940675483377,
+      "market_implied_prob": null,
+      "market_odds_american": null,
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Chuba Hubbard",
+      "stats": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions": 0,
+        "rushing_yards": 1478,
+        "rushing_tds": 18,
+        "receiving_yards": 354,
+        "receiving_tds": 2,
+        "receptions": 46,
+        "scrimmage_yards": 1832,
+        "total_tds": 20,
+        "total_epa": 47.12839414349753,
+        "epa_per_play": 0.1312768639094639,
+        "cpoe": 0.0
+      },
+      "historical_comps": [
+        {
+          "season": 2003,
+          "player": "Peyton Manning",
+          "position": "QB",
+          "team": "IND",
+          "label": "Peyton Manning 2003 (IND)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.5192022352045357
+        },
+        {
+          "season": 2002,
+          "player": "Rich Gannon",
+          "position": "QB",
+          "team": "LV",
+          "label": "Rich Gannon 2002 (LV)",
+          "won_mvp": true,
+          "vote_share": 0.4,
+          "similarity": 0.4411091317646988
+        },
+        {
+          "season": 2024,
+          "player": "Josh Allen",
+          "position": "QB",
+          "team": "BUF",
+          "label": "Josh Allen 2024 (BUF)",
+          "won_mvp": true,
+          "vote_share": 0.55,
+          "similarity": 0.43458216809558675
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs SEA",
+        "Week 18 vs ATL"
+      ]
+    },
+    {
+      "rank": 6,
+      "player_id": "00-0033280",
+      "position": "RB",
+      "team": "SF",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/st82s2ytyzanatcmkqck",
+      "games": 15,
+      "team_record": "13-2",
+      "team_win_pct": 0.8666666666666667,
+      "playoff_seed": 1,
+      "mvp_prob": 0.0191294788148408,
+      "mvp_prob_position_blind": 0.05190889398090421,
+      "model_score": -3.764533203644044,
+      "market_implied_prob": null,
+      "market_odds_american": null,
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Christian McCaffrey",
+      "stats": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions": 0,
+        "rushing_yards": 846,
+        "rushing_tds": 11,
+        "receiving_yards": 690,
+        "receiving_tds": 6,
+        "receptions": 67,
+        "scrimmage_yards": 1536,
+        "total_tds": 17,
+        "total_epa": 35.17523435653465,
+        "epa_per_play": 0.12562583698762375,
+        "cpoe": 0.0
+      },
+      "historical_comps": [
+        {
+          "season": 2024,
+          "player": "Josh Allen",
+          "position": "QB",
+          "team": "BUF",
+          "label": "Josh Allen 2024 (BUF)",
+          "won_mvp": true,
+          "vote_share": 0.55,
+          "similarity": 0.4902368207244793
+        },
+        {
+          "season": 2015,
+          "player": "Cam Newton",
+          "position": "QB",
+          "team": "CAR",
+          "label": "Cam Newton 2015 (CAR)",
+          "won_mvp": true,
+          "vote_share": 0.96,
+          "similarity": 0.4645442239101591
+        },
+        {
+          "season": 2003,
+          "player": "Peyton Manning",
+          "position": "QB",
+          "team": "IND",
+          "label": "Peyton Manning 2003 (IND)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.4132254815007228
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs PHI",
+        "Week 18 @ ARI"
+      ]
+    },
+    {
+      "rank": 7,
+      "player_id": "00-0039139",
+      "position": "RB",
+      "team": "DET",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cursejnmmp1i9hnxihkj",
+      "games": 14,
+      "team_record": "12-3",
+      "team_win_pct": 0.8,
+      "playoff_seed": 5,
+      "mvp_prob": 0.01872185541535511,
+      "mvp_prob_position_blind": 0.042523439775090405,
+      "model_score": -3.7860721621301083,
+      "market_implied_prob": 0.029,
+      "market_odds_american": "+3233",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Jahmyr Gibbs",
+      "stats": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions": 0,
+        "rushing_yards": 1564,
+        "rushing_tds": 20,
+        "receiving_yards": 571,
+        "receiving_tds": 3,
+        "receptions": 62,
+        "scrimmage_yards": 2135,
+        "total_tds": 23,
+        "total_epa": 28.373441652148436,
+        "epa_per_play": 0.07293943869446899,
+        "cpoe": 0.0
+      },
+      "historical_comps": [
+        {
+          "season": 2025,
+          "player": "Matthew Stafford",
+          "position": "QB",
+          "team": "LA",
+          "label": "Matthew Stafford 2025 (LA)",
+          "won_mvp": true,
+          "vote_share": 0.48,
+          "similarity": 0.4038622860018986
+        },
+        {
+          "season": 2012,
+          "player": "Adrian Peterson",
+          "position": "RB",
+          "team": "MIN",
+          "label": "Adrian Peterson 2012 (MIN)",
+          "won_mvp": true,
+          "vote_share": 0.61,
+          "similarity": 0.3975116864266702
+        },
+        {
+          "season": 2003,
+          "player": "Peyton Manning",
+          "position": "QB",
+          "team": "IND",
+          "label": "Peyton Manning 2003 (IND)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.3218780488590396
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 @ CHI",
+        "Week 18 @ GB"
+      ]
+    },
+    {
+      "rank": 8,
+      "player_id": "00-0033106",
+      "position": "QB",
+      "team": "DET",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kaicbot8qhzrvddilbtp",
+      "games": 15,
+      "team_record": "12-3",
+      "team_win_pct": 0.8,
+      "playoff_seed": 5,
+      "mvp_prob": 0.00971938315969861,
+      "mvp_prob_position_blind": 0.003326929936327036,
+      "model_score": -4.441641586813934,
+      "market_implied_prob": 0.01,
+      "market_odds_american": "+9900",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Jared Goff",
+      "stats": {
+        "passing_yards": 4015,
+        "passing_tds": 25,
+        "interceptions": 5,
+        "rushing_yards": 58,
+        "rushing_tds": 2,
+        "receiving_yards": 3,
+        "receiving_tds": 0,
+        "receptions": 0,
+        "scrimmage_yards": 61,
+        "total_tds": 27,
+        "total_epa": 74.55923646017425,
+        "epa_per_play": 0.13337967166399686,
+        "cpoe": 1.261752974241972
+      },
+      "historical_comps": [
+        {
+          "season": 2003,
+          "player": "Steve McNair",
+          "position": "QB",
+          "team": "TEN",
+          "label": "Steve McNair 2003 (TEN)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.35181294019281684
+        },
+        {
+          "season": 2003,
+          "player": "Peyton Manning",
+          "position": "QB",
+          "team": "IND",
+          "label": "Peyton Manning 2003 (IND)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.31574206406834
+        },
+        {
+          "season": 2023,
+          "player": "Lamar Jackson",
+          "position": "QB",
+          "team": "BAL",
+          "label": "Lamar Jackson 2023 (BAL)",
+          "won_mvp": true,
+          "vote_share": 0.98,
+          "similarity": 0.30671567092727126
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 @ CHI",
+        "Week 18 @ GB"
+      ]
+    },
+    {
+      "rank": 9,
+      "player_id": "00-0036971",
+      "position": "QB",
+      "team": "JAX",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/k9uzdernqkx7oquy7dkg",
+      "games": 14,
+      "team_record": "11-4",
+      "team_win_pct": 0.7333333333333333,
+      "playoff_seed": 3,
+      "mvp_prob": 0.009057340123385885,
+      "mvp_prob_position_blind": 0.0032500669241903226,
+      "model_score": -4.512188250000951,
+      "market_implied_prob": null,
+      "market_odds_american": null,
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Trevor Lawrence",
+      "stats": {
+        "passing_yards": 3308,
+        "passing_tds": 25,
+        "interceptions": 12,
+        "rushing_yards": 182,
+        "rushing_tds": 2,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "receptions": 0,
+        "scrimmage_yards": 182,
+        "total_tds": 27,
+        "total_epa": 70.39354953909148,
+        "epa_per_play": 0.1422091909880636,
+        "cpoe": 1.0728328235178108
+      },
+      "historical_comps": [
+        {
+          "season": 2003,
+          "player": "Steve McNair",
+          "position": "QB",
+          "team": "TEN",
+          "label": "Steve McNair 2003 (TEN)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.34129310328434836
+        },
+        {
+          "season": 2023,
+          "player": "Lamar Jackson",
+          "position": "QB",
+          "team": "BAL",
+          "label": "Lamar Jackson 2023 (BAL)",
+          "won_mvp": true,
+          "vote_share": 0.98,
+          "similarity": 0.3291368295052887
+        },
+        {
+          "season": 2015,
+          "player": "Cam Newton",
+          "position": "QB",
+          "team": "CAR",
+          "label": "Cam Newton 2015 (CAR)",
+          "won_mvp": true,
+          "vote_share": 0.96,
+          "similarity": 0.3049450937468717
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs WAS",
+        "Week 18 @ IND"
+      ]
+    },
+    {
+      "rank": 10,
+      "player_id": "00-0033077",
+      "position": "QB",
+      "team": "DAL",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yvscmqq1qki8zfsemmcd",
+      "games": 15,
+      "team_record": "5-10",
+      "team_win_pct": 0.3333333333333333,
+      "playoff_seed": 8,
+      "mvp_prob": 0.008706577513407698,
+      "mvp_prob_position_blind": 0.0027772578329751537,
+      "model_score": -4.551684966303052,
+      "market_implied_prob": 0.01,
+      "market_odds_american": "+9900",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Dak Prescott",
+      "stats": {
+        "passing_yards": 4001,
+        "passing_tds": 31,
+        "interceptions": 11,
+        "rushing_yards": 210,
+        "rushing_tds": 6,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "receptions": 0,
+        "scrimmage_yards": 210,
+        "total_tds": 37,
+        "total_epa": 104.84441693019242,
+        "epa_per_play": 0.1718760933281843,
+        "cpoe": 1.1350512193547706
+      },
+      "historical_comps": [
+        {
+          "season": 2012,
+          "player": "Adrian Peterson",
+          "position": "RB",
+          "team": "MIN",
+          "label": "Adrian Peterson 2012 (MIN)",
+          "won_mvp": true,
+          "vote_share": 0.61,
+          "similarity": 0.3019201614930853
+        },
+        {
+          "season": 2025,
+          "player": "Matthew Stafford",
+          "position": "QB",
+          "team": "LA",
+          "label": "Matthew Stafford 2025 (LA)",
+          "won_mvp": true,
+          "vote_share": 0.48,
+          "similarity": 0.2853533037043863
+        },
+        {
+          "season": 2003,
+          "player": "Steve McNair",
+          "position": "QB",
+          "team": "TEN",
+          "label": "Steve McNair 2003 (TEN)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.2663626246840089
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs NYG",
+        "Week 18 @ WAS"
+      ]
+    },
+    {
+      "rank": 11,
+      "player_id": "00-0036264",
+      "position": "QB",
+      "team": "GB",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/thz8stjkbjwddxqnozi5",
+      "games": 15,
+      "team_record": "8-7",
+      "team_win_pct": 0.5333333333333333,
+      "playoff_seed": 8,
+      "mvp_prob": 0.008138778000301562,
+      "mvp_prob_position_blind": 0.002293069390908576,
+      "model_score": -4.619123696404379,
+      "market_implied_prob": 0.01,
+      "market_odds_american": "+9900",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Jordan Love",
+      "stats": {
+        "passing_yards": 4147,
+        "passing_tds": 31,
+        "interceptions": 12,
+        "rushing_yards": 81,
+        "rushing_tds": 4,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "receptions": 0,
+        "scrimmage_yards": 81,
+        "total_tds": 35,
+        "total_epa": 85.6177730152182,
+        "epa_per_play": 0.14610541470173755,
+        "cpoe": 0.7357309184649575
+      },
+      "historical_comps": [
+        {
+          "season": 2012,
+          "player": "Adrian Peterson",
+          "position": "RB",
+          "team": "MIN",
+          "label": "Adrian Peterson 2012 (MIN)",
+          "won_mvp": true,
+          "vote_share": 0.61,
+          "similarity": 0.352865263791754
+        },
+        {
+          "season": 2025,
+          "player": "Matthew Stafford",
+          "position": "QB",
+          "team": "LA",
+          "label": "Matthew Stafford 2025 (LA)",
+          "won_mvp": true,
+          "vote_share": 0.48,
+          "similarity": 0.33065273608747237
+        },
+        {
+          "season": 2003,
+          "player": "Steve McNair",
+          "position": "QB",
+          "team": "TEN",
+          "label": "Steve McNair 2003 (TEN)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.3121805308143053
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs HOU",
+        "Week 18 vs DET"
+      ]
+    },
+    {
+      "rank": 12,
+      "player_id": "00-0039150",
+      "position": "QB",
+      "team": "CAR",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vcvhmxvxw2a3armle0af",
+      "games": 15,
+      "team_record": "9-6",
+      "team_win_pct": 0.6,
+      "playoff_seed": 3,
+      "mvp_prob": 0.00679361615046757,
+      "mvp_prob_position_blind": 0.0028740927787037317,
+      "model_score": -4.799780372505995,
+      "market_implied_prob": 0.01,
+      "market_odds_american": "+9900",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Bryce Young",
+      "stats": {
+        "passing_yards": 4034,
+        "passing_tds": 31,
+        "interceptions": 7,
+        "rushing_yards": 76,
+        "rushing_tds": 1,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "receptions": 0,
+        "scrimmage_yards": 76,
+        "total_tds": 32,
+        "total_epa": 56.33868600698362,
+        "epa_per_play": 0.09468686723862793,
+        "cpoe": 1.6834574949910626
+      },
+      "historical_comps": [
+        {
+          "season": 2023,
+          "player": "Lamar Jackson",
+          "position": "QB",
+          "team": "BAL",
+          "label": "Lamar Jackson 2023 (BAL)",
+          "won_mvp": true,
+          "vote_share": 0.98,
+          "similarity": 0.35459517225019405
+        },
+        {
+          "season": 2002,
+          "player": "Rich Gannon",
+          "position": "QB",
+          "team": "LV",
+          "label": "Rich Gannon 2002 (LV)",
+          "won_mvp": true,
+          "vote_share": 0.4,
+          "similarity": 0.3147617931243775
+        },
+        {
+          "season": 2025,
+          "player": "Matthew Stafford",
+          "position": "QB",
+          "team": "LA",
+          "label": "Matthew Stafford 2025 (LA)",
+          "won_mvp": true,
+          "vote_share": 0.48,
+          "similarity": 0.30129984099772666
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs SEA",
+        "Week 18 vs ATL"
+      ]
+    },
+    {
+      "rank": 13,
+      "player_id": "00-0037248",
+      "position": "RB",
+      "team": "BUF",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/anjbznqb9i21wzcgrtbs",
+      "games": 15,
+      "team_record": "13-2",
+      "team_win_pct": 0.8666666666666667,
+      "playoff_seed": 1,
+      "mvp_prob": 0.006627339221762469,
+      "mvp_prob_position_blind": 0.019230116036045533,
+      "model_score": -4.824560342708186,
+      "market_implied_prob": null,
+      "market_odds_american": null,
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "James Cook",
+      "stats": {
+        "passing_yards": 0,
+        "passing_tds": 0,
+        "interceptions": 0,
+        "rushing_yards": 1497,
+        "rushing_tds": 13,
+        "receiving_yards": 192,
+        "receiving_tds": 1,
+        "receptions": 24,
+        "scrimmage_yards": 1689,
+        "total_tds": 14,
+        "total_epa": 30.106613518925116,
+        "epa_per_play": 0.08933713210363536,
+        "cpoe": 0.0
+      },
+      "historical_comps": [
+        {
+          "season": 2002,
+          "player": "Rich Gannon",
+          "position": "QB",
+          "team": "LV",
+          "label": "Rich Gannon 2002 (LV)",
+          "won_mvp": true,
+          "vote_share": 0.4,
+          "similarity": 0.4081183341032857
+        },
+        {
+          "season": 2015,
+          "player": "Cam Newton",
+          "position": "QB",
+          "team": "CAR",
+          "label": "Cam Newton 2015 (CAR)",
+          "won_mvp": true,
+          "vote_share": 0.96,
+          "similarity": 0.39908008372419096
+        },
+        {
+          "season": 2003,
+          "player": "Peyton Manning",
+          "position": "QB",
+          "team": "IND",
+          "label": "Peyton Manning 2003 (IND)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.38547216079593555
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 @ MIA",
+        "Week 18 vs NYJ"
+      ]
+    },
+    {
+      "rank": 14,
+      "player_id": "00-0039918",
+      "position": "QB",
+      "team": "CHI",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/h4qs11kutwiw7whekmyt",
+      "games": 12,
+      "team_record": "12-3",
+      "team_win_pct": 0.8,
+      "playoff_seed": 2,
+      "mvp_prob": 0.003942658168973505,
+      "mvp_prob_position_blind": 0.003483220073905226,
+      "model_score": -5.343908584332551,
+      "market_implied_prob": 0.01,
+      "market_odds_american": "+9900",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Caleb Williams",
+      "stats": {
+        "passing_yards": 3039,
+        "passing_tds": 19,
+        "interceptions": 7,
+        "rushing_yards": 243,
+        "rushing_tds": 3,
+        "receiving_yards": 11,
+        "receiving_tds": 0,
+        "receptions": 1,
+        "scrimmage_yards": 254,
+        "total_tds": 22,
+        "total_epa": 49.497727918501226,
+        "epa_per_play": 0.10486806762394328,
+        "cpoe": 4.356746976687149
+      },
+      "historical_comps": [
+        {
+          "season": 2023,
+          "player": "Lamar Jackson",
+          "position": "QB",
+          "team": "BAL",
+          "label": "Lamar Jackson 2023 (BAL)",
+          "won_mvp": true,
+          "vote_share": 0.98,
+          "similarity": 0.39484730555970965
+        },
+        {
+          "season": 2021,
+          "player": "Aaron Rodgers",
+          "position": "QB",
+          "team": "GB",
+          "label": "Aaron Rodgers 2021 (GB)",
+          "won_mvp": true,
+          "vote_share": 0.78,
+          "similarity": 0.2973998938470069
+        },
+        {
+          "season": 2009,
+          "player": "Peyton Manning",
+          "position": "QB",
+          "team": "IND",
+          "label": "Peyton Manning 2009 (IND)",
+          "won_mvp": true,
+          "vote_share": 0.79,
+          "similarity": 0.2840730923407572
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs DET",
+        "Week 18 @ MIN"
+      ]
+    },
+    {
+      "rank": 15,
+      "player_id": "00-0033873",
+      "position": "QB",
+      "team": "KC",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wdckwtob1lybvkmxnf7p",
+      "games": 15,
+      "team_record": "10-5",
+      "team_win_pct": 0.6666666666666666,
+      "playoff_seed": 5,
+      "mvp_prob": 0.003394763751328083,
+      "mvp_prob_position_blind": 0.0009228801329429532,
+      "model_score": -5.493529570984517,
+      "market_implied_prob": 0.01,
+      "market_odds_american": "+9900",
+      "narrative_score": 0.5,
+      "narrative_summary": "",
+      "name": "Patrick Mahomes",
+      "stats": {
+        "passing_yards": 3746,
+        "passing_tds": 26,
+        "interceptions": 9,
+        "rushing_yards": 171,
+        "rushing_tds": 1,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "receptions": 0,
+        "scrimmage_yards": 171,
+        "total_tds": 27,
+        "total_epa": 57.01948662896091,
+        "epa_per_play": 0.10020999407550248,
+        "cpoe": -0.02779822961976614
+      },
+      "historical_comps": [
+        {
+          "season": 2003,
+          "player": "Steve McNair",
+          "position": "QB",
+          "team": "TEN",
+          "label": "Steve McNair 2003 (TEN)",
+          "won_mvp": true,
+          "vote_share": 0.32,
+          "similarity": 0.30473865428847485
+        },
+        {
+          "season": 2012,
+          "player": "Adrian Peterson",
+          "position": "RB",
+          "team": "MIN",
+          "label": "Adrian Peterson 2012 (MIN)",
+          "won_mvp": true,
+          "vote_share": 0.61,
+          "similarity": 0.28096589061456034
+        },
+        {
+          "season": 2025,
+          "player": "Matthew Stafford",
+          "position": "QB",
+          "team": "LA",
+          "label": "Matthew Stafford 2025 (LA)",
+          "won_mvp": true,
+          "vote_share": 0.48,
+          "similarity": 0.27531877855760534
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 @ LAC",
+        "Week 18 vs LV"
+      ]
+    }
+  ],
+  "jsn_path": {
+    "player_name": "Jaxon Smith-Njigba",
+    "team": "SEA",
+    "position": "WR",
+    "current_rank": 3,
+    "current_prob": 0.09221118139541089,
+    "current_prob_position_blind": 0.17770984553945615,
+    "current_stats": {
+      "receptions": 109,
+      "receiving_yards": 1734,
+      "receiving_tds": 16,
+      "team_wins": 10,
+      "team_losses": 5,
+      "playoff_seed": 7,
+      "receiving_epa": 91.77
+    },
+    "milestones": {
+      "yards_to_megatron_1964": 231,
+      "yards_to_2000": 266
+    },
+    "position_bias": {
+      "historical_wr_mvps": 0,
+      "historical_total_mvps_since_1957": 69,
+      "historical_qb_mvps_1999_2025": 24,
+      "historical_rb_mvps_1999_2025": 4,
+      "qb_coefficient": 1.110865997083094,
+      "wr_penalty_odds_ratio": 0.10145483053830587,
+      "explanation": "No WR won AP NFL MVP in the 69 seasons from 1957 through 2025. The training data includes 24 QB and 4 RB winners in 27 seasons, counting both 2003 co-winners. Holding other features fixed, a WR has 10.1% of a QB's fitted odds. This comparison uses the full change in the standardized QB indicator and applies to all non-QBs. The blind model is refitted without that indicator."
+    },
+    "feature_weights": [
+      {
+        "feature": "is_qb",
+        "label": "Quarterback Position",
+        "coefficient": 1.110865997083094
+      },
+      {
+        "feature": "team_win_pct",
+        "label": "Team Win Percentage",
+        "coefficient": 0.6213359373550383
+      },
+      {
+        "feature": "playoff_seed_inv",
+        "label": "Playoff Seed (inverted)",
+        "coefficient": 0.41547805186237774
+      },
+      {
+        "feature": "total_epa_z",
+        "label": "Total EPA (z-score)",
+        "coefficient": 0.690331079716064
+      },
+      {
+        "feature": "epa_per_play_z",
+        "label": "EPA per Play (z-score)",
+        "coefficient": 0.8141114946021427
+      },
+      {
+        "feature": "total_tds_z",
+        "label": "Total Touchdowns (z-score)",
+        "coefficient": 1.0162682488393384
+      },
+      {
+        "feature": "volume_z",
+        "label": "Total Yards (z-score)",
+        "coefficient": 0.2569663709444943
+      },
+      {
+        "feature": "cpoe_z",
+        "label": "Completion Percentage Over Expected (z-score)",
+        "coefficient": 0.016497589923195864
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "baseline_pace",
+        "name": "Current Pace",
+        "description": "JSN adds 231 yards and 2 TDs. SEA goes 1-1.",
+        "added_yards": 231,
+        "added_tds": 2,
+        "added_wins": 1,
+        "projected_seed": 7,
+        "narrative_bump": 0.05,
+        "purdy_stumble": false,
+        "projected_yards": 1965,
+        "projected_tds": 18,
+        "prob_position_aware": 0.08880031861293806,
+        "projected_rank_aware": 3,
+        "prob_position_blind": 0.17151715881008017,
+        "projected_rank_blind": 2
+      },
+      {
+        "id": "two_thousand",
+        "name": "Historic 2,000-Yard Club",
+        "description": "JSN adds 275 yards and 3 TDs. SEA goes 2-0.",
+        "added_yards": 275,
+        "added_tds": 3,
+        "added_wins": 2,
+        "projected_seed": 6,
+        "narrative_bump": 0.0,
+        "purdy_stumble": false,
+        "projected_yards": 2009,
+        "projected_tds": 19,
+        "prob_position_aware": 0.16015379443223118,
+        "projected_rank_aware": 3,
+        "prob_position_blind": 0.29002479598078085,
+        "projected_rank_blind": 2
+      },
+      {
+        "id": "nuclear_finish",
+        "name": "Nuclear Finish + SEA #1 Seed",
+        "description": "JSN adds 350 yards and 4 TDs. SEA goes 2-0. The No. 1 seed is a hypothetical override. SEA cannot catch SF.",
+        "added_yards": 350,
+        "added_tds": 4,
+        "added_wins": 2,
+        "projected_seed": 1,
+        "narrative_bump": 0.15,
+        "purdy_stumble": false,
+        "projected_yards": 2084,
+        "projected_tds": 20,
+        "prob_position_aware": 0.38682229069449164,
+        "projected_rank_aware": 1,
+        "prob_position_blind": 0.5599698875333129,
+        "projected_rank_blind": 1
+      },
+      {
+        "id": "nuclear_purdy_stumble",
+        "name": "Nuclear + Purdy Stumbles",
+        "description": "JSN adds 350 yards and 4 TDs. SEA goes 2-0. The No. 1 seed is a hypothetical override. SEA cannot catch SF. Purdy's model score drops by 1.1.",
+        "added_yards": 350,
+        "added_tds": 4,
+        "added_wins": 2,
+        "projected_seed": 1,
+        "narrative_bump": 0.15,
+        "purdy_stumble": true,
+        "projected_yards": 2084,
+        "projected_tds": 20,
+        "prob_position_aware": 0.44751289033694414,
+        "projected_rank_aware": 1,
+        "prob_position_blind": 0.6155580519323397,
+        "projected_rank_blind": 1
+      },
+      {
+        "id": "quiet_finish",
+        "name": "Quiet Finish",
+        "description": "JSN adds 140 yards and 1 TDs. SEA goes 1-1.",
+        "added_yards": 140,
+        "added_tds": 1,
+        "added_wins": 1,
+        "projected_seed": 7,
+        "narrative_bump": 0.0,
+        "purdy_stumble": false,
+        "projected_yards": 1874,
+        "projected_tds": 17,
+        "prob_position_aware": 0.05739224580454788,
+        "projected_rank_aware": 4,
+        "prob_position_blind": 0.11009080581593886,
+        "projected_rank_blind": 2
+      },
+      {
+        "id": "two_thousand_surge",
+        "name": "2,000 Yards + Purdy Stumbles + Narrative Surge",
+        "description": "JSN adds 275 yards and 3 TDs. SEA goes 2-0. Purdy's model score drops by 1.1.",
+        "added_yards": 275,
+        "added_tds": 3,
+        "added_wins": 2,
+        "projected_seed": 6,
+        "narrative_bump": 0.2,
+        "purdy_stumble": true,
+        "projected_yards": 2009,
+        "projected_tds": 19,
+        "prob_position_aware": 0.2029974443255613,
+        "projected_rank_aware": 3,
+        "prob_position_blind": 0.3639425842350514,
+        "projected_rank_blind": 1
+      }
+    ],
+    "interactive_model": {
+      "intercept": -9.051129063838015,
+      "feature_names": [
+        "is_qb",
+        "team_win_pct",
+        "playoff_seed_inv",
+        "total_epa_z",
+        "epa_per_play_z",
+        "total_tds_z",
+        "volume_z",
+        "cpoe_z"
+      ],
+      "coefficients": [
+        1.110865997083094,
+        0.6213359373550383,
+        0.41547805186237774,
+        0.690331079716064,
+        0.8141114946021427,
+        1.0162682488393384,
+        0.2569663709444943,
+        0.016497589923195864
+      ],
+      "feature_means": [
+        0.3804127883447997,
+        0.5145667686337991,
+        0.2640342255882523,
+        1.4737076166614786e-17,
+        6.110494995913448e-18,
+        -1.8151764546684066e-17,
+        5.0321723495757804e-17,
+        1.0783226463376671e-18
+      ],
+      "feature_stds": [
+        0.4854883096517715,
+        0.1893093206324209,
+        0.3534040272546594,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5303420091806231
+      ],
+      "position_blind": {
+        "intercept": -8.496509363525474,
+        "feature_names": [
+          "team_win_pct",
+          "playoff_seed_inv",
+          "total_epa_z",
+          "epa_per_play_z",
+          "total_tds_z",
+          "volume_z",
+          "cpoe_z"
+        ],
+        "coefficients": [
+          0.5514173762895366,
+          0.47094395531202843,
+          0.6420438229992174,
+          0.772848152181734,
+          0.9324566601096768,
+          0.22647007313311993,
+          0.4263692808640397
+        ],
+        "feature_means": [
+          0.5145667686337991,
+          0.2640342255882523,
+          1.4737076166614786e-17,
+          6.110494995913448e-18,
+          -1.8151764546684066e-17,
+          5.0321723495757804e-17,
+          1.0783226463376671e-18
+        ],
+        "feature_stds": [
+          0.1893093206324209,
+          0.3534040272546594,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.5303420091806231
+        ]
+      },
+      "jsn_base_features": {
+        "is_qb": 0.0,
+        "team_win_pct": 0.6666666666666666,
+        "playoff_seed_inv": 0.14285714285714285,
+        "total_epa_z": 2.9155027833761458,
+        "epa_per_play_z": 1.7330827862886056,
+        "total_tds_z": 3.085335420797801,
+        "volume_z": 3.167819322694887,
+        "cpoe_z": 0.0
+      },
+      "jsn_narrative_score": 0.5,
+      "jsn_market_prob": 0.145,
+      "narrative_weight": 0.15,
+      "market_weight": 0.15,
+      "slider_config": {
+        "pace_yards": 231,
+        "pace_tds": 2,
+        "current_wins": 10,
+        "current_losses": 5,
+        "games_played": 15,
+        "games_remaining": 2,
+        "base_receiving_yards": 1734,
+        "base_receiving_tds": 16,
+        "sensitivities": {
+          "total_epa_z_per_yard": 0.0025206403864725556,
+          "total_epa_z_per_td": 0.0,
+          "epa_per_play_z_per_yard": 0.0018999222115964696,
+          "total_tds_z_per_td": 0.3103202343380903,
+          "volume_z_per_yard": 0.004365847591260259
+        },
+        "seed_projection": {
+          "wins_0": 8,
+          "wins_1": 7,
+          "wins_2": 6
+        },
+        "milestone_narrative_bonus": {
+          "1965": 0.05,
+          "2000": 0.05
+        },
+        "purdy_stumble": {
+          "target": "Brock Purdy",
+          "logit_delta": -1.1
+        }
+      },
+      "other_candidates_logits_aware": [
+        {
+          "name": "Brock Purdy",
+          "logit": -0.7257254083505771,
+          "mvp_prob": 0.3994299213744947,
+          "narrative_score": 0.5,
+          "market_prob": 0.69
+        },
+        {
+          "name": "Josh Allen",
+          "logit": -0.9894959304854059,
+          "mvp_prob": 0.3068220113449019,
+          "narrative_score": 0.5,
+          "market_prob": 0.165
+        },
+        {
+          "name": "Joe Burrow",
+          "logit": -2.424248241752352,
+          "mvp_prob": 0.0730771330601673,
+          "narrative_score": 0.5,
+          "market_prob": 0.013
+        },
+        {
+          "name": "Chuba Hubbard",
+          "logit": -3.6584940675483377,
+          "mvp_prob": 0.02126940541770601,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Christian McCaffrey",
+          "logit": -3.764533203644044,
+          "mvp_prob": 0.0191294788148408,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jahmyr Gibbs",
+          "logit": -3.7860721621301083,
+          "mvp_prob": 0.01872185541535511,
+          "narrative_score": 0.5,
+          "market_prob": 0.029
+        },
+        {
+          "name": "Jared Goff",
+          "logit": -4.441641586813934,
+          "mvp_prob": 0.00971938315969861,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Trevor Lawrence",
+          "logit": -4.512188250000951,
+          "mvp_prob": 0.009057340123385885,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Dak Prescott",
+          "logit": -4.551684966303052,
+          "mvp_prob": 0.008706577513407698,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Jordan Love",
+          "logit": -4.619123696404379,
+          "mvp_prob": 0.008138778000301562,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Bryce Young",
+          "logit": -4.799780372505995,
+          "mvp_prob": 0.00679361615046757,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "James Cook",
+          "logit": -4.824560342708186,
+          "mvp_prob": 0.006627339221762469,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Caleb Williams",
+          "logit": -5.343908584332551,
+          "mvp_prob": 0.003942658168973505,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Patrick Mahomes",
+          "logit": -5.493529570984517,
+          "mvp_prob": 0.003394763751328083,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Kirk Cousins",
+          "logit": -5.593337750318197,
+          "mvp_prob": 0.0030722985414278654,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tee Higgins",
+          "logit": -6.109137080498737,
+          "mvp_prob": 0.0018342334610559202,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Kenneth Walker III",
+          "logit": -6.806173057369058,
+          "mvp_prob": 0.0009135571760471142,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Bo Nix",
+          "logit": -6.848308164894789,
+          "mvp_prob": 0.0008758640251210145,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Drake Maye",
+          "logit": -6.89502943217503,
+          "mvp_prob": 0.0008358837840635754,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "C.J. Stroud",
+          "logit": -6.908661958968763,
+          "mvp_prob": 0.0008245658969617242,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Rome Odunze",
+          "logit": -7.3112966331143605,
+          "mvp_prob": 0.0005512687215633108,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "D'Andre Swift",
+          "logit": -7.383014008706252,
+          "mvp_prob": 0.0005131175763692153,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Ja'Marr Chase",
+          "logit": -7.545190731572834,
+          "mvp_prob": 0.000436299218856131,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Christian Watson",
+          "logit": -7.724055672293223,
+          "mvp_prob": 0.00036484162270727466,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Amon-Ra St. Brown",
+          "logit": -7.731427190792115,
+          "mvp_prob": 0.0003621620742405857,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tetairoa McMillan",
+          "logit": -7.815035444527087,
+          "mvp_prob": 0.00033311360128084446,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Sam Darnold",
+          "logit": -8.036590848500378,
+          "mvp_prob": 0.0002669144440599819,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Blake Corum",
+          "logit": -8.106929574674368,
+          "mvp_prob": 0.0002487850937883516,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jameson Williams",
+          "logit": -8.221820780600925,
+          "mvp_prob": 0.00022178273704652552,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Matthew Stafford",
+          "logit": -8.37178268221639,
+          "mvp_prob": 0.0001908974435549963,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Khalil Shakir",
+          "logit": -8.536481267779076,
+          "mvp_prob": 0.00016190953503410232,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Bhayshul Tuten",
+          "logit": -8.776230211362,
+          "mvp_prob": 0.00012739453043006125,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Geno Smith",
+          "logit": -8.984827994428507,
+          "mvp_prob": 0.00010340889948488304,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jayden Daniels",
+          "logit": -9.25900259871794,
+          "mvp_prob": 7.861137606395727e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Javonte Williams",
+          "logit": -9.319026729194132,
+          "mvp_prob": 7.40316194735038e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Cam Ward",
+          "logit": -9.552823493484633,
+          "mvp_prob": 5.859770475624409e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Matthew Golden",
+          "logit": -9.673107230648558,
+          "mvp_prob": 5.195675773831024e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "J.J. McCarthy",
+          "logit": -9.775847808893444,
+          "mvp_prob": 4.688375369855138e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Bucky Irving",
+          "logit": -9.812960728720393,
+          "mvp_prob": 4.517565305992537e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tyler Shough",
+          "logit": -9.906230651399355,
+          "mvp_prob": 4.115265190649841e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jacoby Brissett",
+          "logit": -10.047525649040423,
+          "mvp_prob": 3.573009647979798e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Brock Bowers",
+          "logit": -10.26217339806998,
+          "mvp_prob": 2.8827956359807574e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "CeeDee Lamb",
+          "logit": -10.308945448548956,
+          "mvp_prob": 2.7510660188304384e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Aaron Rodgers",
+          "logit": -10.369270174642683,
+          "mvp_prob": 2.5900152239874484e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Deshaun Watson",
+          "logit": -10.388384561572796,
+          "mvp_prob": 2.5409788142809286e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "George Pickens",
+          "logit": -10.496198393902654,
+          "mvp_prob": 2.281277366205599e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Kyren Williams",
+          "logit": -10.816923025863392,
+          "mvp_prob": 1.6553474104190818e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Chris Olave",
+          "logit": -10.856784624064964,
+          "mvp_prob": 1.5906604450911957e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Rhamondre Stevenson",
+          "logit": -10.912353816231532,
+          "mvp_prob": 1.504679790976556e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Baker Mayfield",
+          "logit": -10.987349037312672,
+          "mvp_prob": 1.3959635462692866e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Luther Burden III",
+          "logit": -11.008714740805923,
+          "mvp_prob": 1.3664541699059425e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Aaron Jones",
+          "logit": -11.096003805405285,
+          "mvp_prob": 1.2522352105933409e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Justin Herbert",
+          "logit": -11.441024622674442,
+          "mvp_prob": 8.868400016920652e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Cam Skattebo",
+          "logit": -12.04310427085694,
+          "mvp_prob": 4.856969824027675e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Chase Brown",
+          "logit": -12.054013689211871,
+          "mvp_prob": 4.804271087225794e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jonathan Taylor",
+          "logit": -12.065161022492447,
+          "mvp_prob": 4.7510136668465045e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Michael Penix Jr.",
+          "logit": -12.108057839974515,
+          "mvp_prob": 4.55151971887306e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Braelon Allen",
+          "logit": -12.232030002560222,
+          "mvp_prob": 4.020832693060366e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jaylen Warren",
+          "logit": -12.26790890263075,
+          "mvp_prob": 3.879126962638948e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Justin Jefferson",
+          "logit": -12.269760169541481,
+          "mvp_prob": 3.871952306401413e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Ashton Jeanty",
+          "logit": -12.287311791355378,
+          "mvp_prob": 3.8045861855645175e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Bijan Robinson",
+          "logit": -12.331574235459074,
+          "mvp_prob": 3.6398584220800224e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Derrick Henry",
+          "logit": -12.479873121022427,
+          "mvp_prob": 3.1381890575960523e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Malik Nabers",
+          "logit": -12.576421404294855,
+          "mvp_prob": 2.8493691446484034e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Carnell Tate",
+          "logit": -12.649911621073178,
+          "mvp_prob": 2.6474777657310667e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Malik Willis",
+          "logit": -12.783479702815903,
+          "mvp_prob": 2.3164580546522042e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tony Pollard",
+          "logit": -12.855764979772067,
+          "mvp_prob": 2.1549209517194768e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tyler Allgeier",
+          "logit": -12.87314227237418,
+          "mvp_prob": 2.117797744395817e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Garrett Wilson",
+          "logit": -12.90535474007271,
+          "mvp_prob": 2.0506653085318864e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Drake London",
+          "logit": -13.072090369839753,
+          "mvp_prob": 1.7357310020205113e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Zay Flowers",
+          "logit": -13.136111571922942,
+          "mvp_prob": 1.628089838473588e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Trey McBride",
+          "logit": -13.351407907252492,
+          "mvp_prob": 1.312732856292712e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Omarion Hampton",
+          "logit": -14.291172198375518,
+          "mvp_prob": 5.129108774573388e-07,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Daniel Jones",
+          "logit": -14.333849559294253,
+          "mvp_prob": 4.914817172374845e-07,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        }
+      ],
+      "other_candidates_logits_blind": [
+        {
+          "name": "Brock Purdy",
+          "logit": -0.5534476849604815,
+          "mvp_prob": 0.41822145362814567,
+          "narrative_score": 0.5,
+          "market_prob": 0.69
+        },
+        {
+          "name": "Josh Allen",
+          "logit": -2.001327237372795,
+          "mvp_prob": 0.09831056841152398,
+          "narrative_score": 0.5,
+          "market_prob": 0.165
+        },
+        {
+          "name": "Joe Burrow",
+          "logit": -2.0414445837503976,
+          "mvp_prob": 0.09444467249636777,
+          "narrative_score": 0.5,
+          "market_prob": 0.013
+        },
+        {
+          "name": "Chuba Hubbard",
+          "logit": -2.591068182048918,
+          "mvp_prob": 0.054510349815664626,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Christian McCaffrey",
+          "logit": -2.6399686274254837,
+          "mvp_prob": 0.05190889398090421,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jahmyr Gibbs",
+          "logit": -2.839403322546433,
+          "mvp_prob": 0.042523439775090405,
+          "narrative_score": 0.5,
+          "market_prob": 0.029
+        },
+        {
+          "name": "Jared Goff",
+          "logit": -5.387408832862661,
+          "mvp_prob": 0.003326929936327036,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Trevor Lawrence",
+          "logit": -5.410783182374855,
+          "mvp_prob": 0.0032500669241903226,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Dak Prescott",
+          "logit": -5.567994720680399,
+          "mvp_prob": 0.0027772578329751537,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Jordan Love",
+          "logit": -5.759567505082989,
+          "mvp_prob": 0.002293069390908576,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Bryce Young",
+          "logit": -5.533721701345248,
+          "mvp_prob": 0.0028740927787037317,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "James Cook",
+          "logit": -3.632981176864833,
+          "mvp_prob": 0.019230116036045533,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Caleb Williams",
+          "logit": -5.341501596017308,
+          "mvp_prob": 0.003483220073905226,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Patrick Mahomes",
+          "logit": -6.669714690276457,
+          "mvp_prob": 0.0009228801329429532,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Kirk Cousins",
+          "logit": -6.516805289497006,
+          "mvp_prob": 0.0010753578404927393,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tee Higgins",
+          "logit": -4.866274344953066,
+          "mvp_prob": 0.00560234032495817,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Kenneth Walker III",
+          "logit": -5.580951605198498,
+          "mvp_prob": 0.002741505344566544,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Bo Nix",
+          "logit": -7.793343168269287,
+          "mvp_prob": 0.00030002652315830347,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Drake Maye",
+          "logit": -6.24945367822979,
+          "mvp_prob": 0.0014049547450431527,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "C.J. Stroud",
+          "logit": -7.949257419175547,
+          "mvp_prob": 0.00025671246116028143,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Rome Odunze",
+          "logit": -5.926680212782472,
+          "mvp_prob": 0.001940175742288021,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "D'Andre Swift",
+          "logit": -6.035207012205454,
+          "mvp_prob": 0.0017406380794954348,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Ja'Marr Chase",
+          "logit": -6.251670281083736,
+          "mvp_prob": 0.0014018439672987275,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Christian Watson",
+          "logit": -6.533093722294802,
+          "mvp_prob": 0.0010579838284159961,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Amon-Ra St. Brown",
+          "logit": -6.474175541922021,
+          "mvp_prob": 0.001122191229262797,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tetairoa McMillan",
+          "logit": -6.445444319900897,
+          "mvp_prob": 0.001154900797485573,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Sam Darnold",
+          "logit": -8.470968259187753,
+          "mvp_prob": 0.00015235994648310676,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Blake Corum",
+          "logit": -6.84298470365237,
+          "mvp_prob": 0.0007760596190407557,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jameson Williams",
+          "logit": -6.905622683788181,
+          "mvp_prob": 0.0007289399574753174,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Matthew Stafford",
+          "logit": -9.334546115817371,
+          "mvp_prob": 6.424268940539151e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Khalil Shakir",
+          "logit": -7.056254856860422,
+          "mvp_prob": 0.0006270079328866892,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Bhayshul Tuten",
+          "logit": -7.344636599351051,
+          "mvp_prob": 0.0004699270407437228,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Geno Smith",
+          "logit": -9.092391457806594,
+          "mvp_prob": 8.184462164308396e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jayden Daniels",
+          "logit": -9.745891777971302,
+          "mvp_prob": 4.2577343606446324e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Javonte Williams",
+          "logit": -7.973030585677446,
+          "mvp_prob": 0.00025068156387488206,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Cam Ward",
+          "logit": -10.173496522329463,
+          "mvp_prob": 2.7763370034723584e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Matthew Golden",
+          "logit": -8.349609048552116,
+          "mvp_prob": 0.00017201901120947384,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "J.J. McCarthy",
+          "logit": -11.348988915173514,
+          "mvp_prob": 8.569634940875687e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Bucky Irving",
+          "logit": -8.443201646783308,
+          "mvp_prob": 0.00015664974706742417,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tyler Shough",
+          "logit": -10.887232977875913,
+          "mvp_prob": 1.3598793446934958e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jacoby Brissett",
+          "logit": -11.14610637130721,
+          "mvp_prob": 1.0497190797140726e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Brock Bowers",
+          "logit": -8.828596761849957,
+          "mvp_prob": 0.00010655031210145383,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "CeeDee Lamb",
+          "logit": -8.93731418859611,
+          "mvp_prob": 9.557390867034347e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Aaron Rodgers",
+          "logit": -11.599226412675373,
+          "mvp_prob": 6.672453523352013e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Deshaun Watson",
+          "logit": -11.527864068250377,
+          "mvp_prob": 7.166016929064722e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "George Pickens",
+          "logit": -9.06725429331292,
+          "mvp_prob": 8.392803926178612e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Kyren Williams",
+          "logit": -9.383292730439681,
+          "mvp_prob": 6.118617829175435e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Chris Olave",
+          "logit": -9.404004243570785,
+          "mvp_prob": 5.9931953240682426e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Rhamondre Stevenson",
+          "logit": -9.43756161163167,
+          "mvp_prob": 5.795416490766364e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Baker Mayfield",
+          "logit": -11.53888930066682,
+          "mvp_prob": 7.087443865978402e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Luther Burden III",
+          "logit": -9.40843623106466,
+          "mvp_prob": 5.96669233119221e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Aaron Jones",
+          "logit": -9.58722732371317,
+          "mvp_prob": 4.9898289610733265e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Justin Herbert",
+          "logit": -12.739365511225778,
+          "mvp_prob": 2.13368074641172e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Cam Skattebo",
+          "logit": -10.387656925314626,
+          "mvp_prob": 2.2411116861951152e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Chase Brown",
+          "logit": -10.414798467590083,
+          "mvp_prob": 2.1811025132074832e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jonathan Taylor",
+          "logit": -10.541087028807796,
+          "mvp_prob": 1.9223375658895767e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Michael Penix Jr.",
+          "logit": -14.184339429802371,
+          "mvp_prob": 5.030199838954455e-07,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Braelon Allen",
+          "logit": -10.678474382614214,
+          "mvp_prob": 1.6755719571353303e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Jaylen Warren",
+          "logit": -10.673609373481167,
+          "mvp_prob": 1.68374349118657e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Justin Jefferson",
+          "logit": -10.708831898127364,
+          "mvp_prob": 1.6254700872747365e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Ashton Jeanty",
+          "logit": -10.751711596222258,
+          "mvp_prob": 1.5572436389220085e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Bijan Robinson",
+          "logit": -10.788708409063428,
+          "mvp_prob": 1.5006833146617123e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.01
+        },
+        {
+          "name": "Derrick Henry",
+          "logit": -10.940111534909487,
+          "mvp_prob": 1.2898390222607697e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Malik Nabers",
+          "logit": -10.899836992894146,
+          "mvp_prob": 1.3428469686530684e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Carnell Tate",
+          "logit": -11.021218072876492,
+          "mvp_prob": 1.1893546911270943e-05,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Malik Willis",
+          "logit": -14.593689061092554,
+          "mvp_prob": 3.3404652090850655e-07,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tony Pollard",
+          "logit": -11.262217747014194,
+          "mvp_prob": 9.346447293933534e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Tyler Allgeier",
+          "logit": -11.24835261484401,
+          "mvp_prob": 9.476939576860348e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Garrett Wilson",
+          "logit": -11.314413005811097,
+          "mvp_prob": 8.871119885239582e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Drake London",
+          "logit": -11.440311194237509,
+          "mvp_prob": 7.821707298214032e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Zay Flowers",
+          "logit": -11.536470462573678,
+          "mvp_prob": 7.104607995440901e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Trey McBride",
+          "logit": -11.721464160192877,
+          "mvp_prob": 5.904707353697994e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Omarion Hampton",
+          "logit": -12.576158201448848,
+          "mvp_prob": 2.511941218607607e-06,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        },
+        {
+          "name": "Daniel Jones",
+          "logit": -16.362802420880918,
+          "mvp_prob": 5.694961375235532e-08,
+          "narrative_score": 0.5,
+          "market_prob": 0.0
+        }
+      ]
+    }
+  },
+  "backtest": {
+    "method": "Leave-One-Season-Out (LOSO) Cross-Validation",
+    "seasons_tested": 27,
+    "season_range": "1999-2025",
+    "top1_correct": 15,
+    "top1_accuracy": 0.5555555555555556,
+    "top3_correct": 24,
+    "top3_accuracy": 0.8888888888888888,
+    "mean_winner_rank": 2.259259259259259,
+    "mean_winner_prob": 0.4405742015144129,
+    "seasons": [
+      {
+        "season": 2025,
+        "actual_mvp": "Matthew Stafford",
+        "actual_pos": "QB",
+        "predicted_mvp": "Drake Maye",
+        "actual_predicted_rank": 2,
+        "actual_predicted_prob": 0.15509357934877707,
+        "hit_top1": false,
+        "hit_top3": true
+      },
+      {
+        "season": 2024,
+        "actual_mvp": "Josh Allen",
+        "actual_pos": "QB",
+        "predicted_mvp": "Lamar Jackson",
+        "actual_predicted_rank": 3,
+        "actual_predicted_prob": 0.18153307994152537,
+        "hit_top1": false,
+        "hit_top3": true
+      },
+      {
+        "season": 2023,
+        "actual_mvp": "Lamar Jackson",
+        "actual_pos": "QB",
+        "predicted_mvp": "Josh Allen",
+        "actual_predicted_rank": 7,
+        "actual_predicted_prob": 0.018607592473242486,
+        "hit_top1": false,
+        "hit_top3": false
+      },
+      {
+        "season": 2022,
+        "actual_mvp": "Patrick Mahomes",
+        "actual_pos": "QB",
+        "predicted_mvp": "Patrick Mahomes",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.8351467388790473,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2021,
+        "actual_mvp": "Aaron Rodgers",
+        "actual_pos": "QB",
+        "predicted_mvp": "Tom Brady",
+        "actual_predicted_rank": 2,
+        "actual_predicted_prob": 0.1286763320043164,
+        "hit_top1": false,
+        "hit_top3": true
+      },
+      {
+        "season": 2020,
+        "actual_mvp": "Aaron Rodgers",
+        "actual_pos": "QB",
+        "predicted_mvp": "Aaron Rodgers",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.4133541473666998,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2019,
+        "actual_mvp": "Lamar Jackson",
+        "actual_pos": "QB",
+        "predicted_mvp": "Lamar Jackson",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.8836825884975373,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2018,
+        "actual_mvp": "Patrick Mahomes",
+        "actual_pos": "QB",
+        "predicted_mvp": "Patrick Mahomes",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.8618605521631748,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2017,
+        "actual_mvp": "Tom Brady",
+        "actual_pos": "QB",
+        "predicted_mvp": "Tom Brady",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.26036460037733744,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2016,
+        "actual_mvp": "Matt Ryan",
+        "actual_pos": "QB",
+        "predicted_mvp": "Matt Ryan",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.3336855898820525,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2015,
+        "actual_mvp": "Cam Newton",
+        "actual_pos": "QB",
+        "predicted_mvp": "Carson Palmer",
+        "actual_predicted_rank": 2,
+        "actual_predicted_prob": 0.2892299884103031,
+        "hit_top1": false,
+        "hit_top3": true
+      },
+      {
+        "season": 2014,
+        "actual_mvp": "Aaron Rodgers",
+        "actual_pos": "QB",
+        "predicted_mvp": "Aaron Rodgers",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.5869262170387676,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2013,
+        "actual_mvp": "Peyton Manning",
+        "actual_pos": "QB",
+        "predicted_mvp": "Peyton Manning",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.9560121292403072,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2012,
+        "actual_mvp": "Adrian Peterson",
+        "actual_pos": "RB",
+        "predicted_mvp": "Tom Brady",
+        "actual_predicted_rank": 14,
+        "actual_predicted_prob": 0.0017881563965981395,
+        "hit_top1": false,
+        "hit_top3": false
+      },
+      {
+        "season": 2011,
+        "actual_mvp": "Aaron Rodgers",
+        "actual_pos": "QB",
+        "predicted_mvp": "Aaron Rodgers",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.614201148883093,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2010,
+        "actual_mvp": "Tom Brady",
+        "actual_pos": "QB",
+        "predicted_mvp": "Tom Brady",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.6272067121630183,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2009,
+        "actual_mvp": "Peyton Manning",
+        "actual_pos": "QB",
+        "predicted_mvp": "Drew Brees",
+        "actual_predicted_rank": 2,
+        "actual_predicted_prob": 0.2413056451359757,
+        "hit_top1": false,
+        "hit_top3": true
+      },
+      {
+        "season": 2008,
+        "actual_mvp": "Peyton Manning",
+        "actual_pos": "QB",
+        "predicted_mvp": "Philip Rivers",
+        "actual_predicted_rank": 2,
+        "actual_predicted_prob": 0.19482973887211172,
+        "hit_top1": false,
+        "hit_top3": true
+      },
+      {
+        "season": 2007,
+        "actual_mvp": "Tom Brady",
+        "actual_pos": "QB",
+        "predicted_mvp": "Tom Brady",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.8828250525687623,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2006,
+        "actual_mvp": "LaDainian Tomlinson",
+        "actual_pos": "RB",
+        "predicted_mvp": "Peyton Manning",
+        "actual_predicted_rank": 2,
+        "actual_predicted_prob": 0.3578045724744626,
+        "hit_top1": false,
+        "hit_top3": true
+      },
+      {
+        "season": 2005,
+        "actual_mvp": "Shaun Alexander",
+        "actual_pos": "RB",
+        "predicted_mvp": "Peyton Manning",
+        "actual_predicted_rank": 5,
+        "actual_predicted_prob": 0.04043235622851976,
+        "hit_top1": false,
+        "hit_top3": false
+      },
+      {
+        "season": 2004,
+        "actual_mvp": "Peyton Manning",
+        "actual_pos": "QB",
+        "predicted_mvp": "Peyton Manning",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.848895462588778,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2003,
+        "actual_mvp": "Peyton Manning",
+        "actual_pos": "QB",
+        "predicted_mvp": "Priest Holmes",
+        "actual_predicted_rank": 2,
+        "actual_predicted_prob": 0.21020423213901693,
+        "hit_top1": false,
+        "hit_top3": true
+      },
+      {
+        "season": 2002,
+        "actual_mvp": "Rich Gannon",
+        "actual_pos": "QB",
+        "predicted_mvp": "Rich Gannon",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.2900721057862075,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2001,
+        "actual_mvp": "Kurt Warner",
+        "actual_pos": "QB",
+        "predicted_mvp": "Kurt Warner",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.6465141475032514,
+        "hit_top1": true,
+        "hit_top3": true
+      },
+      {
+        "season": 2000,
+        "actual_mvp": "Marshall Faulk",
+        "actual_pos": "RB",
+        "predicted_mvp": "Daunte Culpepper",
+        "actual_predicted_rank": 3,
+        "actual_predicted_prob": 0.12439207069518668,
+        "hit_top1": false,
+        "hit_top3": true
+      },
+      {
+        "season": 1999,
+        "actual_mvp": "Kurt Warner",
+        "actual_pos": "QB",
+        "predicted_mvp": "Kurt Warner",
+        "actual_predicted_rank": 1,
+        "actual_predicted_prob": 0.9108589038310786,
+        "hit_top1": true,
+        "hit_top3": true
+      }
+    ]
+  }
+}

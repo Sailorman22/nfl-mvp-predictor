@@ -1,0 +1,283 @@
+{
+  "method": "Leave-One-Season-Out (LOSO) Cross-Validation",
+  "seasons_tested": 27,
+  "season_range": "1999-2025",
+  "top1_correct": 15,
+  "top1_accuracy": 0.5555555555555556,
+  "top3_correct": 24,
+  "top3_accuracy": 0.8888888888888888,
+  "mean_winner_rank": 2.259259259259259,
+  "mean_winner_prob": 0.4405742015144129,
+  "seasons": [
+    {
+      "season": 2025,
+      "actual_mvp": "Matthew Stafford",
+      "actual_pos": "QB",
+      "predicted_mvp": "Drake Maye",
+      "actual_predicted_rank": 2,
+      "actual_predicted_prob": 0.15509357934877707,
+      "hit_top1": false,
+      "hit_top3": true
+    },
+    {
+      "season": 2024,
+      "actual_mvp": "Josh Allen",
+      "actual_pos": "QB",
+      "predicted_mvp": "Lamar Jackson",
+      "actual_predicted_rank": 3,
+      "actual_predicted_prob": 0.18153307994152537,
+      "hit_top1": false,
+      "hit_top3": true
+    },
+    {
+      "season": 2023,
+      "actual_mvp": "Lamar Jackson",
+      "actual_pos": "QB",
+      "predicted_mvp": "Josh Allen",
+      "actual_predicted_rank": 7,
+      "actual_predicted_prob": 0.018607592473242486,
+      "hit_top1": false,
+      "hit_top3": false
+    },
+    {
+      "season": 2022,
+      "actual_mvp": "Patrick Mahomes",
+      "actual_pos": "QB",
+      "predicted_mvp": "Patrick Mahomes",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.8351467388790473,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2021,
+      "actual_mvp": "Aaron Rodgers",
+      "actual_pos": "QB",
+      "predicted_mvp": "Tom Brady",
+      "actual_predicted_rank": 2,
+      "actual_predicted_prob": 0.1286763320043164,
+      "hit_top1": false,
+      "hit_top3": true
+    },
+    {
+      "season": 2020,
+      "actual_mvp": "Aaron Rodgers",
+      "actual_pos": "QB",
+      "predicted_mvp": "Aaron Rodgers",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.4133541473666998,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2019,
+      "actual_mvp": "Lamar Jackson",
+      "actual_pos": "QB",
+      "predicted_mvp": "Lamar Jackson",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.8836825884975373,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2018,
+      "actual_mvp": "Patrick Mahomes",
+      "actual_pos": "QB",
+      "predicted_mvp": "Patrick Mahomes",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.8618605521631748,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2017,
+      "actual_mvp": "Tom Brady",
+      "actual_pos": "QB",
+      "predicted_mvp": "Tom Brady",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.26036460037733744,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2016,
+      "actual_mvp": "Matt Ryan",
+      "actual_pos": "QB",
+      "predicted_mvp": "Matt Ryan",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.3336855898820525,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2015,
+      "actual_mvp": "Cam Newton",
+      "actual_pos": "QB",
+      "predicted_mvp": "Carson Palmer",
+      "actual_predicted_rank": 2,
+      "actual_predicted_prob": 0.2892299884103031,
+      "hit_top1": false,
+      "hit_top3": true
+    },
+    {
+      "season": 2014,
+      "actual_mvp": "Aaron Rodgers",
+      "actual_pos": "QB",
+      "predicted_mvp": "Aaron Rodgers",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.5869262170387676,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2013,
+      "actual_mvp": "Peyton Manning",
+      "actual_pos": "QB",
+      "predicted_mvp": "Peyton Manning",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.9560121292403072,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2012,
+      "actual_mvp": "Adrian Peterson",
+      "actual_pos": "RB",
+      "predicted_mvp": "Tom Brady",
+      "actual_predicted_rank": 14,
+      "actual_predicted_prob": 0.0017881563965981395,
+      "hit_top1": false,
+      "hit_top3": false
+    },
+    {
+      "season": 2011,
+      "actual_mvp": "Aaron Rodgers",
+      "actual_pos": "QB",
+      "predicted_mvp": "Aaron Rodgers",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.614201148883093,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2010,
+      "actual_mvp": "Tom Brady",
+      "actual_pos": "QB",
+      "predicted_mvp": "Tom Brady",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.6272067121630183,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2009,
+      "actual_mvp": "Peyton Manning",
+      "actual_pos": "QB",
+      "predicted_mvp": "Drew Brees",
+      "actual_predicted_rank": 2,
+      "actual_predicted_prob": 0.2413056451359757,
+      "hit_top1": false,
+      "hit_top3": true
+    },
+    {
+      "season": 2008,
+      "actual_mvp": "Peyton Manning",
+      "actual_pos": "QB",
+      "predicted_mvp": "Philip Rivers",
+      "actual_predicted_rank": 2,
+      "actual_predicted_prob": 0.19482973887211172,
+      "hit_top1": false,
+      "hit_top3": true
+    },
+    {
+      "season": 2007,
+      "actual_mvp": "Tom Brady",
+      "actual_pos": "QB",
+      "predicted_mvp": "Tom Brady",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.8828250525687623,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2006,
+      "actual_mvp": "LaDainian Tomlinson",
+      "actual_pos": "RB",
+      "predicted_mvp": "Peyton Manning",
+      "actual_predicted_rank": 2,
+      "actual_predicted_prob": 0.3578045724744626,
+      "hit_top1": false,
+      "hit_top3": true
+    },
+    {
+      "season": 2005,
+      "actual_mvp": "Shaun Alexander",
+      "actual_pos": "RB",
+      "predicted_mvp": "Peyton Manning",
+      "actual_predicted_rank": 5,
+      "actual_predicted_prob": 0.04043235622851976,
+      "hit_top1": false,
+      "hit_top3": false
+    },
+    {
+      "season": 2004,
+      "actual_mvp": "Peyton Manning",
+      "actual_pos": "QB",
+      "predicted_mvp": "Peyton Manning",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.848895462588778,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2003,
+      "actual_mvp": "Peyton Manning",
+      "actual_pos": "QB",
+      "predicted_mvp": "Priest Holmes",
+      "actual_predicted_rank": 2,
+      "actual_predicted_prob": 0.21020423213901693,
+      "hit_top1": false,
+      "hit_top3": true
+    },
+    {
+      "season": 2002,
+      "actual_mvp": "Rich Gannon",
+      "actual_pos": "QB",
+      "predicted_mvp": "Rich Gannon",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.2900721057862075,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2001,
+      "actual_mvp": "Kurt Warner",
+      "actual_pos": "QB",
+      "predicted_mvp": "Kurt Warner",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.6465141475032514,
+      "hit_top1": true,
+      "hit_top3": true
+    },
+    {
+      "season": 2000,
+      "actual_mvp": "Marshall Faulk",
+      "actual_pos": "RB",
+      "predicted_mvp": "Daunte Culpepper",
+      "actual_predicted_rank": 3,
+      "actual_predicted_prob": 0.12439207069518668,
+      "hit_top1": false,
+      "hit_top3": true
+    },
+    {
+      "season": 1999,
+      "actual_mvp": "Kurt Warner",
+      "actual_pos": "QB",
+      "predicted_mvp": "Kurt Warner",
+      "actual_predicted_rank": 1,
+      "actual_predicted_prob": 0.9108589038310786,
+      "hit_top1": true,
+      "hit_top3": true
+    }
+  ]
+}
