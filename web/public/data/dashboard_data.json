@@ -45,18 +45,18 @@
       "name": "Brock Purdy",
       "position": "QB",
       "team": "SF",
-      "headshot_url": "",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xs2fyj1sqdgwvt9ihbri",
       "games": 14,
       "team_record": "12-3",
       "team_win_pct": 0.8,
       "playoff_seed": 1,
-      "mvp_prob": 0.4967,
-      "mvp_prob_position_blind": 0.3608,
+      "mvp_prob": 0.493,
+      "mvp_prob_position_blind": 0.3571,
       "model_score": 6.83,
       "market_implied_prob": 0.69,
       "market_odds_american": "-223",
-      "narrative_score": 0.52,
-      "narrative_summary": "Slipping narrative: front-runner status and a lead that has held drive the case, tempered by a Week 16 stinker.",
+      "narrative_score": 0.49,
+      "narrative_summary": "Slipping narrative: front-runner status and a lead that has held drive the case, tempered by a Week 16 stinker; X chatter is mixed across 25 posts (13 engagements), led by fans making his MVP case.",
       "stats": {
         "passing_yards": 3682,
         "passing_tds": 32,
@@ -115,18 +115,18 @@
       "name": "Josh Allen",
       "position": "QB",
       "team": "BUF",
-      "headshot_url": "",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ynrhq9iv30ysjpwmrfdv",
       "games": 15,
       "team_record": "12-3",
       "team_win_pct": 0.8,
       "playoff_seed": 1,
-      "mvp_prob": 0.3209,
-      "mvp_prob_position_blind": 0.2222,
+      "mvp_prob": 0.3156,
+      "mvp_prob_position_blind": 0.217,
       "model_score": 6.51,
       "market_implied_prob": 0.165,
       "market_odds_american": "+525",
-      "narrative_score": 0.607,
-      "narrative_summary": "Surging narrative: a run of comeback wins and signature wins drive the case, tempered by a late-season dip.",
+      "narrative_score": 0.547,
+      "narrative_summary": "Surging narrative: a run of comeback wins and signature wins drive the case, tempered by a late-season dip; X chatter is warm across 25 posts (3 engagements), led by fans making his MVP case.",
       "stats": {
         "passing_yards": 3810,
         "passing_tds": 29,
@@ -185,18 +185,18 @@
       "name": "Jaxon Smith-Njigba",
       "position": "WR",
       "team": "SEA",
-      "headshot_url": "",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yx1xjrupbqdknnjaq4a6",
       "games": 15,
       "team_record": "11-4",
       "team_win_pct": 0.733,
       "playoff_seed": 2,
-      "mvp_prob": 0.0851,
-      "mvp_prob_position_blind": 0.3248,
+      "mvp_prob": 0.0774,
+      "mvp_prob_position_blind": 0.3171,
       "model_score": 4.104,
       "market_implied_prob": 0.145,
       "market_odds_american": "+590",
-      "narrative_score": 0.842,
-      "narrative_summary": "Surging narrative: a game-winning TD and national pundit endorsements drive the case, tempered by an OPOY-consolation risk.",
+      "narrative_score": 0.751,
+      "narrative_summary": "Surging narrative: a game-winning TD and national pundit endorsements drive the case, tempered by an OPOY-consolation risk; X chatter is warm across 25 posts (3 engagements), led by fans making his MVP case.",
       "stats": {
         "passing_yards": 0,
         "passing_tds": 0,
@@ -255,18 +255,18 @@
       "name": "Joe Burrow",
       "position": "QB",
       "team": "CIN",
-      "headshot_url": "",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gnnvcgui1cijybukk2w7",
       "games": 15,
       "team_record": "10-5",
       "team_win_pct": 0.667,
       "playoff_seed": 3,
-      "mvp_prob": 0.034,
-      "mvp_prob_position_blind": 0.0269,
+      "mvp_prob": 0.0349,
+      "mvp_prob_position_blind": 0.0278,
       "model_score": 3.878,
       "market_implied_prob": 0.013,
       "market_odds_american": "+7500",
-      "narrative_score": 0.274,
-      "narrative_summary": "Steady narrative: a late climb and top-five tracker placement drive the case, tempered by a late-season dip.",
+      "narrative_score": 0.325,
+      "narrative_summary": "Steady narrative: a late climb and top-five tracker placement drive the case, tempered by a late-season dip; X chatter is warm across 24 posts (33 engagements), led by fans making his MVP case.",
       "stats": {
         "passing_yards": 4133,
         "passing_tds": 36,
@@ -325,18 +325,18 @@
       "name": "Jared Goff",
       "position": "QB",
       "team": "DET",
-      "headshot_url": "",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kaicbot8qhzrvddilbtp",
       "games": 15,
       "team_record": "10-5",
       "team_win_pct": 0.667,
       "playoff_seed": 5,
-      "mvp_prob": 0.019,
-      "mvp_prob_position_blind": 0.0161,
+      "mvp_prob": 0.0199,
+      "mvp_prob_position_blind": 0.017,
       "model_score": 3.001,
       "market_implied_prob": 0.01,
       "market_odds_american": "+9900",
-      "narrative_score": 0.204,
-      "narrative_summary": "Slipping narrative: elite efficiency metrics and a contender's record drive the case, tempered by fringe-candidate status.",
+      "narrative_score": 0.248,
+      "narrative_summary": "Slipping narrative: elite efficiency metrics and a contender's record drive the case, tempered by fringe-candidate status; X chatter is warm across 25 posts (54 engagements), led by fans making his MVP case.",
       "stats": {
         "passing_yards": 4015,
         "passing_tds": 30,
@@ -385,18 +385,18 @@
       "name": "Dak Prescott",
       "position": "QB",
       "team": "DAL",
-      "headshot_url": "",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yvscmqq1qki8zfsemmcd",
       "games": 15,
       "team_record": "9-6",
       "team_win_pct": 0.6,
       "playoff_seed": 4,
-      "mvp_prob": 0.0162,
-      "mvp_prob_position_blind": 0.0145,
+      "mvp_prob": 0.019,
+      "mvp_prob_position_blind": 0.0174,
       "model_score": 2.412,
       "market_implied_prob": 0.01,
       "market_odds_american": "+9900",
-      "narrative_score": 0.22,
-      "narrative_summary": "Steady narrative: historic statistical production and elite efficiency metrics drive the case, tempered by fringe-candidate status.",
+      "narrative_score": 0.311,
+      "narrative_summary": "Steady narrative: historic statistical production and elite efficiency metrics drive the case, tempered by fringe-candidate status; X chatter is warm across 25 posts (3.7K engagements), led by fans making his MVP case.",
       "stats": {
         "passing_yards": 4022,
         "passing_tds": 27,
@@ -441,22 +441,72 @@
     },
     {
       "rank": 7,
+      "player_id": "00-0039918",
+      "name": "Caleb Williams",
+      "position": "QB",
+      "team": "CHI",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/h4qs11kutwiw7whekmyt",
+      "games": 15,
+      "team_record": "11-4",
+      "team_win_pct": 0.733,
+      "playoff_seed": 3,
+      "mvp_prob": 0.018,
+      "mvp_prob_position_blind": 0.0162,
+      "model_score": 2.485,
+      "market_implied_prob": 0.01,
+      "market_odds_american": "+9900",
+      "narrative_score": 0.279,
+      "narrative_summary": "Steady narrative: no national MVP headlines this week; X chatter is warm across 25 posts (535 engagements), led by fans making his MVP case.",
+      "stats": {
+        "passing_yards": 3744,
+        "passing_tds": 26,
+        "interceptions": 7,
+        "rushing_yards": 402,
+        "rushing_tds": 3,
+        "receiving_yards": 0,
+        "receiving_tds": 0,
+        "receptions": 0,
+        "scrimmage_yards": 402,
+        "total_tds": 29,
+        "total_epa": 84.0,
+        "epa_per_play": 0.13,
+        "cpoe": 0.5
+      },
+      "historical_comps": [
+        {
+          "season": 2017,
+          "player": "Tom Brady",
+          "position": "QB",
+          "team": "NE",
+          "similarity": 0.74,
+          "label": "Tom Brady 2017 (NE)",
+          "won_mvp": true,
+          "vote_share": 0.8
+        }
+      ],
+      "remaining_schedule": [
+        "Week 17 vs GB",
+        "Week 18 @ MIN"
+      ]
+    },
+    {
+      "rank": 8,
       "player_id": "00-0038542",
       "name": "Jahmyr Gibbs",
       "position": "RB",
       "team": "DET",
-      "headshot_url": "",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cursejnmmp1i9hnxihkj",
       "games": 14,
       "team_record": "10-5",
       "team_win_pct": 0.667,
       "playoff_seed": 5,
-      "mvp_prob": 0.0151,
-      "mvp_prob_position_blind": 0.024,
+      "mvp_prob": 0.0167,
+      "mvp_prob_position_blind": 0.0256,
       "model_score": 0.811,
       "market_implied_prob": 0.029,
       "market_odds_american": "+3233",
-      "narrative_score": 0.212,
-      "narrative_summary": "Fading narrative: historic statistical production drives the case, tempered by a capped late surge.",
+      "narrative_score": 0.272,
+      "narrative_summary": "Fading narrative: historic statistical production drives the case, tempered by a capped late surge; X chatter is warm across 25 posts (210 engagements), led by fans making his MVP case.",
       "stats": {
         "passing_yards": 0,
         "passing_tds": 0,
@@ -510,73 +560,23 @@
       ]
     },
     {
-      "rank": 8,
-      "player_id": "00-0039918",
-      "name": "Caleb Williams",
-      "position": "QB",
-      "team": "CHI",
-      "headshot_url": "",
-      "games": 15,
-      "team_record": "11-4",
-      "team_win_pct": 0.733,
-      "playoff_seed": 3,
-      "mvp_prob": 0.0109,
-      "mvp_prob_position_blind": 0.0092,
-      "model_score": 2.485,
-      "market_implied_prob": 0.01,
-      "market_odds_american": "+9900",
-      "narrative_score": 0.1,
-      "narrative_summary": "No significant Week 17 MVP coverage.",
-      "stats": {
-        "passing_yards": 3744,
-        "passing_tds": 26,
-        "interceptions": 7,
-        "rushing_yards": 402,
-        "rushing_tds": 3,
-        "receiving_yards": 0,
-        "receiving_tds": 0,
-        "receptions": 0,
-        "scrimmage_yards": 402,
-        "total_tds": 29,
-        "total_epa": 84.0,
-        "epa_per_play": 0.13,
-        "cpoe": 0.5
-      },
-      "historical_comps": [
-        {
-          "season": 2017,
-          "player": "Tom Brady",
-          "position": "QB",
-          "team": "NE",
-          "similarity": 0.74,
-          "label": "Tom Brady 2017 (NE)",
-          "won_mvp": true,
-          "vote_share": 0.8
-        }
-      ],
-      "remaining_schedule": [
-        "Week 17 vs GB",
-        "Week 18 @ MIN"
-      ]
-    },
-    {
       "rank": 9,
       "player_id": "00-0036264",
       "name": "Jordan Love",
       "position": "QB",
       "team": "GB",
-      "headshot_url": "",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/thz8stjkbjwddxqnozi5",
       "games": 15,
       "team_record": "9-6",
       "team_win_pct": 0.6,
       "playoff_seed": 7,
-      "mvp_prob": 0.009,
-      "mvp_prob_position_blind": 0.0087,
+      "mvp_prob": 0.0129,
+      "mvp_prob_position_blind": 0.0126,
       "model_score": 0.716,
       "market_implied_prob": 0.01,
       "market_odds_american": "+9900",
-      "narrative_score": 0.144,
-      "narrative_summary": "Slipping narrative: historic statistical production drives the case, tempered by a recent loss.",
+      "narrative_score": 0.251,
+      "narrative_summary": "Slipping narrative: historic statistical production drives the case, tempered by a recent loss; X chatter is warm across 25 posts (206 engagements), led by fans making his MVP case.",
       "stats": {
         "passing_yards": 4147,
         "passing_tds": 29,
@@ -615,13 +615,13 @@
       "name": "Drake Maye",
       "position": "QB",
       "team": "NE",
-      "headshot_url": "",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mkauzrg7vo8lfziigsbg",
       "games": 15,
       "team_record": "10-5",
       "team_win_pct": 0.667,
       "playoff_seed": 6,
-      "mvp_prob": 0.0068,
-      "mvp_prob_position_blind": 0.0066,
+      "mvp_prob": 0.0064,
+      "mvp_prob_position_blind": 0.0061,
       "model_score": 0.542,
       "market_implied_prob": 0.01,
       "market_odds_american": "+9900",
@@ -665,8 +665,8 @@
     "team": "SEA",
     "position": "WR",
     "current_rank": 3,
-    "current_prob": 0.0851,
-    "current_prob_position_blind": 0.3248,
+    "current_prob": 0.0774,
+    "current_prob_position_blind": 0.3171,
     "current_stats": {
       "receptions": 109,
       "receiving_yards": 1734,
@@ -744,9 +744,9 @@
         "purdy_stumble": false,
         "projected_yards": 1824,
         "projected_tds": 16,
-        "prob_position_aware": 0.0652,
+        "prob_position_aware": 0.0576,
         "projected_rank_aware": 3,
-        "prob_position_blind": 0.127,
+        "prob_position_blind": 0.1194,
         "projected_rank_blind": 3
       },
       {
@@ -761,9 +761,9 @@
         "purdy_stumble": false,
         "projected_yards": 1965,
         "projected_tds": 18,
-        "prob_position_aware": 0.0848,
+        "prob_position_aware": 0.077,
         "projected_rank_aware": 3,
-        "prob_position_blind": 0.3012,
+        "prob_position_blind": 0.2934,
         "projected_rank_blind": 2
       },
       {
@@ -778,9 +778,9 @@
         "purdy_stumble": false,
         "projected_yards": 1980,
         "projected_tds": 18,
-        "prob_position_aware": 0.0977,
+        "prob_position_aware": 0.0899,
         "projected_rank_aware": 3,
-        "prob_position_blind": 0.3814,
+        "prob_position_blind": 0.3736,
         "projected_rank_blind": 1
       },
       {
@@ -795,9 +795,9 @@
         "purdy_stumble": false,
         "projected_yards": 2010,
         "projected_tds": 19,
-        "prob_position_aware": 0.1171,
+        "prob_position_aware": 0.112,
         "projected_rank_aware": 3,
-        "prob_position_blind": 0.4658,
+        "prob_position_blind": 0.4606,
         "projected_rank_blind": 1
       },
       {
@@ -812,9 +812,9 @@
         "purdy_stumble": true,
         "projected_yards": 2010,
         "projected_tds": 19,
-        "prob_position_aware": 0.1778,
+        "prob_position_aware": 0.1727,
         "projected_rank_aware": 3,
-        "prob_position_blind": 0.5984,
+        "prob_position_blind": 0.5933,
         "projected_rank_blind": 1
       },
       {
@@ -829,9 +829,9 @@
         "purdy_stumble": true,
         "projected_yards": 2134,
         "projected_tds": 21,
-        "prob_position_aware": 0.3806,
+        "prob_position_aware": 0.3755,
         "projected_rank_aware": 1,
-        "prob_position_blind": 0.7183,
+        "prob_position_blind": 0.7132,
         "projected_rank_blind": 1
       }
     ],
@@ -887,136 +887,136 @@
         "volume_z": 2.9,
         "cpoe_z": 0.0
       },
-      "jsn_narrative_score": 0.842,
+      "jsn_narrative_score": 0.751,
       "jsn_market_prob": 0.145,
       "other_candidates_logits_aware": [
         {
           "name": "Brock Purdy",
           "logit": 6.83,
-          "narrative_score": 0.52,
+          "narrative_score": 0.49,
           "market_prob": 0.69,
-          "mvp_prob": 0.4967
+          "mvp_prob": 0.493
         },
         {
           "name": "Josh Allen",
           "logit": 6.51,
-          "narrative_score": 0.607,
+          "narrative_score": 0.547,
           "market_prob": 0.165,
-          "mvp_prob": 0.3209
+          "mvp_prob": 0.3156
         },
         {
           "name": "Jahmyr Gibbs",
           "logit": 0.8109,
-          "narrative_score": 0.212,
+          "narrative_score": 0.272,
           "market_prob": 0.029,
-          "mvp_prob": 0.0151
+          "mvp_prob": 0.0167
         },
         {
           "name": "Joe Burrow",
           "logit": 3.878,
-          "narrative_score": 0.274,
+          "narrative_score": 0.325,
           "market_prob": 0.013,
-          "mvp_prob": 0.034
+          "mvp_prob": 0.0349
         },
         {
           "name": "Jared Goff",
           "logit": 3.0009,
-          "narrative_score": 0.204,
+          "narrative_score": 0.248,
           "market_prob": 0.01,
-          "mvp_prob": 0.019
+          "mvp_prob": 0.0199
         },
         {
           "name": "Dak Prescott",
           "logit": 2.4121,
-          "narrative_score": 0.22,
+          "narrative_score": 0.311,
           "market_prob": 0.01,
-          "mvp_prob": 0.0162
+          "mvp_prob": 0.019
         },
         {
           "name": "Caleb Williams",
           "logit": 2.4854,
-          "narrative_score": 0.1,
+          "narrative_score": 0.279,
           "market_prob": 0.01,
-          "mvp_prob": 0.0109
+          "mvp_prob": 0.018
         },
         {
           "name": "Jordan Love",
           "logit": 0.7163,
-          "narrative_score": 0.144,
+          "narrative_score": 0.251,
           "market_prob": 0.01,
-          "mvp_prob": 0.009
+          "mvp_prob": 0.0129
         },
         {
           "name": "Drake Maye",
           "logit": 0.5423,
           "narrative_score": 0.1,
           "market_prob": 0.01,
-          "mvp_prob": 0.0068
+          "mvp_prob": 0.0064
         }
       ],
       "other_candidates_logits_blind": [
         {
           "name": "Brock Purdy",
           "logit": 3.98,
-          "narrative_score": 0.52,
+          "narrative_score": 0.49,
           "market_prob": 0.69,
-          "mvp_prob": 0.3608
+          "mvp_prob": 0.3571
         },
         {
           "name": "Josh Allen",
           "logit": 3.66,
-          "narrative_score": 0.607,
+          "narrative_score": 0.547,
           "market_prob": 0.165,
-          "mvp_prob": 0.2222
+          "mvp_prob": 0.217
         },
         {
           "name": "Jahmyr Gibbs",
           "logit": 0.8109,
-          "narrative_score": 0.212,
+          "narrative_score": 0.272,
           "market_prob": 0.029,
-          "mvp_prob": 0.024
+          "mvp_prob": 0.0256
         },
         {
           "name": "Joe Burrow",
           "logit": 1.028,
-          "narrative_score": 0.274,
+          "narrative_score": 0.325,
           "market_prob": 0.013,
-          "mvp_prob": 0.0269
+          "mvp_prob": 0.0278
         },
         {
           "name": "Jared Goff",
           "logit": 0.1509,
-          "narrative_score": 0.204,
+          "narrative_score": 0.248,
           "market_prob": 0.01,
-          "mvp_prob": 0.0161
+          "mvp_prob": 0.017
         },
         {
           "name": "Dak Prescott",
           "logit": -0.4379,
-          "narrative_score": 0.22,
+          "narrative_score": 0.311,
           "market_prob": 0.01,
-          "mvp_prob": 0.0145
+          "mvp_prob": 0.0174
         },
         {
           "name": "Caleb Williams",
           "logit": -0.3646,
-          "narrative_score": 0.1,
+          "narrative_score": 0.279,
           "market_prob": 0.01,
-          "mvp_prob": 0.0092
+          "mvp_prob": 0.0162
         },
         {
           "name": "Jordan Love",
           "logit": -2.1337,
-          "narrative_score": 0.144,
+          "narrative_score": 0.251,
           "market_prob": 0.01,
-          "mvp_prob": 0.0087
+          "mvp_prob": 0.0126
         },
         {
           "name": "Drake Maye",
           "logit": -2.3077,
           "narrative_score": 0.1,
           "market_prob": 0.01,
-          "mvp_prob": 0.0066
+          "mvp_prob": 0.0061
         }
       ],
       "narrative_weight": 0.15,

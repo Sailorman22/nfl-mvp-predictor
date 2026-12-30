@@ -80,6 +80,21 @@ def comp(season, player, pos, team, sim, won, share):
             "vote_share": share}
 
 
+# Official NFL headshots, as published in nflreadpy.load_player_stats()["headshot_url"].
+HEADSHOT_BASE = "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/"
+HEADSHOTS = {
+    "Brock Purdy": HEADSHOT_BASE + "xs2fyj1sqdgwvt9ihbri",
+    "Josh Allen": HEADSHOT_BASE + "ynrhq9iv30ysjpwmrfdv",
+    "Jaxon Smith-Njigba": HEADSHOT_BASE + "yx1xjrupbqdknnjaq4a6",
+    "Jahmyr Gibbs": HEADSHOT_BASE + "cursejnmmp1i9hnxihkj",
+    "Joe Burrow": HEADSHOT_BASE + "gnnvcgui1cijybukk2w7",
+    "Jared Goff": HEADSHOT_BASE + "kaicbot8qhzrvddilbtp",
+    "Dak Prescott": HEADSHOT_BASE + "yvscmqq1qki8zfsemmcd",
+    "Caleb Williams": HEADSHOT_BASE + "h4qs11kutwiw7whekmyt",
+    "Jordan Love": HEADSHOT_BASE + "thz8stjkbjwddxqnozi5",
+    "Drake Maye": HEADSHOT_BASE + "mkauzrg7vo8lfziigsbg",
+}
+
 # (name, pos, team, player_id, games, W, L, seed, features-without-team, stats, comps, schedule)
 CANDIDATES = [
     dict(name="Brock Purdy", position="QB", team="SF", player_id="00-0037834", games=14,
@@ -344,7 +359,7 @@ def main() -> None:
         "candidates": [
             {
                 "rank": i + 1, "player_id": c["player_id"], "name": c["name"], "position": c["position"],
-                "team": c["team"], "headshot_url": "", "games": c["games"],
+                "team": c["team"], "headshot_url": HEADSHOTS.get(c["name"], ""), "games": c["games"],
                 "team_record": f"{c['w']}-{c['l']}", "team_win_pct": round(c["w"] / (c["w"] + c["l"]), 3),
                 "playoff_seed": c["seed"],
                 "mvp_prob": round(c["p_aware"], 4), "mvp_prob_position_blind": round(c["p_blind"], 4),
