@@ -4,6 +4,9 @@ import { headlineStats, num, ordinal, pct, statLines } from "../lib/format";
 import { rankBy } from "../lib/model";
 import { ModeToggle, NarrativePill, PosBadge, ProbBar, Section } from "./ui";
 import { PlayerAvatar } from "./PlayerAvatar";
+import { Podium } from "./Podium";
+
+const PODIUM_SIZE = 3;
 
 const TOP_N_OPTIONS = [5, 10] as const;
 
@@ -13,6 +16,7 @@ export function Rankings({ data }: { data: DashboardData }) {
   const [open, setOpen] = useState<string | null>(null);
 
   const ranked = useMemo(() => rankBy(data.candidates, mode).slice(0, topN), [data.candidates, mode, topN]);
+  const rest = ranked.slice(PODIUM_SIZE);
   const key = mode === "aware" ? "mvp_prob" : "mvp_prob_position_blind";
   const max = Math.max(...ranked.map((c) => Math.max(c[key], c.market_implied_prob ?? 0)), 0.01);
   const awareRanks = useMemo(
@@ -27,8 +31,9 @@ export function Rankings({ data }: { data: DashboardData }) {
       title="MVP Probability Rankings"
       lede={
         <>
-          Model probability (bar) vs. betting market (<span className="market-tick-inline" aria-hidden /> tick).
-          Flip to <b>Position-Blind</b> to see the race if voters judged production alone.
+          The top three take the podium; below, model probability (bar) vs. betting market
+          (<span className="market-tick-inline" aria-hidden /> tick). Flip to <b>Position-Blind</b> to see the race
+          if voters judged production alone.
         </>
       }
       actions={
@@ -51,7 +56,20 @@ export function Rankings({ data }: { data: DashboardData }) {
         </div>
       }
     >
-      <div className="board" aria-label="MVP rankings">
+      <Podium
+        top={ranked.slice(0, PODIUM_SIZE)}
+        mode={mode}
+        jsnName={data.jsn_path.player_name}
+        awareRanks={awareRanks}
+      />
+
+      {rest.length > 0 && (
+        <p className="board-caption">
+          The chase pack · #{PODIUM_SIZE + 1}–{ranked.length}
+        </p>
+      )}
+      {rest.length > 0 && (
+      <div className="board" aria-label={`MVP rankings ${PODIUM_SIZE + 1} through ${ranked.length}`}>
         <div className="board-row board-head" aria-hidden>
           <span>#</span>
           <span>Player</span>
@@ -63,7 +81,8 @@ export function Rankings({ data }: { data: DashboardData }) {
           <span className="num">Yds</span>
           <span>Wks 17–18</span>
         </div>
-        {ranked.map((c, i) => {
+        {rest.map((c, j) => {
+          const i = j + PODIUM_SIZE;
           const isJsn = c.name === data.jsn_path.player_name;
           const delta = (awareRanks.get(c.name) ?? i + 1) - (i + 1);
           return (
@@ -82,6 +101,7 @@ export function Rankings({ data }: { data: DashboardData }) {
           );
         })}
       </div>
+      )}
       <p className="footnote">
         Probabilities blend a softmax over the regularized logistic model ({Math.round(
           (1 - data.jsn_path.interactive_model.narrative_weight - data.jsn_path.interactive_model.market_weight) * 100,
