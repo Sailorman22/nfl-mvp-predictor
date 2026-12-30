@@ -3,6 +3,7 @@ import type { Candidate, DashboardData, ModelMode } from "../types";
 import { headlineStats, num, ordinal, pct, statLines } from "../lib/format";
 import { rankBy } from "../lib/model";
 import { ModeToggle, NarrativePill, PosBadge, ProbBar, Section } from "./ui";
+import { PlayerAvatar } from "./PlayerAvatar";
 
 const TOP_N_OPTIONS = [5, 10] as const;
 
@@ -120,6 +121,8 @@ function Row({
           )}
         </span>
         <span className="cell-player">
+          <PlayerAvatar name={c.name} team={c.team} src={c.headshot_url} size={44} className="player-avatar" />
+          <span className="cell-player-text">
           <span className="player-name">
             {c.name} {isJsn && <span className="tag-jsn">Focus</span>}
           </span>
@@ -133,6 +136,7 @@ function Row({
               {comp.won_mvp ? " ★" : ""}
             </span>
           )}
+          </span>
         </span>
         <span className="cell-prob">
           <span className="prob-val">{pct(p)}</span>

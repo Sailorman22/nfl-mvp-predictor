@@ -3,6 +3,7 @@ import type { DashboardData } from "../types";
 import { num, pct, statLines } from "../lib/format";
 import { rankBy } from "../lib/model";
 import { PosBadge, Section } from "./ui";
+import { PlayerAvatar } from "./PlayerAvatar";
 
 export function Comps({ data }: { data: DashboardData }) {
   const [count, setCount] = useState(6);
@@ -23,7 +24,8 @@ export function Comps({ data }: { data: DashboardData }) {
           return (
             <article key={c.name} className={`comp-card ${isJsn ? "is-jsn" : ""}`}>
               <header className="comp-card-head">
-                <div>
+                <PlayerAvatar name={c.name} team={c.team} src={c.headshot_url} size={56} className="comp-avatar" />
+                <div className="comp-card-id">
                   <h3>{c.name}</h3>
                   <div className="player-meta">
                     <PosBadge pos={c.position} /> {c.team} · {c.team_record} · {pct(c.mvp_prob)} MVP

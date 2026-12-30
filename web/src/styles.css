@@ -382,6 +382,58 @@ main {
   border-color: var(--text-3);
 }
 
+/* ---------- Player avatar (headshot + initials fallback) ---------- */
+.avatar {
+  --avatar-size: 44px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 30% 10%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(150deg, var(--team-1) 0%, color-mix(in srgb, var(--team-1) 62%, #000) 100%);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--team-2) 85%, transparent),
+    0 6px 14px -8px rgba(0, 0, 0, 0.8);
+  user-select: none;
+}
+.avatar--portrait {
+  height: calc(var(--avatar-size) * 1.2);
+  border-radius: 22px;
+}
+.avatar-initials {
+  position: relative;
+  z-index: 0;
+  font-weight: 850;
+  font-size: calc(var(--avatar-size) * 0.38);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--team-ink);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+.avatar-img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.avatar.is-loaded .avatar-img {
+  opacity: 1;
+}
+.avatar.is-loaded .avatar-initials {
+  visibility: hidden;
+}
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
@@ -417,6 +469,40 @@ main {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: clamp(24px, 4vw, 48px);
   align-items: start;
+}
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 26px);
+  margin-top: 6px;
+}
+.hero-portrait {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-portrait .avatar {
+  box-shadow:
+    0 0 0 3px rgba(6, 13, 24, 0.9),
+    0 0 0 5px var(--action),
+    0 18px 40px -14px rgba(105, 190, 40, 0.55),
+    0 10px 24px -12px rgba(0, 0, 0, 0.8);
+}
+.hero-portrait-tag {
+  margin-top: -11px;
+  position: relative;
+  z-index: 2;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #06210f;
+  background: var(--action);
+  padding: 2px 9px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.6);
 }
 .hero h1 {
   font-size: clamp(28px, 3.7vw, 46px);
@@ -727,9 +813,21 @@ main {
 .rank-delta.down { color: var(--bad); }
 .cell-player {
   display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.cell-player-text {
+  display: flex;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
+}
+.player-avatar {
+  flex: none;
+}
+.board-item.is-jsn .player-avatar {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--action), 0 6px 16px -6px rgba(105, 190, 40, 0.6);
 }
 .player-name {
   font-weight: 700;
@@ -1583,8 +1681,15 @@ input[type="range"]::-moz-range-thumb {
 }
 .comp-card-head {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  align-items: center;
+  gap: 14px;
+}
+.comp-card-id {
+  flex: 1;
+  min-width: 0;
+}
+.comp-avatar {
+  flex: none;
 }
 .comp-card h3 {
   font-size: 17px;
@@ -2012,6 +2117,9 @@ input[type="range"]::-moz-range-thumb {
 
 @media (max-width: 640px) {
   main { padding: 0 14px 40px; }
+  .hero-title-row { align-items: flex-start; }
+  .hero-portrait .avatar { --avatar-size: 76px !important; border-radius: 16px; }
+  .player-avatar { --avatar-size: 38px !important; }
   .topbar { padding: 10px 14px; }
   .hero { padding: 22px 18px; border-radius: 18px; margin-top: 16px; }
   .hero-probs { grid-template-columns: 1fr; }

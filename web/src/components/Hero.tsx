@@ -2,6 +2,7 @@ import type { DashboardData } from "../types";
 import { num, ordinal, pct } from "../lib/format";
 import { rankBy } from "../lib/model";
 import { MilestoneTrack } from "./MilestoneTrack";
+import { PlayerAvatar } from "./PlayerAvatar";
 
 function verdict(aware: number, blind: number, market: number | null) {
   if (aware >= 0.4) return { tone: "yes", headline: "Yes — he's the favorite.", kicker: "The model has JSN on top even after the QB penalty." };
@@ -34,9 +35,23 @@ export function Hero({ data }: { data: DashboardData }) {
           <p className="eyebrow">
             The verdict · {data.meta.season} season · entering Week {data.meta.remaining_weeks[0]}
           </p>
-          <h1 id="hero-title">
-            Can <span className="accent">Jaxon Smith-Njigba</span> win the {data.meta.season} NFL MVP?
-          </h1>
+          <div className="hero-title-row">
+            <div className="hero-portrait">
+              <PlayerAvatar
+                name={jp.player_name}
+                team={jp.team}
+                src={jsn?.headshot_url}
+                size={112}
+                variant="portrait"
+              />
+              <span className="hero-portrait-tag">
+                {jp.position} · {jp.team}
+              </span>
+            </div>
+            <h1 id="hero-title">
+              Can <span className="accent">{jp.player_name}</span> win the {data.meta.season} NFL MVP?
+            </h1>
+          </div>
           <p className={`verdict verdict-${v.tone}`}>
             <strong>{v.headline}</strong> <span>{v.kicker}</span>
           </p>
