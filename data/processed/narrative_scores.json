@@ -1,0 +1,91 @@
+{
+  "season": 2026,
+  "week": 17,
+  "generated_at_utc": "2026-12-30T09:29:31Z",
+  "scoring_method": "heuristic",
+  "scores": {
+    "Jaxon Smith-Njigba": {
+      "score": 0.842,
+      "momentum": 0.709,
+      "signature_wins": 0.599,
+      "mvp_chatter": 0.704,
+      "summary": "Surging narrative: a game-winning TD and national pundit endorsements drive the case, tempered by an OPOY-consolation risk.",
+      "sources": [
+        "Seahawks Wire (USA Today)",
+        "Fox News / OutKick",
+        "NFL.com Week 17 MVP Tracker"
+      ]
+    },
+    "Josh Allen": {
+      "score": 0.607,
+      "momentum": 0.424,
+      "signature_wins": 0.816,
+      "mvp_chatter": 0.342,
+      "summary": "Surging narrative: a run of comeback wins and signature wins drive the case, tempered by a late-season dip.",
+      "sources": [
+        "NFL.com Week 17 MVP Tracker & DAZN"
+      ]
+    },
+    "Brock Purdy": {
+      "score": 0.52,
+      "momentum": -0.464,
+      "signature_wins": 0.269,
+      "mvp_chatter": 0.689,
+      "summary": "Slipping narrative: front-runner status and a lead that has held drive the case, tempered by a Week 16 stinker.",
+      "sources": [
+        "NFL.com Week 17 MVP Tracker",
+        "FanDuel Research / Yahoo Sports"
+      ]
+    },
+    "Joe Burrow": {
+      "score": 0.274,
+      "momentum": -0.045,
+      "signature_wins": 0.31,
+      "mvp_chatter": 0.272,
+      "summary": "Steady narrative: a late climb and top-five tracker placement drive the case, tempered by a late-season dip.",
+      "sources": [
+        "NFL.com Week 17 MVP Tracker & Touchdown Wire"
+      ]
+    },
+    "Dak Prescott": {
+      "score": 0.22,
+      "momentum": 0.0,
+      "signature_wins": 0.168,
+      "mvp_chatter": 0.245,
+      "summary": "Steady narrative: historic statistical production and elite efficiency metrics drive the case, tempered by fringe-candidate status.",
+      "sources": [
+        "NFL.com / General Week 17 Buzz"
+      ]
+    },
+    "Jahmyr Gibbs": {
+      "score": 0.212,
+      "momentum": -0.62,
+      "signature_wins": 0.31,
+      "mvp_chatter": 0.294,
+      "summary": "Fading narrative: historic statistical production drives the case, tempered by a capped late surge.",
+      "sources": [
+        "NFL.com Week 17 MVP Tracker"
+      ]
+    },
+    "Jared Goff": {
+      "score": 0.204,
+      "momentum": -0.179,
+      "signature_wins": 0.354,
+      "mvp_chatter": 0.14,
+      "summary": "Slipping narrative: elite efficiency metrics and a contender's record drive the case, tempered by fringe-candidate status.",
+      "sources": [
+        "NFL.com / General Week 17 Buzz"
+      ]
+    },
+    "Jordan Love": {
+      "score": 0.144,
+      "momentum": -0.496,
+      "signature_wins": 0.232,
+      "mvp_chatter": 0.144,
+      "summary": "Slipping narrative: historic statistical production drives the case, tempered by a recent loss.",
+      "sources": [
+        "NFL.com / General Week 17 Buzz"
+      ]
+    }
+  }
+}
