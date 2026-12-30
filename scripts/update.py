@@ -39,7 +39,7 @@ def _write_json(path, payload):
     temp.replace(path)
 
 
-def _narratives(headlines):
+def _narratives(headlines, posts=None):
     path = PROCESSED / "narrative_scores.json"
     try:
         from src.narrative import build_output
@@ -47,7 +47,7 @@ def _narratives(headlines):
         build_output = None
     if build_output is not None:
         try:
-            output = build_output(headlines, mode="heuristic")
+            output = build_output(headlines, mode="heuristic", x_payload=posts)
             _write_json(path, output)
             return output["scores"], output["scoring_method"]
         except Exception as exc:
@@ -143,7 +143,7 @@ def update(offline=False):
         json.loads((RAW_DIR / f"{name}_2026_w17.json").read_text(encoding="utf-8"))
         for name in ("odds", "headlines", "x_posts")
     ]
-    scores, method = _narratives(headlines)
+    scores, method = _narratives(headlines, posts)
     meta = _metadata(schedules, source, odds, headlines, posts, method)
     remaining = get_remaining_schedule_2026(schedules)
     models = train_models(candidates)

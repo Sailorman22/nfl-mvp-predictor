@@ -207,3 +207,13 @@ def test_narrative_fallback(monkeypatch, tmp_path):
     saved = {JSN: {"score": 0.75, "summary": "Strong finish"}}
     (tmp_path / "narrative_scores.json").write_text(json.dumps({"scores": saved}))
     assert update._narratives({})[0] == saved
+
+
+def test_update_narratives_include_x_posts(monkeypatch, tmp_path):
+    monkeypatch.setattr(update, "PROCESSED", tmp_path)
+    headlines = json.loads((update.RAW_DIR / "headlines_2026_w17.json").read_text())
+    posts = json.loads((update.RAW_DIR / "x_posts_2026_w17.json").read_text())
+    scores, _ = update._narratives(headlines, posts)
+    saved = json.loads((tmp_path / "narrative_scores.json").read_text())
+    assert saved["inputs"]["x_posts"] == sum(len(c["posts"]) for c in posts["candidates"].values())
+    assert scores[JSN]["x_post_count"] > 0
