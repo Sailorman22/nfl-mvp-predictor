@@ -1,4 +1,4 @@
-"""Tests for src/narrative.py (heuristic rubric, LLM mode + fallback, CLI output)."""
+"""Tests for src/narrative.py (heuristic rubric, X-post blending, LLM mode + fallback, CLI output)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,9 @@ import pytest
 
 from src import narrative as nar
 
-REAL_INPUT = Path(__file__).resolve().parent.parent / "data" / "raw" / "headlines_2026_w17.json"
+RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
+REAL_INPUT = RAW / "headlines_2026_w17.json"
+REAL_X_INPUT = RAW / "x_posts_2026_w17.json"
 
 
 @pytest.fixture(scope="module")
@@ -22,6 +24,16 @@ def payload() -> dict:
 @pytest.fixture(scope="module")
 def heuristic_scores(payload) -> dict:
     return nar.score_heuristic(payload)
+
+
+@pytest.fixture(scope="module")
+def x_payload() -> dict:
+    return nar.load_x_posts(REAL_X_INPUT)
+
+
+@pytest.fixture(scope="module")
+def combined(payload, heuristic_scores, x_payload) -> dict:
+    return nar.combine_scores(heuristic_scores, payload, x_payload)
 
 
 def _assert_entry_shape(entry: dict) -> None:
@@ -147,6 +159,170 @@ def test_trend_labels():
     assert nar._trend_label(0.0) == "Steady"
     assert nar._trend_label(-0.3) == "Slipping"
     assert nar._trend_label(-0.8) == "Fading"
+
+
+# --------------------------------------------------------------------------- #
+# Combined headlines + X posts
+# --------------------------------------------------------------------------- #
+def _post(text: str, likes: int = 0, reposts: int = 0, created: str = "2026-12-30T08:00:00Z") -> dict:
+    return {"text": text, "likes": likes, "reposts": reposts, "replies": 0, "quotes": 0, "created_at": created}
+
+
+def _x_snapshot(posts_by_name: dict, pulled: str = "2026-12-30T09:00:00Z") -> dict:
+    return {
+        "season": 2026, "week": 17, "pulled_at_utc": pulled,
+        "candidates": {
+            n: {"query": n, "post_count": len(ps), "error": None, "posts": ps}
+            for n, ps in posts_by_name.items()
+        },
+    }
+
+
+def test_real_x_snapshot_loads(x_payload):
+    assert x_payload["season"] == 2026 and x_payload["week"] == 17
+    grouped = nar.group_x_posts(x_payload)
+    assert len(grouped) == 10
+    assert sum(len(p) for p in grouped.values()) == 249
+
+
+def test_default_x_path_and_missing_file(tmp_path):
+    assert nar.default_x_path(REAL_INPUT) == REAL_X_INPUT
+    assert nar.load_x_posts(tmp_path / "nope.json") is None
+    assert nar.load_x_posts(None) is None
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"posts": []}))
+    with pytest.raises(ValueError):
+        nar.load_x_posts(bad)
+
+
+def test_combined_covers_union_of_candidates(payload, x_payload, combined):
+    expected = {a["candidate"] for a in payload["articles"]} | set(x_payload["candidates"])
+    assert set(combined) == expected
+    # Caleb Williams and Bryce Young have X chatter but no headlines this week.
+    for name in ("Caleb Williams", "Bryce Young"):
+        assert combined[name]["news_count"] == 0
+        assert combined[name]["x_post_count"] == 25
+        assert combined[name]["sources"] == ["X (25 posts)"]
+        assert "no national MVP headlines" in combined[name]["summary"]
+
+
+def test_combined_entries_record_both_counts(payload, combined):
+    news_counts = {n: len(a) for n, a in nar.group_articles(payload).items()}
+    assert sum(e["news_count"] for e in combined.values()) == len(payload["articles"])
+    assert sum(e["x_post_count"] for e in combined.values()) == 249
+    for name, entry in combined.items():
+        _assert_entry_shape(entry)
+        assert entry["news_count"] == news_counts.get(name, 0)
+        assert entry["sources"][-1] == f"X ({entry['x_post_count']} posts)"
+        assert -1.0 <= entry["x_sentiment"] <= 1.0
+        for key in ("x_mvp_chatter", "x_buzz", "x_score", "news_score"):
+            assert 0.0 <= entry[key] <= 1.0
+        assert isinstance(entry["x_engagement"], int) and entry["x_engagement"] >= 0
+        assert "X chatter is" in entry["summary"]
+
+
+def test_combined_score_is_the_documented_blend(heuristic_scores, combined):
+    for name, news in heuristic_scores.items():
+        entry = combined[name]
+        assert entry["news_score"] == news["score"]
+        expected = (1 - nar.X_WEIGHT) * news["score"] + nar.X_WEIGHT * entry["x_score"]
+        assert entry["score"] == pytest.approx(expected, abs=1e-3)
+        assert entry["signature_wins"] == news["signature_wins"]  # news-only dimension
+
+
+def test_combined_keeps_news_led_week17_ordering(combined):
+    s = {k: v["score"] for k, v in combined.items()}
+    assert max(s, key=s.get) == "Jaxon Smith-Njigba"
+    top3 = sorted(s, key=s.get, reverse=True)[:3]
+    assert set(top3) == {"Jaxon Smith-Njigba", "Josh Allen", "Brock Purdy"}
+
+
+def test_missing_x_file_falls_back_to_news_only(payload, heuristic_scores):
+    news_only = nar.combine_scores(heuristic_scores, payload, None)
+    assert set(news_only) == set(heuristic_scores)
+    for name, entry in news_only.items():
+        assert entry["x_post_count"] == 0
+        assert entry["news_count"] >= 1
+        for key in ("score", "momentum", "signature_wins", "mvp_chatter", "summary", "sources"):
+            assert entry[key] == heuristic_scores[name][key]
+        assert "x_score" not in entry
+
+
+def test_x_positive_vs_negative_posts():
+    names = ("Joe Burrow",)
+    hot = nar.score_candidate_x("Joe Burrow", [
+        _post("Joe Burrow is the MVP, MVP MVP chants all night", likes=200, reposts=20),
+        _post("#JoeBurrow4MVP historic season, elite play", likes=50),
+    ], names)
+    cold = nar.score_candidate_x("Joe Burrow", [
+        _post("Joe Burrow shouldn't be MVP, total fraud", likes=200, reposts=20),
+        _post("Burrow is overrated and can't win MVP", likes=50),
+    ], names)
+    assert hot["x_sentiment"] > 0.3 > -0.3 > cold["x_sentiment"]
+    assert hot["x_mvp_chatter"] > cold["x_mvp_chatter"]
+    assert hot["x_score"] > cold["x_score"]
+    assert hot["x_post_count"] == cold["x_post_count"] == 2
+    assert nar.x_clause(hot).startswith("X chatter is bullish across 2 posts")
+    assert nar.x_clause(cold).startswith("X chatter is skeptical")
+
+
+def test_x_cues_are_scoped_to_the_candidates_mention():
+    names = ("Brock Purdy", "Jaxon Smith-Njigba")
+    post = _post(
+        "Brock Purdy shouldn't be MVP after that bad game. " + "x" * 120 + " JSN is the MVP, no doubt."
+    )
+    purdy = nar.score_candidate_x("Brock Purdy", [post], names)
+    jsn = nar.score_candidate_x("Jaxon Smith-Njigba", [post], names)
+    assert purdy["x_sentiment"] < 0 < jsn["x_sentiment"]
+
+
+def test_x_engagement_split_across_named_candidates():
+    names = ("Brock Purdy", "Joe Burrow", "Josh Allen", "Jared Goff")
+    solo = nar.score_candidate_x("Brock Purdy", [_post("Brock Purdy MVP talk", likes=1000)], names)
+    shared = nar.score_candidate_x(
+        "Brock Purdy", [_post("Brock Purdy, Joe Burrow, Josh Allen, Jared Goff MVP talk", likes=1000)], names
+    )
+    assert solo["x_engagement"] == shared["x_engagement"] == 1000  # raw total is reported unsplit
+    assert solo["x_buzz"] > shared["x_buzz"]
+
+
+def test_x_unnamed_and_off_topic_posts_earn_less_buzz():
+    names = ("Dak Prescott", "Jaxon Smith-Njigba")
+    viral_other = _post("Recap of the night: #JSN4MVP and a broken rib on MNF", likes=2500)
+    named = _post("Dak Prescott deserves MVP votes", likes=2500)
+    assert nar.mention_window(viral_other["text"], "Dak Prescott", names)[1] == pytest.approx(
+        nar.X_UNNAMED_FOCUS / 2
+    )
+    assert (nar.score_candidate_x("Dak Prescott", [viral_other], names)["x_buzz"]
+            < nar.score_candidate_x("Dak Prescott", [named], names)["x_buzz"])
+    # The #JSN4MVP tag is JSN's endorsement, not Dak's.
+    assert nar._own_hashtag(viral_other["text"], "Jaxon Smith-Njigba")
+    assert not nar._own_hashtag(viral_other["text"], "Dak Prescott")
+
+
+def test_x_recency_and_engagement_helpers():
+    ref = datetime(2026, 12, 30, 12, tzinfo=timezone.utc)
+    assert nar._x_recency_weight(ref, ref) == 1.0
+    assert nar._x_recency_weight(datetime(2026, 12, 27, 0, tzinfo=timezone.utc), ref) == pytest.approx(0.5)
+    assert nar._x_recency_weight(None, ref) == 1.0
+    assert nar.post_engagement({"likes": 10, "reposts": 2, "replies": 3, "quotes": 2}) == 20.0
+    assert nar.post_engagement({"likes": "bad", "reposts": None}) == 0.0
+
+
+def test_x_empty_or_errored_pulls():
+    empty = nar.score_candidate_x("Josh Allen", [])
+    assert empty["x_post_count"] == 0 and empty["x_score"] == pytest.approx(0.15)  # neutral sentiment only
+    snap = _x_snapshot({"Josh Allen": [], "Nobody Real": []})
+    snap["candidates"]["Josh Allen"]["error"] = "rate limited"
+    news = {"Josh Allen": nar.score_candidate_heuristic([_article("comeback win")])}
+    out = nar.combine_scores(news, {"articles": [dict(_article("comeback win"), candidate="Josh Allen")]}, snap)
+    assert set(out) == {"Josh Allen"}  # candidates with neither news nor posts are dropped
+    assert out["Josh Allen"]["x_post_count"] == 0
+    assert out["Josh Allen"]["score"] == news["Josh Allen"]["score"]
+
+
+def test_x_signal_is_deterministic(payload, heuristic_scores, x_payload, combined):
+    assert nar.combine_scores(heuristic_scores, payload, x_payload) == combined
 
 
 # --------------------------------------------------------------------------- #
@@ -294,15 +470,40 @@ def test_call_claude_passes_prompt_on_stdin(monkeypatch):
 # --------------------------------------------------------------------------- #
 # Output document + CLI
 # --------------------------------------------------------------------------- #
-def test_build_output_matches_schema(payload):
+def test_build_output_matches_schema(payload, x_payload):
     ts = datetime(2026, 12, 30, 9, 30, tzinfo=timezone.utc)
-    out = nar.build_output(payload, mode="heuristic", generated_at=ts)
+    out = nar.build_output(payload, mode="heuristic", generated_at=ts, x_payload=x_payload)
     assert out["season"] == 2026 and out["week"] == 17
     assert out["generated_at_utc"] == "2026-12-30T09:30:00Z"
     assert out["scoring_method"] == "heuristic"
     assert "fallback_reason" not in out
+    assert out["inputs"] == {
+        "news_articles": 11, "x_posts": 249, "x_pulled_at_utc": x_payload["pulled_at_utc"],
+        "blend": {"news": 0.75, "x": 0.25},
+    }
     scores = list(out["scores"].values())
+    assert len(scores) == 10
     assert [s["score"] for s in scores] == sorted((s["score"] for s in scores), reverse=True)
+
+
+def test_build_output_without_x_is_news_only(payload, heuristic_scores):
+    out = nar.build_output(payload, mode="heuristic")
+    assert out["inputs"]["x_posts"] == 0 and out["inputs"]["x_pulled_at_utc"] is None
+    assert out["inputs"]["blend"]["x"] == 0.0
+    assert {k: v["score"] for k, v in out["scores"].items()} == {
+        k: v["score"] for k, v in heuristic_scores.items()
+    }
+
+
+def test_llm_mode_blends_x_and_scores_x_only_candidates(payload, x_payload, monkeypatch):
+    names = list(nar.group_articles(payload))
+    monkeypatch.setattr(nar, "call_claude", lambda *a, **k: json.dumps({"scores": _llm_scores_for(names)}))
+    out = nar.build_output(payload, mode="llm", x_payload=x_payload)
+    assert out["scoring_method"] == nar.DEFAULT_MODEL
+    first = out["scores"][names[0]]
+    assert first["news_score"] == 0.5 and first["x_post_count"] == 25
+    assert first["summary"].startswith(f"{names[0]} is in the conversation; X chatter is")
+    assert "Caleb Williams" in out["scores"]  # X-only candidate backfilled with the rubric
 
 
 def test_build_output_rejects_unknown_mode(payload):
@@ -323,9 +524,36 @@ def test_cli_heuristic_writes_file(tmp_path, capsys):
     data = json.loads(out.read_text())
     assert data["scoring_method"] == "heuristic"
     assert "Jaxon Smith-Njigba" in data["scores"]
+    assert data["inputs"]["x_posts"] == 249  # X file auto-discovered next to --input
     for entry in data["scores"].values():
         _assert_entry_shape(entry)
-    assert "Jaxon Smith-Njigba" in capsys.readouterr().out
+        assert entry["x_post_count"] > 0
+    stdout = capsys.readouterr().out
+    assert "Jaxon Smith-Njigba" in stdout and "11 articles + 249 X posts" in stdout
+
+
+def test_cli_missing_x_file_is_graceful(tmp_path, capsys):
+    headlines = tmp_path / "headlines_2026_w17.json"
+    headlines.write_text(REAL_INPUT.read_text())
+    out = tmp_path / "ns.json"
+    assert nar.main(["--input", str(headlines), "--output", str(out)]) == 0
+    data = json.loads(out.read_text())
+    assert data["inputs"]["x_posts"] == 0
+    assert all(e["x_post_count"] == 0 for e in data["scores"].values())
+    assert "no X posts" in capsys.readouterr().err
+
+
+def test_cli_no_x_and_explicit_x_path(tmp_path):
+    out = tmp_path / "ns.json"
+    nar.main(["--input", str(REAL_INPUT), "--output", str(out), "--no-x"])
+    assert json.loads(out.read_text())["inputs"]["x_posts"] == 0
+    snap = tmp_path / "custom_x.json"
+    snap.write_text(json.dumps(_x_snapshot({"Josh Allen": [_post("Josh Allen is the MVP")]})))
+    nar.main(["--input", str(REAL_INPUT), "--output", str(out), "--x-posts", str(snap)])
+    data = json.loads(out.read_text())
+    assert data["inputs"]["x_posts"] == 1
+    assert data["scores"]["Josh Allen"]["x_post_count"] == 1
+    assert data["scores"]["Josh Allen"]["sources"][-1] == "X (1 post)"
 
 
 def test_cli_llm_mode_falls_back_without_claude(tmp_path, capsys):
