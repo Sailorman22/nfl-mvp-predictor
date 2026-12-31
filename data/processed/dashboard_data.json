@@ -6,15 +6,15 @@
       17,
       18
     ],
-    "generated_at_utc": "2026-12-31T00:25:00Z",
+    "generated_at_utc": "2026-12-31T01:05:34Z",
     "model_name": "Regularized Logistic Regression (L2)",
     "training_seasons": "1999-2025 (27 seasons)",
     "data_sources": [
       {
         "name": "nflverse (nflreadpy)",
-        "status": "live_snapshot",
-        "pulled_at": "2026-12-30",
-        "note": "1999-2026 regular season stats and schedules through Week 16 (cached parquet snapshot of live data)."
+        "status": "live",
+        "pulled_at": "2026-12-31T01:05:34Z",
+        "note": "1999-2026 regular season stats and schedules through Week 16 (live pull)."
       },
       {
         "name": "Historical AP MVP Labels",
@@ -29,22 +29,16 @@
         "note": "Wikipedia AP OPOY table (1999-2025). Used to label similar seasons."
       },
       {
-        "name": "Sportsbook & Market Odds",
-        "status": "live_snapshot",
-        "pulled_at": "2026-12-30T09:15:00Z",
-        "note": "Shown for comparison only, never used in a prediction. From CypherOdds (Polymarket, Kalshi, FanDuel NJ, BetRivers NJ) and BettorEdge"
+        "name": "Media buzz",
+        "status": "live",
+        "pulled_at": "2026-12-31T01:05:31+00:00",
+        "note": "93 headlines from one Google News search for \"NFL MVP\" over seven days. Buzz is the share that name a player."
       },
       {
-        "name": "Week 17 News Headlines",
-        "status": "live_snapshot",
-        "pulled_at": "2026-12-30T09:15:00Z",
-        "note": "11 MVP articles. Narrative scoring uses heuristic."
-      },
-      {
-        "name": "Week 17 X Posts",
-        "status": "live_snapshot",
-        "pulled_at": "2026-12-30T09:39:34.900Z",
-        "note": "249 posts from X API via connectors/x (search_posts_all, max 25 results/candidate, last 7 days)."
+        "name": "Prediction market",
+        "status": "live",
+        "pulled_at": "2026-12-31T01:05:33+00:00",
+        "note": "Polymarket prices, shown for comparison only and never used in a prediction."
       }
     ]
   },
@@ -62,10 +56,9 @@
       "mvp_prob": 0.39942992137450223,
       "mvp_prob_position_blind": 0.4182214536281474,
       "model_score": -0.7257254083505451,
-      "market_implied_prob": 0.69,
-      "market_odds_american": "-223",
-      "narrative_score": 0.49,
-      "narrative_summary": "Slipping narrative: front-runner status and a lead that has held drive the case, tempered by a Week 16 stinker; X chatter is mixed across 25 posts (13 engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.622,
+      "buzz": 0.6339623275567249,
+      "headlines": 45,
       "name": "Brock Purdy",
       "stats": {
         "passing_yards": 3682,
@@ -206,10 +199,9 @@
       "mvp_prob": 0.30682201134490505,
       "mvp_prob_position_blind": 0.09831056841152438,
       "model_score": -0.9894959304853828,
-      "market_implied_prob": 0.165,
-      "market_odds_american": "+525",
-      "narrative_score": 0.547,
-      "narrative_summary": "Surging narrative: a run of comeback wins and signature wins drive the case, tempered by a late-season dip; X chatter is warm across 25 posts (3 engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.2095,
+      "buzz": 0.4715317325022118,
+      "headlines": 33,
       "name": "Josh Allen",
       "stats": {
         "passing_yards": 3668,
@@ -352,10 +344,9 @@
       "mvp_prob": 0.09221118139540674,
       "mvp_prob_position_blind": 0.17770984553945435,
       "model_score": -2.191682345857588,
-      "market_implied_prob": 0.145,
-      "market_odds_american": "+590",
-      "narrative_score": 0.751,
-      "narrative_summary": "Surging narrative: a game-winning TD and national pundit endorsements drive the case, tempered by an OPOY-consolation risk; X chatter is warm across 25 posts (3 engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.133,
+      "buzz": 0.3658399857906933,
+      "headlines": 25,
       "name": "Jaxon Smith-Njigba",
       "stats": {
         "passing_yards": 14,
@@ -494,10 +485,9 @@
       "mvp_prob": 0.07307713306016629,
       "mvp_prob_position_blind": 0.0944446724963674,
       "model_score": -2.4242482417523528,
-      "market_implied_prob": 0.013,
-      "market_odds_american": "+7500",
-      "narrative_score": 0.325,
-      "narrative_summary": "Steady narrative: a late climb and top-five tracker placement drive the case, tempered by a late-season dip; X chatter is warm across 24 posts (33 engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.0035,
+      "buzz": 0.12610542809490277,
+      "headlines": 9,
       "name": "Joe Burrow",
       "stats": {
         "passing_yards": 4133,
@@ -638,9 +628,8 @@
       "mvp_prob_position_blind": 0.054510349815664556,
       "model_score": -3.6584940675483715,
       "market_implied_prob": null,
-      "market_odds_american": null,
-      "narrative_score": null,
-      "narrative_summary": "",
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "Chuba Hubbard",
       "stats": {
         "passing_yards": 0,
@@ -781,10 +770,9 @@
       "mvp_prob": 0.01912947881484045,
       "mvp_prob_position_blind": 0.051908893980904466,
       "model_score": -3.7645332036440493,
-      "market_implied_prob": null,
-      "market_odds_american": null,
-      "narrative_score": null,
-      "narrative_summary": "",
+      "market_implied_prob": 0.0005,
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "Christian McCaffrey",
       "stats": {
         "passing_yards": 0,
@@ -921,10 +909,9 @@
       "mvp_prob": 0.01872185541535435,
       "mvp_prob_position_blind": 0.0425234397750902,
       "model_score": -3.786072162130136,
-      "market_implied_prob": 0.029,
-      "market_odds_american": "+3233",
-      "narrative_score": 0.272,
-      "narrative_summary": "Fading narrative: historic statistical production drives the case, tempered by a capped late surge; X chatter is warm across 25 posts (210 engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.023,
+      "buzz": 0.07798653914812928,
+      "headlines": 5,
       "name": "Jahmyr Gibbs",
       "stats": {
         "passing_yards": 0,
@@ -1068,10 +1055,9 @@
       "mvp_prob": 0.009719383159698197,
       "mvp_prob_position_blind": 0.003326929936327032,
       "model_score": -4.441641586813963,
-      "market_implied_prob": 0.01,
-      "market_odds_american": "+9900",
-      "narrative_score": 0.248,
-      "narrative_summary": "Slipping narrative: elite efficiency metrics and a contender's record drive the case, tempered by fringe-candidate status; X chatter is warm across 25 posts (54 engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.0005,
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "Jared Goff",
       "stats": {
         "passing_yards": 4015,
@@ -1208,10 +1194,9 @@
       "mvp_prob": 0.009057340123385606,
       "mvp_prob_position_blind": 0.0032500669241903274,
       "model_score": -4.5121882500009685,
-      "market_implied_prob": null,
-      "market_odds_american": null,
-      "narrative_score": null,
-      "narrative_summary": "",
+      "market_implied_prob": 0.0005,
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "Trevor Lawrence",
       "stats": {
         "passing_yards": 3308,
@@ -1348,10 +1333,9 @@
       "mvp_prob": 0.00870657751340726,
       "mvp_prob_position_blind": 0.002777257832975128,
       "model_score": -4.551684966303089,
-      "market_implied_prob": 0.01,
-      "market_odds_american": "+9900",
-      "narrative_score": 0.311,
-      "narrative_summary": "Steady narrative: historic statistical production and elite efficiency metrics drive the case, tempered by fringe-candidate status; X chatter is warm across 25 posts (3.7K engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.0005,
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "Dak Prescott",
       "stats": {
         "passing_yards": 4001,
@@ -1488,10 +1472,9 @@
       "mvp_prob": 0.008138778000301232,
       "mvp_prob_position_blind": 0.002293069390908557,
       "model_score": -4.619123696404406,
-      "market_implied_prob": 0.01,
-      "market_odds_american": "+9900",
-      "narrative_score": 0.251,
-      "narrative_summary": "Slipping narrative: historic statistical production drives the case, tempered by a recent loss; X chatter is warm across 25 posts (206 engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.0005,
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "Jordan Love",
       "stats": {
         "passing_yards": 4147,
@@ -1628,10 +1611,9 @@
       "mvp_prob": 0.006793616150467211,
       "mvp_prob_position_blind": 0.002874092778703731,
       "model_score": -4.799780372506035,
-      "market_implied_prob": 0.01,
-      "market_odds_american": "+9900",
-      "narrative_score": 0.252,
-      "narrative_summary": "Steady narrative: no national MVP headlines this week; X chatter is mixed across 25 posts (146 engagements), led by fans making his MVP case.",
+      "market_implied_prob": null,
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "Bryce Young",
       "stats": {
         "passing_yards": 4034,
@@ -1769,9 +1751,8 @@
       "mvp_prob_position_blind": 0.019230116036045627,
       "model_score": -4.8245603427082315,
       "market_implied_prob": null,
-      "market_odds_american": null,
-      "narrative_score": null,
-      "narrative_summary": "",
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "James Cook",
       "stats": {
         "passing_yards": 0,
@@ -1908,10 +1889,9 @@
       "mvp_prob": 0.003942658168973321,
       "mvp_prob_position_blind": 0.0034832200739052404,
       "model_score": -5.343908584332585,
-      "market_implied_prob": 0.01,
-      "market_odds_american": "+9900",
-      "narrative_score": 0.279,
-      "narrative_summary": "Steady narrative: no national MVP headlines this week; X chatter is warm across 25 posts (535 engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.0085,
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "Caleb Williams",
       "stats": {
         "passing_yards": 3039,
@@ -2048,10 +2028,9 @@
       "mvp_prob": 0.0033947637513278882,
       "mvp_prob_position_blind": 0.0009228801329429522,
       "model_score": -5.4935295709845615,
-      "market_implied_prob": 0.01,
-      "market_odds_american": "+9900",
-      "narrative_score": null,
-      "narrative_summary": "",
+      "market_implied_prob": 0.0005,
+      "buzz": 0.0,
+      "headlines": 0,
       "name": "Patrick Mahomes",
       "stats": {
         "passing_yards": 3746,
@@ -4491,7 +4470,7 @@
         "max_tds": 14,
         "best_yards": 410,
         "best_tds": 4,
-        "buzz": 0.49,
+        "buzz": 0.6339623275567249,
         "base": {
           "is_qb": 1.0,
           "team_win_pct": 0.8666666666666667,
@@ -4526,7 +4505,7 @@
         "max_tds": 14,
         "best_yards": 357,
         "best_tds": 5,
-        "buzz": 0.547,
+        "buzz": 0.4715317325022118,
         "base": {
           "is_qb": 1.0,
           "team_win_pct": 0.8666666666666667,
@@ -4561,7 +4540,7 @@
         "max_tds": 12,
         "best_yards": 171,
         "best_tds": 3,
-        "buzz": 0.751,
+        "buzz": 0.3658399857906933,
         "base": {
           "is_qb": 0.0,
           "team_win_pct": 0.6666666666666666,
@@ -4596,7 +4575,7 @@
         "max_tds": 14,
         "best_yards": 472,
         "best_tds": 6,
-        "buzz": 0.325,
+        "buzz": 0.12610542809490277,
         "base": {
           "is_qb": 1.0,
           "team_win_pct": 0.6666666666666666,
@@ -4631,7 +4610,7 @@
         "max_tds": 12,
         "best_yards": 220,
         "best_tds": 3,
-        "buzz": null,
+        "buzz": 0.0,
         "base": {
           "is_qb": 0.0,
           "team_win_pct": 0.6,
@@ -4666,7 +4645,7 @@
         "max_tds": 12,
         "best_yards": 223,
         "best_tds": 3,
-        "buzz": null,
+        "buzz": 0.0,
         "base": {
           "is_qb": 0.0,
           "team_win_pct": 0.8666666666666667,
@@ -4701,7 +4680,7 @@
         "max_tds": 12,
         "best_yards": 252,
         "best_tds": 3,
-        "buzz": 0.272,
+        "buzz": 0.07798653914812928,
         "base": {
           "is_qb": 0.0,
           "team_win_pct": 0.8,
@@ -4736,7 +4715,7 @@
         "max_tds": 14,
         "best_yards": 412,
         "best_tds": 4,
-        "buzz": 0.248,
+        "buzz": 0.0,
         "base": {
           "is_qb": 1.0,
           "team_win_pct": 0.8,
@@ -4764,7 +4743,7 @@
         "blind": -0.5534476849604797,
         "prob_aware": 0.39942992137450223,
         "prob_blind": 0.4182214536281474,
-        "buzz": 0.49
+        "buzz": 0.6339623275567249
       },
       {
         "name": "Josh Allen",
@@ -4772,7 +4751,7 @@
         "blind": -2.0013272373727933,
         "prob_aware": 0.30682201134490505,
         "prob_blind": 0.09831056841152438,
-        "buzz": 0.547
+        "buzz": 0.4715317325022118
       },
       {
         "name": "Jaxon Smith-Njigba",
@@ -4780,7 +4759,7 @@
         "blind": -1.4093066315379748,
         "prob_aware": 0.09221118139540674,
         "prob_blind": 0.17770984553945435,
-        "buzz": 0.751
+        "buzz": 0.3658399857906933
       },
       {
         "name": "Joe Burrow",
@@ -4788,7 +4767,7 @@
         "blind": -2.041444583750404,
         "prob_aware": 0.07307713306016629,
         "prob_blind": 0.0944446724963674,
-        "buzz": 0.325
+        "buzz": 0.12610542809490277
       },
       {
         "name": "Chuba Hubbard",
@@ -4796,7 +4775,7 @@
         "blind": -2.5910681820489216,
         "prob_aware": 0.021269405417705018,
         "prob_blind": 0.054510349815664556,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Christian McCaffrey",
@@ -4804,7 +4783,7 @@
         "blind": -2.639968627425481,
         "prob_aware": 0.01912947881484045,
         "prob_blind": 0.051908893980904466,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Jahmyr Gibbs",
@@ -4812,7 +4791,7 @@
         "blind": -2.83940332254644,
         "prob_aware": 0.01872185541535435,
         "prob_blind": 0.0425234397750902,
-        "buzz": 0.272
+        "buzz": 0.07798653914812928
       },
       {
         "name": "Jared Goff",
@@ -4820,7 +4799,7 @@
         "blind": -5.387408832862665,
         "prob_aware": 0.009719383159698197,
         "prob_blind": 0.003326929936327032,
-        "buzz": 0.248
+        "buzz": 0.0
       },
       {
         "name": "Trevor Lawrence",
@@ -4828,7 +4807,7 @@
         "blind": -5.410783182374856,
         "prob_aware": 0.009057340123385606,
         "prob_blind": 0.0032500669241903274,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Dak Prescott",
@@ -4836,7 +4815,7 @@
         "blind": -5.56799472068041,
         "prob_aware": 0.00870657751340726,
         "prob_blind": 0.002777257832975128,
-        "buzz": 0.311
+        "buzz": 0.0
       },
       {
         "name": "Jordan Love",
@@ -4844,7 +4823,7 @@
         "blind": -5.759567505083,
         "prob_aware": 0.008138778000301232,
         "prob_blind": 0.002293069390908557,
-        "buzz": 0.251
+        "buzz": 0.0
       },
       {
         "name": "Bryce Young",
@@ -4852,7 +4831,7 @@
         "blind": -5.533721701345251,
         "prob_aware": 0.006793616150467211,
         "prob_blind": 0.002874092778703731,
-        "buzz": 0.252
+        "buzz": 0.0
       },
       {
         "name": "James Cook",
@@ -4860,7 +4839,7 @@
         "blind": -3.6329811768648304,
         "prob_aware": 0.006627339221762084,
         "prob_blind": 0.019230116036045627,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Caleb Williams",
@@ -4868,7 +4847,7 @@
         "blind": -5.341501596017306,
         "prob_aware": 0.003942658168973321,
         "prob_blind": 0.0034832200739052404,
-        "buzz": 0.279
+        "buzz": 0.0
       },
       {
         "name": "Patrick Mahomes",
@@ -4876,7 +4855,7 @@
         "blind": -6.669714690276461,
         "prob_aware": 0.0033947637513278882,
         "prob_blind": 0.0009228801329429522,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Kirk Cousins",
@@ -4884,7 +4863,7 @@
         "blind": -6.516805289497013,
         "prob_aware": 0.003072298541427695,
         "prob_blind": 0.001075357840492734,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Tee Higgins",
@@ -4892,7 +4871,7 @@
         "blind": -4.866274344953068,
         "prob_aware": 0.0018342334610558936,
         "prob_blind": 0.005602340324958173,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Kenneth Walker III",
@@ -4900,7 +4879,7 @@
         "blind": -5.580951605198503,
         "prob_aware": 0.0009135571760470586,
         "prob_blind": 0.0027415053445665385,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Bo Nix",
@@ -4908,7 +4887,7 @@
         "blind": -7.793343168269285,
         "prob_aware": 0.0008758640251209487,
         "prob_blind": 0.0003000265231583047,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Drake Maye",
@@ -4916,7 +4895,7 @@
         "blind": -6.249453678229797,
         "prob_aware": 0.0008358837840635414,
         "prob_blind": 0.001404954745043146,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "C.J. Stroud",
@@ -4924,7 +4903,7 @@
         "blind": -7.949257419175558,
         "prob_aware": 0.000824565896961657,
         "prob_blind": 0.0002567124611602793,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Rome Odunze",
@@ -4932,7 +4911,7 @@
         "blind": -5.926680212782468,
         "prob_aware": 0.0005512687215632884,
         "prob_blind": 0.0019401757422880324,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "D'Andre Swift",
@@ -4940,7 +4919,7 @@
         "blind": -6.035207012205452,
         "prob_aware": 0.000513117576369188,
         "prob_blind": 0.001740638079495442,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Ja'Marr Chase",
@@ -4948,7 +4927,7 @@
         "blind": -6.251670281083738,
         "prob_aware": 0.0004362992188560846,
         "prob_blind": 0.001401843967298727,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Christian Watson",
@@ -4956,7 +4935,7 @@
         "blind": -6.5330937222948124,
         "prob_aware": 0.00036484162270724853,
         "prob_blind": 0.0010579838284159873,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Amon-Ra St. Brown",
@@ -4964,7 +4943,7 @@
         "blind": -6.474175541922024,
         "prob_aware": 0.000362162074240554,
         "prob_blind": 0.0011221912292627954,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Tetairoa McMillan",
@@ -4972,7 +4951,7 @@
         "blind": -6.445444319900897,
         "prob_aware": 0.00033311360128081,
         "prob_blind": 0.0011549007974855758,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Sam Darnold",
@@ -4980,7 +4959,7 @@
         "blind": -8.470968259187758,
         "prob_aware": 0.0002669144440599656,
         "prob_blind": 0.00015235994648310632,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Blake Corum",
@@ -4988,7 +4967,7 @@
         "blind": -6.842984703652377,
         "prob_aware": 0.000248785093788332,
         "prob_blind": 0.0007760596190407519,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Jameson Williams",
@@ -4996,7 +4975,7 @@
         "blind": -6.905622683788184,
         "prob_aware": 0.00022178273704651314,
         "prob_blind": 0.0007289399574753171,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Matthew Stafford",
@@ -5004,7 +4983,7 @@
         "blind": -9.33454611581738,
         "prob_aware": 0.0001908974435549789,
         "prob_blind": 6.424268940539109e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Khalil Shakir",
@@ -5012,7 +4991,7 @@
         "blind": -7.056254856860415,
         "prob_aware": 0.00016190953503408928,
         "prob_blind": 0.000627007932886695,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Bhayshul Tuten",
@@ -5020,7 +4999,7 @@
         "blind": -7.34463659935105,
         "prob_aware": 0.000127394530430051,
         "prob_blind": 0.0004699270407437243,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Geno Smith",
@@ -5028,7 +5007,7 @@
         "blind": -9.092391457806603,
         "prob_aware": 0.00010340889948487251,
         "prob_blind": 8.184462164308343e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Jayden Daniels",
@@ -5036,7 +5015,7 @@
         "blind": -9.745891777971307,
         "prob_aware": 7.861137606394955e-05,
         "prob_blind": 4.25773436064462e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Javonte Williams",
@@ -5044,7 +5023,7 @@
         "blind": -7.973030585677456,
         "prob_aware": 7.403161947349706e-05,
         "prob_blind": 0.00025068156387488,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Cam Ward",
@@ -5052,7 +5031,7 @@
         "blind": -10.173496522329474,
         "prob_aware": 5.8597704756236966e-05,
         "prob_blind": 2.776337003472335e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Matthew Golden",
@@ -5060,7 +5039,7 @@
         "blind": -8.349609048552125,
         "prob_aware": 5.195675773830439e-05,
         "prob_blind": 0.0001720190112094727,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "J.J. McCarthy",
@@ -5068,7 +5047,7 @@
         "blind": -11.34898891517351,
         "prob_aware": 4.688375369854644e-05,
         "prob_blind": 8.569634940875737e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Bucky Irving",
@@ -5076,7 +5055,7 @@
         "blind": -8.443201646783317,
         "prob_aware": 4.517565305992037e-05,
         "prob_blind": 0.00015664974706742314,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Tyler Shough",
@@ -5084,7 +5063,7 @@
         "blind": -10.887232977875922,
         "prob_aware": 4.115265190649393e-05,
         "prob_blind": 1.3598793446934868e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Jacoby Brissett",
@@ -5092,7 +5071,7 @@
         "blind": -11.14610637130722,
         "prob_aware": 3.573009647979352e-05,
         "prob_blind": 1.0497190797140658e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Brock Bowers",
@@ -5100,7 +5079,7 @@
         "blind": -8.828596761849964,
         "prob_aware": 2.8827956359804792e-05,
         "prob_blind": 0.00010655031210145333,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "CeeDee Lamb",
@@ -5108,7 +5087,7 @@
         "blind": -8.93731418859612,
         "prob_aware": 2.7510660188300315e-05,
         "prob_blind": 9.557390867034267e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Aaron Rodgers",
@@ -5116,7 +5095,7 @@
         "blind": -11.599226412675375,
         "prob_aware": 2.5900152239871804e-05,
         "prob_blind": 6.672453523352017e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Deshaun Watson",
@@ -5124,7 +5103,7 @@
         "blind": -11.527864068250382,
         "prob_aware": 2.5409788142806335e-05,
         "prob_blind": 7.166016929064701e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "George Pickens",
@@ -5132,7 +5111,7 @@
         "blind": -9.067254293312931,
         "prob_aware": 2.2812773662053222e-05,
         "prob_blind": 8.392803926178542e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Kyren Williams",
@@ -5140,7 +5119,7 @@
         "blind": -9.383292730439688,
         "prob_aware": 1.6553474104188958e-05,
         "prob_blind": 6.118617829175406e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Chris Olave",
@@ -5148,7 +5127,7 @@
         "blind": -9.404004243570794,
         "prob_aware": 1.5906604450909206e-05,
         "prob_blind": 5.993195324068204e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Rhamondre Stevenson",
@@ -5156,7 +5135,7 @@
         "blind": -9.437561611631676,
         "prob_aware": 1.5046797909763709e-05,
         "prob_blind": 5.7954164907663474e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Baker Mayfield",
@@ -5164,7 +5143,7 @@
         "blind": -11.538889300666828,
         "prob_aware": 1.3959635462691122e-05,
         "prob_blind": 7.087443865978367e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Luther Burden III",
@@ -5172,7 +5151,7 @@
         "blind": -9.408436231064657,
         "prob_aware": 1.366454169905789e-05,
         "prob_blind": 5.966692331192245e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Aaron Jones",
@@ -5180,7 +5159,7 @@
         "blind": -9.587227323713172,
         "prob_aware": 1.252235210593187e-05,
         "prob_blind": 4.989828961073329e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Justin Herbert",
@@ -5188,7 +5167,7 @@
         "blind": -12.739365511225788,
         "prob_aware": 8.868400016919386e-06,
         "prob_blind": 2.1336807464117027e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Cam Skattebo",
@@ -5196,7 +5175,7 @@
         "blind": -10.387656925314626,
         "prob_aware": 4.856969824026957e-06,
         "prob_blind": 2.2411116861951203e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Chase Brown",
@@ -5204,7 +5183,7 @@
         "blind": -10.414798467590082,
         "prob_aware": 4.804271087225075e-06,
         "prob_blind": 2.181102513207492e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Jonathan Taylor",
@@ -5212,7 +5191,7 @@
         "blind": -10.541087028807807,
         "prob_aware": 4.7510136668458015e-06,
         "prob_blind": 1.9223375658895608e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Michael Penix Jr.",
@@ -5220,7 +5199,7 @@
         "blind": -14.184339429802376,
         "prob_aware": 4.551519718872435e-06,
         "prob_blind": 5.03019983895444e-07,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Braelon Allen",
@@ -5228,7 +5207,7 @@
         "blind": -10.678474382614219,
         "prob_aware": 4.020832693059735e-06,
         "prob_blind": 1.6755719571353252e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Jaylen Warren",
@@ -5236,7 +5215,7 @@
         "blind": -10.673609373481169,
         "prob_aware": 3.879126962638299e-06,
         "prob_blind": 1.683743491186571e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Justin Jefferson",
@@ -5244,7 +5223,7 @@
         "blind": -10.708831898127368,
         "prob_aware": 3.871952306400881e-06,
         "prob_blind": 1.6254700872747345e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Ashton Jeanty",
@@ -5252,7 +5231,7 @@
         "blind": -10.751711596222265,
         "prob_aware": 3.8045861855638937e-06,
         "prob_blind": 1.557243638922001e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Bijan Robinson",
@@ -5260,7 +5239,7 @@
         "blind": -10.788708409063439,
         "prob_aware": 3.639858422079387e-06,
         "prob_blind": 1.5006833146616997e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Derrick Henry",
@@ -5268,7 +5247,7 @@
         "blind": -10.940111534909498,
         "prob_aware": 3.1381890575956546e-06,
         "prob_blind": 1.2898390222607588e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Malik Nabers",
@@ -5276,7 +5255,7 @@
         "blind": -10.899836992894146,
         "prob_aware": 2.849369144647931e-06,
         "prob_blind": 1.3428469686530716e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Carnell Tate",
@@ -5284,7 +5263,7 @@
         "blind": -11.0212180728765,
         "prob_aware": 2.647477765730689e-06,
         "prob_blind": 1.1893546911270865e-05,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Malik Willis",
@@ -5292,7 +5271,7 @@
         "blind": -14.593689061092562,
         "prob_aware": 2.316458054651845e-06,
         "prob_blind": 3.3404652090850497e-07,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Tony Pollard",
@@ -5300,7 +5279,7 @@
         "blind": -11.262217747014205,
         "prob_aware": 2.1549209517191193e-06,
         "prob_blind": 9.346447293933456e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Tyler Allgeier",
@@ -5308,7 +5287,7 @@
         "blind": -11.248352614844016,
         "prob_aware": 2.117797744395492e-06,
         "prob_blind": 9.476939576860302e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Garrett Wilson",
@@ -5316,7 +5295,7 @@
         "blind": -11.314413005811105,
         "prob_aware": 2.0506653085315717e-06,
         "prob_blind": 8.87111988523954e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Drake London",
@@ -5324,7 +5303,7 @@
         "blind": -11.440311194237514,
         "prob_aware": 1.7357310020201928e-06,
         "prob_blind": 7.82170729821401e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Zay Flowers",
@@ -5332,7 +5311,7 @@
         "blind": -11.536470462573686,
         "prob_aware": 1.6280898384733037e-06,
         "prob_blind": 7.104607995440866e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Trey McBride",
@@ -5340,7 +5319,7 @@
         "blind": -11.721464160192886,
         "prob_aware": 1.3127328562925107e-06,
         "prob_blind": 5.9047073536979554e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Omarion Hampton",
@@ -5348,7 +5327,7 @@
         "blind": -12.576158201448855,
         "prob_aware": 5.129108774572456e-07,
         "prob_blind": 2.5119412186075952e-06,
-        "buzz": 0.5
+        "buzz": 0.0
       },
       {
         "name": "Daniel Jones",
@@ -5356,7 +5335,7 @@
         "blind": -16.36280242088092,
         "prob_aware": 4.914817172373968e-07,
         "prob_blind": 5.6949613752355253e-08,
-        "buzz": 0.5
+        "buzz": 0.0
       }
     ]
   },
@@ -5368,25 +5347,25 @@
         "name": "Brock Purdy",
         "lead_share": 0.6356,
         "avg_prob": 0.3840494220727389,
-        "market_prob": 0.69
+        "market_prob": 0.622
       },
       {
         "name": "Josh Allen",
         "lead_share": 0.3574,
         "avg_prob": 0.3054716670422924,
-        "market_prob": 0.165
+        "market_prob": 0.2095
       },
       {
         "name": "Jaxon Smith-Njigba",
         "lead_share": 0.004,
         "avg_prob": 0.08326666788049056,
-        "market_prob": 0.145
+        "market_prob": 0.133
       },
       {
         "name": "Joe Burrow",
         "lead_share": 0.003,
         "avg_prob": 0.08336628441604509,
-        "market_prob": 0.013
+        "market_prob": 0.0035
       },
       {
         "name": "Chuba Hubbard",
@@ -5398,37 +5377,279 @@
         "name": "Christian McCaffrey",
         "lead_share": 0.0,
         "avg_prob": 0.019276820895327056,
-        "market_prob": null
+        "market_prob": 0.0005
       },
       {
         "name": "Jahmyr Gibbs",
         "lead_share": 0.0,
         "avg_prob": 0.024428597095882354,
-        "market_prob": 0.029
+        "market_prob": 0.023
       },
       {
         "name": "Jared Goff",
         "lead_share": 0.0,
         "avg_prob": 0.012443582408296374,
-        "market_prob": 0.01
+        "market_prob": 0.0005
       },
       {
         "name": "Trevor Lawrence",
         "lead_share": 0.0,
         "avg_prob": 0.011072644562015711,
-        "market_prob": null
+        "market_prob": 0.0005
       },
       {
         "name": "Dak Prescott",
         "lead_share": 0.0,
         "avg_prob": 0.009667671319112853,
-        "market_prob": 0.01
+        "market_prob": 0.0005
+      }
+    ],
+    "samples": [
+      {
+        "Brock Purdy": 0.4538,
+        "Josh Allen": 0.1561,
+        "Jaxon Smith-Njigba": 0.0786,
+        "Joe Burrow": 0.1742,
+        "Chuba Hubbard": 0.017,
+        "Christian McCaffrey": 0.0327,
+        "Jahmyr Gibbs": 0.008,
+        "Jared Goff": 0.0101
+      },
+      {
+        "Brock Purdy": 0.4546,
+        "Josh Allen": 0.291,
+        "Jaxon Smith-Njigba": 0.1085,
+        "Joe Burrow": 0.0281,
+        "Chuba Hubbard": 0.0256,
+        "Christian McCaffrey": 0.0141,
+        "Jahmyr Gibbs": 0.0098,
+        "Jared Goff": 0.0116
+      },
+      {
+        "Brock Purdy": 0.1892,
+        "Josh Allen": 0.3927,
+        "Jaxon Smith-Njigba": 0.1577,
+        "Joe Burrow": 0.1099,
+        "Chuba Hubbard": 0.0215,
+        "Christian McCaffrey": 0.0321,
+        "Jahmyr Gibbs": 0.0124,
+        "Jared Goff": 0.0087
+      },
+      {
+        "Brock Purdy": 0.372,
+        "Josh Allen": 0.2452,
+        "Jaxon Smith-Njigba": 0.1595,
+        "Joe Burrow": 0.0671,
+        "Chuba Hubbard": 0.0556,
+        "Christian McCaffrey": 0.0244,
+        "Jahmyr Gibbs": 0.0097,
+        "Jared Goff": 0.0052
+      },
+      {
+        "Brock Purdy": 0.5106,
+        "Josh Allen": 0.1494,
+        "Jaxon Smith-Njigba": 0.0781,
+        "Joe Burrow": 0.0844,
+        "Chuba Hubbard": 0.0121,
+        "Christian McCaffrey": 0.0177,
+        "Jahmyr Gibbs": 0.0727,
+        "Jared Goff": 0.0111
+      },
+      {
+        "Brock Purdy": 0.6518,
+        "Josh Allen": 0.1362,
+        "Jaxon Smith-Njigba": 0.0927,
+        "Joe Burrow": 0.0423,
+        "Chuba Hubbard": 0.0113,
+        "Christian McCaffrey": 0.0108,
+        "Jahmyr Gibbs": 0.0092,
+        "Jared Goff": 0.0059
+      },
+      {
+        "Brock Purdy": 0.3945,
+        "Josh Allen": 0.3199,
+        "Jaxon Smith-Njigba": 0.0475,
+        "Joe Burrow": 0.0632,
+        "Chuba Hubbard": 0.0278,
+        "Christian McCaffrey": 0.0099,
+        "Jahmyr Gibbs": 0.0499,
+        "Jared Goff": 0.0217
+      },
+      {
+        "Brock Purdy": 0.3094,
+        "Josh Allen": 0.3501,
+        "Jaxon Smith-Njigba": 0.0716,
+        "Joe Burrow": 0.075,
+        "Chuba Hubbard": 0.0461,
+        "Christian McCaffrey": 0.0202,
+        "Jahmyr Gibbs": 0.0354,
+        "Jared Goff": 0.0101
+      },
+      {
+        "Brock Purdy": 0.4682,
+        "Josh Allen": 0.339,
+        "Jaxon Smith-Njigba": 0.0298,
+        "Joe Burrow": 0.0781,
+        "Chuba Hubbard": 0.01,
+        "Christian McCaffrey": 0.0092,
+        "Jahmyr Gibbs": 0.0077,
+        "Jared Goff": 0.0068
+      },
+      {
+        "Brock Purdy": 0.2608,
+        "Josh Allen": 0.6024,
+        "Jaxon Smith-Njigba": 0.0347,
+        "Joe Burrow": 0.0145,
+        "Chuba Hubbard": 0.0285,
+        "Christian McCaffrey": 0.004,
+        "Jahmyr Gibbs": 0.0152,
+        "Jared Goff": 0.0051
+      },
+      {
+        "Brock Purdy": 0.4422,
+        "Josh Allen": 0.2642,
+        "Jaxon Smith-Njigba": 0.0585,
+        "Joe Burrow": 0.1079,
+        "Chuba Hubbard": 0.014,
+        "Christian McCaffrey": 0.0101,
+        "Jahmyr Gibbs": 0.0371,
+        "Jared Goff": 0.0074
+      },
+      {
+        "Brock Purdy": 0.2835,
+        "Josh Allen": 0.367,
+        "Jaxon Smith-Njigba": 0.1395,
+        "Joe Burrow": 0.0728,
+        "Chuba Hubbard": 0.02,
+        "Christian McCaffrey": 0.0071,
+        "Jahmyr Gibbs": 0.0355,
+        "Jared Goff": 0.0111
+      },
+      {
+        "Brock Purdy": 0.3698,
+        "Josh Allen": 0.2358,
+        "Jaxon Smith-Njigba": 0.0423,
+        "Joe Burrow": 0.1204,
+        "Chuba Hubbard": 0.0335,
+        "Christian McCaffrey": 0.0346,
+        "Jahmyr Gibbs": 0.0561,
+        "Jared Goff": 0.032
+      },
+      {
+        "Brock Purdy": 0.7367,
+        "Josh Allen": 0.0999,
+        "Jaxon Smith-Njigba": 0.0107,
+        "Joe Burrow": 0.0539,
+        "Chuba Hubbard": 0.0188,
+        "Christian McCaffrey": 0.0116,
+        "Jahmyr Gibbs": 0.0139,
+        "Jared Goff": 0.0158
+      },
+      {
+        "Brock Purdy": 0.364,
+        "Josh Allen": 0.2771,
+        "Jaxon Smith-Njigba": 0.2011,
+        "Joe Burrow": 0.0321,
+        "Chuba Hubbard": 0.0057,
+        "Christian McCaffrey": 0.0379,
+        "Jahmyr Gibbs": 0.0266,
+        "Jared Goff": 0.0081
+      },
+      {
+        "Brock Purdy": 0.3499,
+        "Josh Allen": 0.3628,
+        "Jaxon Smith-Njigba": 0.051,
+        "Joe Burrow": 0.1035,
+        "Chuba Hubbard": 0.0466,
+        "Christian McCaffrey": 0.0093,
+        "Jahmyr Gibbs": 0.0137,
+        "Jared Goff": 0.0037
+      },
+      {
+        "Brock Purdy": 0.4506,
+        "Josh Allen": 0.2593,
+        "Jaxon Smith-Njigba": 0.0582,
+        "Joe Burrow": 0.0988,
+        "Chuba Hubbard": 0.0207,
+        "Christian McCaffrey": 0.0176,
+        "Jahmyr Gibbs": 0.0146,
+        "Jared Goff": 0.0246
+      },
+      {
+        "Brock Purdy": 0.3095,
+        "Josh Allen": 0.3621,
+        "Jaxon Smith-Njigba": 0.071,
+        "Joe Burrow": 0.1451,
+        "Chuba Hubbard": 0.0054,
+        "Christian McCaffrey": 0.0215,
+        "Jahmyr Gibbs": 0.0223,
+        "Jared Goff": 0.005
+      },
+      {
+        "Brock Purdy": 0.5278,
+        "Josh Allen": 0.1239,
+        "Jaxon Smith-Njigba": 0.1105,
+        "Joe Burrow": 0.0654,
+        "Chuba Hubbard": 0.011,
+        "Christian McCaffrey": 0.0078,
+        "Jahmyr Gibbs": 0.0597,
+        "Jared Goff": 0.0247
+      },
+      {
+        "Brock Purdy": 0.5954,
+        "Josh Allen": 0.2233,
+        "Jaxon Smith-Njigba": 0.0383,
+        "Joe Burrow": 0.0489,
+        "Chuba Hubbard": 0.0134,
+        "Christian McCaffrey": 0.0164,
+        "Jahmyr Gibbs": 0.013,
+        "Jared Goff": 0.0086
+      },
+      {
+        "Brock Purdy": 0.5762,
+        "Josh Allen": 0.2459,
+        "Jaxon Smith-Njigba": 0.0431,
+        "Joe Burrow": 0.0416,
+        "Chuba Hubbard": 0.0065,
+        "Christian McCaffrey": 0.0188,
+        "Jahmyr Gibbs": 0.0185,
+        "Jared Goff": 0.0055
+      },
+      {
+        "Brock Purdy": 0.4258,
+        "Josh Allen": 0.3215,
+        "Jaxon Smith-Njigba": 0.1134,
+        "Joe Burrow": 0.0538,
+        "Chuba Hubbard": 0.0036,
+        "Christian McCaffrey": 0.0086,
+        "Jahmyr Gibbs": 0.0283,
+        "Jared Goff": 0.0062
+      },
+      {
+        "Brock Purdy": 0.6388,
+        "Josh Allen": 0.1927,
+        "Jaxon Smith-Njigba": 0.0372,
+        "Joe Burrow": 0.0455,
+        "Chuba Hubbard": 0.0102,
+        "Christian McCaffrey": 0.0116,
+        "Jahmyr Gibbs": 0.0344,
+        "Jared Goff": 0.0044
+      },
+      {
+        "Brock Purdy": 0.5668,
+        "Josh Allen": 0.1702,
+        "Jaxon Smith-Njigba": 0.0655,
+        "Joe Burrow": 0.0654,
+        "Chuba Hubbard": 0.0171,
+        "Christian McCaffrey": 0.0136,
+        "Jahmyr Gibbs": 0.0174,
+        "Jared Goff": 0.0055
       }
     ]
   },
   "buzz": {
-    "collected": "2026-12-30",
-    "note": "Hand-picked. Quotes are verbatim and every item links to its source.",
+    "updated": "2026-12-31T01:05:31+00:00",
+    "headlines": 93,
     "poll": {
       "title": "Tom Pelissero's survey of 25 team executives",
       "published": "2026-12-30",
@@ -5441,6 +5662,87 @@
       }
     },
     "items": [
+      {
+        "kind": "On X",
+        "player": "Jahmyr Gibbs",
+        "quote": true,
+        "text": "The word 'valuable' is too much of the focus and tilts the award to a QB every year.",
+        "by": "Rob Staton",
+        "date": "2026-12-30",
+        "url": "https://x.com/robstaton/status/2138059502305816590"
+      },
+      {
+        "kind": "On X",
+        "player": "Brock Purdy",
+        "quote": true,
+        "text": "I think Brock Purdy is a lock to win MVP. Not my vote, that's just where all the votes are obviously headed.",
+        "by": "Seaside Joe, Seahawks newsletter",
+        "date": "2026-12-30",
+        "url": "https://x.com/seasidejoenews/status/2138079951559762295"
+      },
+      {
+        "kind": "News",
+        "player": "Josh Allen",
+        "quote": false,
+        "text": "Bills’ Josh Allen Voted MVP Over 49ers’ Brock Purdy By Executives",
+        "by": "Yahoo Sports",
+        "date": "2026-12-30",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZWExTzlhQXNlZXkxTWNoRVM3ZWp6amwxOFh5aVBvZ25ETDRaOUh2LXJVeU95emU1WEhvZ01HZXBqejY2VVZncUlLd1VWTnpnenRLLTEtdzZGOHFqOHF3M0tLQjU5azBaRGtkeWRMcDR5ODBUNmZiQmZNdW5FUVJnTGtpZVVGQQ?oc=5"
+      },
+      {
+        "kind": "News",
+        "player": "Brock Purdy",
+        "quote": false,
+        "text": "49ers dominate Tom Pelissero’s NFL awards poll, but Brock Purdy doesn’t win MVP",
+        "by": "Yahoo Sports",
+        "date": "2026-12-30",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPTE5JV0tlZndjaFlCbGIzVTlVdTRHb0VGT21BTmkxLVVFNFM1VVAzM3p2V3luY2FWVTdEQVB1VFJPcy1scExOanhYbXRldTBJd3F4Y3EzZlk3VnhHOEtPVFFkY0JDaGd2c2tLRV9TYlk1QUJubEtyWjRlc25YdFVId0xIY2RCRmQxcTBURU5n?oc=5"
+      },
+      {
+        "kind": "News",
+        "player": "Joe Burrow",
+        "quote": false,
+        "text": "Joe Burrow is having an MVP season. The NFL won’t give him the award for one reason",
+        "by": "SB Nation",
+        "date": "2026-12-30",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9jRWhaMWtyX0NYU29QSzZGOE5yOU91clNkamwxRjkyVjQ2MUJzZ0hGbUJwQlhscWJiaEZhUThPMFNobkxnellQSVY1RmNzc3A0U1BiZ1hyTE5hRmVHSnhnclhWR1FGRk43RmNMcnRqR1FQR1JYM3dJ?oc=5"
+      },
+      {
+        "kind": "On X",
+        "player": "Brock Purdy",
+        "quote": true,
+        "text": "Anyone who thinks one game knocked Purdy from airtight MVP status doesn't know ball, math, or objectivity (or all 3)",
+        "by": "David Lombardi",
+        "date": "2026-12-29",
+        "url": "https://x.com/LombardiHimself/status/2137651275953057849"
+      },
+      {
+        "kind": "Analysts",
+        "player": "Josh Allen",
+        "quote": true,
+        "text": "Allen already has his MVP, and Purdy has gone from being the last pick in the 2022 draft to being a superstar.",
+        "by": "Kristopher Knox, Bleacher Report",
+        "date": "2026-12-29",
+        "url": "https://bleacherreport.com/articles/25549487-nfl-mvp-race-2026-27-predictions-after-updated-odds-entering-week-17"
+      },
+      {
+        "kind": "News",
+        "player": "Jaxon Smith-Njigba",
+        "quote": false,
+        "text": "Jaxon Smith-Njigba does not deserve the NFL MVP award",
+        "by": "SB Nation",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVDdxdTBHN0tNYTVkWWdBRExlMVByTThOZ29yaHV2d0pzMHhHNHY1S29KdTBiamYzUzZmVmRxbDVrMDAxSHAzWGVQdlp1bGdZaXozRHBoRUNJMzZRQWEzOGZzSUhodkEzdU9Na0VSampfOVdmcFF4QmhWejE2QmJ1cW9DT05OUHhvNktRV0RrVkw4N0doU09vbw?oc=5"
+      },
+      {
+        "kind": "News",
+        "player": "Jahmyr Gibbs",
+        "quote": false,
+        "text": "Jahmyr Gibbs Injured, Latest on Lions' NFL MVP Candidate Ahead of Bears NFC North Rivalry Game",
+        "by": "Bleacher Report",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZnNCLU1vQklCbE1RTnZzbGtxQzBVWEt5MG1NYlBrbHF4LS1yWGFMeVJ1dVpQSV9NM2ZIaHI4RF81MFY3LVh3TGJYaHFZZUR6eVcwOFI4YTYxckRqY1E1LVhGNnB3ekNTR1VVMU5iYW5rRTdGVUxsTnI2NFVMOUtkd1hHc0UyaXhrdThCYXJkd25yTHRQOTdELUFoWUhTb1FRcm9MUjRhQmt3dy0yamRYMHMwNkZ0MVpFUUowUExnWmJXUGtmS3liRzd1Yw?oc=5"
+      },
       {
         "kind": "Analysts",
         "player": "Jaxon Smith-Njigba",
@@ -5458,78 +5760,6 @@
         "by": "Mike Macdonald, Seahawks head coach",
         "date": "2026-12-28",
         "url": "https://www.spokesman.com/stories/2026/dec/28/jaxon-smith-njigbas-mvp-buzz-builds-as-mike-macdon/"
-      },
-      {
-        "kind": "On X",
-        "player": "Brock Purdy",
-        "quote": true,
-        "text": "Anyone who thinks one game knocked Purdy from airtight MVP status doesn't know ball, math, or objectivity (or all 3)",
-        "by": "David Lombardi",
-        "date": "2026-12-29",
-        "url": "https://x.com/LombardiHimself/status/2137651275953057849"
-      },
-      {
-        "kind": "News",
-        "player": "Josh Allen",
-        "quote": false,
-        "text": "Three straight comeback wins put Josh Allen right back in the MVP race",
-        "by": "DAZN",
-        "date": "2026-12-29",
-        "url": "https://www.dazn.com/en-US/news/football/nfl-week-17-awards-tracker-josh-allen-back-in-mvp-race/gmjk8g64wsw711j7eo5px8zl8"
-      },
-      {
-        "kind": "Analysts",
-        "player": "Brock Purdy",
-        "quote": true,
-        "text": "Expect Purdy to edge out Allen, with Smith-Njigba rightfully earning a couple of first-place votes.",
-        "by": "Kristopher Knox, Bleacher Report",
-        "date": "2026-12-29",
-        "url": "https://bleacherreport.com/articles/25549487-nfl-mvp-race-2026-27-predictions-after-updated-odds-entering-week-17"
-      },
-      {
-        "kind": "Analysts",
-        "player": "Jaxon Smith-Njigba",
-        "quote": false,
-        "text": "Why Julian Edelman believes Seahawks WR Jaxon Smith-Njigba is the NFL MVP",
-        "by": "Fox News / OutKick",
-        "date": "2026-12-29",
-        "url": "https://www.foxnews.com/outkick-sports/julian-edelman-seahawks-jaxon-smith-njigba-nfl-mvp-winners"
-      },
-      {
-        "kind": "On X",
-        "player": "Jahmyr Gibbs",
-        "quote": true,
-        "text": "The word 'valuable' is too much of the focus and tilts the award to a QB every year.",
-        "by": "Rob Staton",
-        "date": "2026-12-30",
-        "url": "https://x.com/robstaton/status/2138059502305816590"
-      },
-      {
-        "kind": "News",
-        "player": "Jaxon Smith-Njigba",
-        "quote": false,
-        "text": "Seahawks WR Jaxon Smith-Njigba has 1 path to MVP: break 2,000 receiving yards",
-        "by": "Seahawks Wire",
-        "date": "2026-12-28",
-        "url": "https://seahawkswire.usatoday.com/story/sports/nfl/seahawks/2026/12/28/seahawks-wr-jaxon-smith-njigba-has-1-path-to-mvp/93394159007/"
-      },
-      {
-        "kind": "Inside the league",
-        "player": "Jaxon Smith-Njigba",
-        "quote": true,
-        "text": "(If) they don't give it to him, I don't know who you could give it to",
-        "by": "Byron Murphy II, Seahawks teammate",
-        "date": "2026-12-28",
-        "url": "https://www.spokesman.com/stories/2026/dec/28/jaxon-smith-njigbas-mvp-buzz-builds-as-mike-macdon/"
-      },
-      {
-        "kind": "News",
-        "player": "Joe Burrow",
-        "quote": false,
-        "text": "Joe Burrow climbs back into Top 5 leading NFL with 36 pass TDs, though late-season dip caps ceiling",
-        "by": "Touchdown Wire",
-        "date": "2026-12-29",
-        "url": "https://touchdownwire.usatoday.com/story/sports/nfl/touchdown/2026/12/29/week-17-nfl-mvp-rankings-burrow-allen-climb-while-purdy-falls/93416549007/"
       }
     ]
   },
