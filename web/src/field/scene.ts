@@ -30,18 +30,18 @@ interface View {
 
 const WIDE: Record<Shot, View> = {
   hero: { at: [62, 8, -2], look: [24, 6.9, 5.5], tall: 7.4, rows: 0 },
-  side: { at: [35.5, 53, 59], look: [35.5, 0, 0], tall: 4.8, rows: 1 },
+  side: { at: [39, 57, 63.5], look: [39, 0, 0], tall: 4.8, rows: 1 },
   sim: { at: [11.5, 79, 63.5], look: [11.5, 0, 2], tall: 5, rows: 1 },
   call: { at: [121, 6.5, -2], look: [104, 6.2, 3.5], tall: 10, rows: 0 },
 };
 const TALL: Record<Shot, View> = {
   hero: { at: [88, 13, -3], look: [30, 19, -3], tall: 7.4, rows: 0 },
-  side: { at: [25, 76, 77], look: [25, 0, 29], tall: 4.6, rows: 1, drop: 0.46 },
+  side: { at: [27, 81, 82], look: [27, 0, 31], tall: 4.6, rows: 1, drop: 0.46 },
   sim: { at: [25, 76, 77], look: [25, 0, 29], tall: 4.6, rows: 1 },
   call: { at: [130, 9, -1.7], look: [104, 15, -1.7], tall: 7.4, rows: 0 },
 };
 // Head-on positions in rank order. The two front-runners stand in gaps between the others.
-const SPOTS = [-6.2, 0.2, -3.5, 12.2, 18.4, -22.6, -17.7, 7.4];
+const SPOTS = [-6.2, 0.2, -3.5, 12.2, 18.4, -21, -16.9, 7.4];
 // Phones show only the front three head-on, so they can spread out.
 const PHONE_SPOTS = [-9.8, 5, -3];
 const ROW = 6.2;
