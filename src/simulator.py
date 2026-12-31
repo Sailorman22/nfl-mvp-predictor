@@ -115,14 +115,15 @@ def _finish(played: list, games: list[dict], home_wins) -> dict[str, dict]:
 
 def _game_lines(field: pd.DataFrame, weeks: pd.DataFrame) -> list[np.ndarray]:
     """Return each candidate's games as rows of yards, touchdowns, EPA and plays."""
-    regular = weeks.loc[weeks.season_type.eq("REG")].fillna(0)
+    regular = weeks.loc[weeks.season_type.eq("REG")]
     lines = pd.DataFrame({
         "player_id": regular.player_id,
         "yards": regular.passing_yards + regular.rushing_yards + regular.receiving_yards,
         "tds": regular.passing_tds + regular.rushing_tds + regular.receiving_tds,
-        "epa": regular.passing_epa + regular.rushing_epa + regular.receiving_epa,
+        "epa": regular[["passing_epa", "rushing_epa", "receiving_epa"]].sum(axis=1),
         "plays": regular.attempts + regular.sacks_suffered + regular.carries + regular.targets,
     })
+    lines = lines.fillna({"epa": 0.0, "yards": 0, "tds": 0, "plays": 0})
     games = {key: rows.drop(columns="player_id").to_numpy(float)
              for key, rows in lines.loc[lines.plays > 0].groupby("player_id")}
     return [games[key] for key in field.player_id]
