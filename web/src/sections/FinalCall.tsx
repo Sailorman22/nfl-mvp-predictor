@@ -24,7 +24,7 @@ export const FinalCall = memo(function FinalCall({ data, motion, onSample, onWin
   const steps = call.samples.length;
   const sample = call.samples[Math.min(turn, steps - 1)];
   const people = new Map(data.simulator.players.map((p) => [p.name, p]));
-  // Everybody who won at least one simulated finish, however rare.
+  // Everybody who ended up as the favorite at least once, however rarely.
   const tally = call.candidates.filter((c) => c.leads > 0 && people.has(c.name)).slice(0, 6);
   const progress = stage === "done" ? 1 : (turn + 1) / (steps + 1);
 
@@ -61,17 +61,17 @@ export const FinalCall = memo(function FinalCall({ data, motion, onSample, onWin
       {stage === "rolling" && (
         <div className="reveal is-rolling" style={{ "--ink": teamInk(people.get(sample.winner)!.team) } as CSSProperties}>
           <strong>{lastName(sample.winner)}</strong>
-          <p>wins finish No. {num(sample.finish)}</p>
+          <p>is the favorite in finish No. {num(sample.finish)}</p>
         </div>
       )}
       {stage === "done" && (
         <div className="reveal is-done" style={{ "--ink": teamInk(winner.team) } as CSSProperties} aria-live="polite">
           <strong>{winner.name}</strong>
-          <p>On top in <b>{Math.round(top.lead_share * 100)}%</b> of {num(call.simulations)} finishes. That's your MVP.</p>
+          <p>The favorite in <b>{Math.round(top.lead_share * 100)}%</b> of {num(call.simulations)} finishes. That's our pick.</p>
         </div>
       )}
       {stage !== "idle" && (
-        <ol className="tally" aria-label="Simulated finishes won">
+        <ol className="tally" aria-label="How often each player ends up as the favorite">
           {tally.map((c) => (
             <li key={c.name} className={stage === "rolling" && c.name === sample.winner ? "is-up" : ""}
               style={{ "--ink": teamInk(people.get(c.name)!.team), "--w": (c.leads * progress) / top.leads } as CSSProperties}>
@@ -82,6 +82,9 @@ export const FinalCall = memo(function FinalCall({ data, motion, onSample, onWin
       )}
       {stage === "done" && (
         <>
+          <p className="fine">
+            This counts how often each player ends up as the favorite. It isn't his chance of winning MVP.
+          </p>
           <p className="fine">
             {top.market_prob !== null && <>Betting markets give him {Math.round(top.market_prob * 100)}%, but the model never got to peek. </>}
             Its top pick has been right in {right.top1_correct} of the last {right.seasons_tested} seasons, so no parade just yet.
