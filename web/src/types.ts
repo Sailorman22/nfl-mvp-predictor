@@ -125,5 +125,7 @@ export interface Dashboard {
     poll: { title: string; url: string; votes: Record<string, number> };
     items: BuzzItem[];
   };
-  backtest: { seasons_tested: number; top1_correct: number; top3_correct: number; seasons: SeasonResult[] };
+  backtest: { seasons_tested: number; top1_correct: number; top3_correct: number; seasons: SeasonResult[];
+    forecast: { first_season: number; seasons_tested: number; top1_correct: number; top3_correct: number };
+  };
 }
