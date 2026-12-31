@@ -23,7 +23,7 @@ jobs:
       # Scheduled runs are paused until this date. Manual runs always go ahead.
       - id: date
         env:
-          RESUME: "2027-01-02"
+          RESUME: "2027-01-01"
           EVENT: ${{ github.event_name }}
         run: |
           if [[ "$EVENT" == "schedule" && "$(date -u +%F)" < "$RESUME" ]]; then
