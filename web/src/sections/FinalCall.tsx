@@ -98,8 +98,8 @@ function story(p: SimPlayer, path: Path, teams: Map<string, string>) {
   const tds = path.line.tds - p.tds;
   const wins = `${p.team} winning out`;
   const does = yards >= p.best_yards * 0.99 && yards <= p.best_yards
-    ? <>Match his best game of the year <b>every week</b> ({yards} yards), with <b>{plural(tds, "touchdown")}</b> and {wins}.</>
-    : <><b>{yards} yards a game</b>, <b>{plural(tds, "touchdown")}</b> and {wins}.</>;
+    ? <>Match his best game of the year <b>every week</b> ({yards} yards), with <b>{plural(tds, "touchdown")}</b>, no turnovers and {wins}.</>
+    : <><b>{yards} yards a game</b>, <b>{plural(tds, "touchdown")}</b>, no turnovers and {wins}.</>;
   const mates = path.goQuiet.filter((n) => teams.get(n) === p.team);
   const both = path.goQuiet.filter((n) => path.loseOut.includes(n));
   const has = (names: string[]) => (names.length > 1 ? "have" : "has");

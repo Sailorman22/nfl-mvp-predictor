@@ -79,6 +79,7 @@ export function Simulator({ sim, mode, season, onChange, onReset }: Props) {
         </div>
         <Dial id="dial-yards" label={p.yards_label} value={line.yards} min={p.yards} max={p.yards + p.max_yards} pace={pace.yards} onInput={(yards) => set({ yards })} />
         <Dial id="dial-tds" label="Touchdowns" value={line.tds} min={p.tds} max={p.tds + p.max_tds} pace={pace.tds} onInput={(tds) => set({ tds })} />
+        <Dial id="dial-turnovers" label="Turnovers" value={line.turnovers} min={p.turnovers} max={p.turnovers + p.max_turnovers} pace={pace.turnovers} onInput={(turnovers) => set({ turnovers })} />
         <Dial id="dial-buzz" label="In MVP headlines (%)" value={Math.round(line.buzz * 100)} min={0} max={100} pace={Math.round(pace.buzz * 100)} onInput={(n) => set({ buzz: n / 100 })} />
         {games.map((g) => {
           const winner = winnerOf(sim, season, g.id);
@@ -114,7 +115,7 @@ export function Simulator({ sim, mode, season, onChange, onReset }: Props) {
           </li>
         ))}
       </ol>
-      <p className="sim-note">{mode === "blind" && <b>QB bias is still off. </b>}Yellow ticks mark his current pace, and sliders stop at the NFL single-game record: {num(p.max_yards / Math.max(1, p.games_left))} yards a week.</p>
+      <p className="sim-note">{mode === "blind" && <b>Position bias is still off. </b>}Yellow ticks mark his current pace, and sliders stop at the NFL single-game record: {num(p.max_yards / Math.max(1, p.games_left))} yards a week.</p>
     </div>
   );
 }
