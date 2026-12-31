@@ -64,7 +64,7 @@ function texture(c: HTMLCanvasElement) {
   return t;
 }
 
-function paintField(detail: number) {
+function paintField(detail: number, specks: number) {
   const k = detail;
   const [c, g] = canvas(120 * k, Math.round(53.3 * k));
   const h = c.height;
@@ -76,7 +76,7 @@ function paintField(detail: number) {
   g.fillRect(0, 0, 10 * k, h);
   g.fillStyle = "#e0b010";
   g.fillRect(110 * k, 0, 10 * k, h);
-  for (let i = 0; i < 40000; i++) {
+  for (let i = 0; i < specks; i++) {
     g.fillStyle = Math.random() < 0.5 ? "rgba(0,0,0,.12)" : "rgba(190,255,180,.07)";
     g.fillRect(Math.random() * c.width, Math.random() * h, 1.5, 3);
   }
@@ -154,13 +154,15 @@ export async function createField(
 ) {
   await Promise.race([document.fonts.load(`900 40px ${FONT}`), new Promise((r) => setTimeout(r, 2000))]);
 
-  const renderer = new THREE.WebGLRenderer({ canvas: target, antialias: true, powerPreference: "high-performance" });
+  const phone = matchMedia("(max-width: 760px)").matches;
+  // Phone pixels are small enough to skip smoothing, which saves a lot of drawing.
+  const renderer = new THREE.WebGLRenderer({ canvas: target, antialias: !phone, powerPreference: "high-performance" });
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(NIGHT);
   scene.fog = new THREE.FogExp2(NIGHT, 0.0045);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 400);
 
-  const turf = paintField(24);
+  const turf = paintField(phone ? 14 : 24, phone ? 8000 : 40000);
   turf.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const field = flat(120, 53.3, new THREE.MeshBasicMaterial({ map: turf }));
   field.position.x = 50;
@@ -181,7 +183,7 @@ export async function createField(
   const seats: number[] = [];
   const shades: number[] = [];
   const cameras: number[] = [];
-  for (let i = 0; i < 7000; i++) {
+  for (let i = 0; i < (phone ? 3000 : 7000); i++) {
     const row = Math.random();
     const y = 3 + row * 30;
     const out = 36 + row * 34;
@@ -250,7 +252,7 @@ export async function createField(
     const chance = document.createElement("b");
     label.append(lastName(p.name), chance);
     labels.append(label);
-    return { ...p, x: 0, goal: 0, z: 0, spot: SPOTS[i % SPOTS.length], row: (i - (players.length - 1) / 2) * ROW, lane, beam, face, label, chance, shown: "", sx: 0, sy: 0, h: 0, d: 0 };
+    return { ...p, x: 0, goal: 0, z: 0, spot: SPOTS[i % SPOTS.length], row: (i - (players.length - 1) / 2) * ROW, lane, beam, face, label, chance, shown: "", hidden: false, sx: 0, sy: 0, h: 0, d: 0 };
   });
 
   const line = flat(0.45, 53.3, new THREE.MeshBasicMaterial({ color: FLAG }));
@@ -274,7 +276,7 @@ export async function createField(
   let visible = true;
   let width = 1;
   let height = 1;
-  let ratio = Math.min(devicePixelRatio, 1.25);
+  let ratio = Math.min(devicePixelRatio, phone ? 1.5 : 1.25);
   let slow = 0;
   let from: Shot = "hero";
   let to: Shot = "hero";
@@ -291,8 +293,11 @@ export async function createField(
   const views = () => (width / height < 0.8 ? TALL : WIDE);
 
   function resize() {
-    width = innerWidth;
-    height = innerHeight;
+    // The canvas is sized in CSS to ignore a phone's address bar, which changes the
+    // window height over and over while scrolling. Only rebuild when it really changes.
+    if (target.clientWidth === width && target.clientHeight === height && renderer.getPixelRatio() === ratio) return;
+    width = target.clientWidth;
+    height = target.clientHeight;
     renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
@@ -303,7 +308,7 @@ export async function createField(
 
   function placePlayers(atCall: boolean) {
     const px = height / (2 * Math.tan((camera.fov * Math.PI) / 360));
-    const phone = width < 900;
+    const small = width < 900;
     const inRows = rows > 0.5;
     for (const a of actors) {
       v.set(a.x, 0, a.z);
@@ -318,16 +323,21 @@ export async function createField(
     }
     actors.forEach((a, i) => {
       // Phones only have room for the front three until everyone gets his own row.
-      const crowded = phone && !inRows && i > 2;
+      const crowded = small && !inRows && i > 2;
       a.face.visible = a.lane.visible = a.beam.visible = !crowded;
-      const big = !inRows && a.h > (phone ? 110 : 200);
-      const size = inRows ? (phone ? 15 : 21) : big ? Math.min(42, a.h * 0.13) : phone ? 16 : 20;
+      const big = !inRows && a.h > (small ? 110 : 200);
+      const size = inRows ? (small ? 15 : 21) : big ? Math.min(42, a.h * 0.13) : small ? 16 : 20;
       const x = inRows ? a.sx + a.h * 0.42 : a.sx;
       const y = inRows ? a.sy - a.h * 0.62 : a.sy + 4;
       a.label.classList.toggle("is-stacked", !inRows && !big);
       a.label.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(${inRows ? "0,-50%" : "-50%,0"}) scale(${(size / 20).toFixed(3)})`;
       const hidden = crowded || a.sx < 10 || a.sx > width - 10 || atCall || Math.abs(rows - 0.5) < 0.3;
-      a.label.style.opacity = hidden ? "0" : "1";
+      if (hidden !== a.hidden) {
+        a.hidden = hidden;
+        a.label.style.opacity = hidden ? "0" : "1";
+        a.label.style.visibility = hidden ? "hidden" : "visible";
+      }
+      if (hidden) return;
       const text = pct(a.x / 100);
       if (text !== a.shown) a.chance.textContent = a.shown = text;
     });
@@ -340,6 +350,8 @@ export async function createField(
       return;
     }
     const elapsed = Math.max(0, now - last);
+    // A steady 30 drawings a second on phones leaves room for smooth scrolling.
+    if (phone && elapsed < 30) return;
     last = now;
     const dt = Math.min(0.1, elapsed / 1000);
 
@@ -362,9 +374,9 @@ export async function createField(
     const scored = atCall && scorer !== null;
 
     let lead = 0;
-    const phone = views() === TALL;
+    const upright = views() === TALL;
     for (const [i, actor] of actors.entries()) {
-      const spot = (phone && PHONE_SPOTS[i]) || actor.spot;
+      const spot = (upright && PHONE_SPOTS[i]) || actor.spot;
       const runs = scored && actor.name === scorer;
       const goal = runs ? END_ZONE.x : actor.goal;
       const gap = goal - actor.x;
@@ -415,7 +427,7 @@ export async function createField(
     placePlayers(atCall);
     renderer.render(scene, camera);
 
-    if (elapsed > 24 && elapsed < 200) slow++;
+    if (elapsed > (phone ? 45 : 24) && elapsed < 200) slow++;
     else slow = Math.max(0, slow - 0.5);
     if (slow > 24 && ratio > 0.7) {
       ratio = Math.max(0.7, ratio * 0.8);
