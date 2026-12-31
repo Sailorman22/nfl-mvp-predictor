@@ -28,7 +28,7 @@ test("better numbers help, and chances always add to 100%", () => {
   for (const p of sim.players) {
     const pace = onPace(p);
     const base = odds(sim, UNTOUCHED, "aware");
-    for (const better of [{ yards: pace.yards + 100 }, { tds: pace.tds + 2 }, { buzz: pace.buzz + 0.2 }]) {
+    for (const better of [{ yards: pace.yards + 100 }, { tds: pace.tds + 2 }, { buzz: pace.buzz + 0.2 }, ...(pace.turnovers > p.turnovers ? [{ turnovers: p.turnovers }] : [])]) {
       const all = odds(sim, { lines: { [p.name]: { ...pace, ...better } }, picks: {} }, "aware");
       assert.ok(all[p.name] > base[p.name], `${p.name} ${JSON.stringify(better)}`);
       assert.ok(Math.abs(total(all) - 1) < 1e-9);
@@ -81,7 +81,7 @@ test("a teammate is never asked to lose games the player has to win", () => {
 test("the simulator still works once every game has been played", () => {
   const over = {
     ...sim, games: [], seeds: [sim.seeds[0]],
-    players: sim.players.map((p) => ({ ...p, games_left: 0, pace_yards: 0, pace_tds: 0, max_yards: 0, max_tds: 0 })),
+    players: sim.players.map((p) => ({ ...p, games_left: 0, pace_yards: 0, pace_tds: 0, max_yards: 0, max_tds: 0, pace_turnovers: 0, max_turnovers: 0 })),
   };
   const all = odds(over, UNTOUCHED, "aware");
   assert.ok(Math.abs(total(all) - 1) < 1e-9);

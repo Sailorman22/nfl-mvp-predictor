@@ -30,7 +30,6 @@ export interface Candidate {
 }
 
 export interface ModelParams {
-  intercept: number;
   feature_names: string[];
   coefficients: number[];
   feature_means: number[];
@@ -58,18 +57,23 @@ export interface SimPlayer {
   pace_tds: number;
   max_yards: number;
   max_tds: number;
+  turnovers: number;
+  pace_turnovers: number;
+  max_turnovers: number;
   best_yards: number;
   best_tds: number;
   buzz: number;
   base: Record<string, number>;
   per_yard: Record<string, number>;
   per_td: Record<string, number>;
+  per_turnover: Record<string, number>;
 }
 
 export interface Simulator {
   games: Game[];
   teams: { team: string; wins: number; losses: number; ties: number }[];
   seeds: string[];
+  win_pct: { mean: number; std: number };
   buzz_weight: number;
   aware: ModelParams;
   blind: ModelParams;
@@ -105,7 +109,7 @@ export interface Dashboard {
     data_sources: { name: string; pulled_at: string; note: string }[];
   };
   candidates: Candidate[];
-  position_bias: { qb_mvps_since_1999: number; rb_mvps_since_1999: number; non_qb_odds_ratio: number };
+  position_bias: { qb_mvps_since_1999: number; rb_mvps_since_1999: number; receiver_vs_qb_odds: number; rb_vs_qb_odds: number };
   feature_weights: { feature: string; label: string; coefficient: number }[];
   simulator: Simulator;
   final_call: {

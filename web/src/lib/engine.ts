@@ -9,6 +9,7 @@ import type { Mode, ModelParams, SimPlayer, Simulator } from "../types";
 export interface Line {
   yards: number;
   tds: number;
+  turnovers: number;
   buzz: number;
 }
 
@@ -33,7 +34,9 @@ const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /** Where a player finishes if he keeps doing what he has done all year. */
 export function onPace(p: SimPlayer): Line {
-  return { yards: p.yards + p.pace_yards, tds: p.tds + p.pace_tds, buzz: p.buzz };
+  return {
+    yards: p.yards + p.pace_yards, tds: p.tds + p.pace_tds, turnovers: p.turnovers + p.pace_turnovers, buzz: p.buzz,
+  };
 }
 
 export function winnerOf(sim: Simulator, season: Season, id: string): string {
@@ -66,7 +69,7 @@ function score(params: ModelParams, features: Record<string, number>): number {
   return params.feature_names.reduce(
     (total, name, i) =>
       total + (params.coefficients[i] * (features[name] - params.feature_means[i])) / params.feature_stds[i],
-    params.intercept,
+    0,
   );
 }
 
@@ -76,9 +79,10 @@ function playerScore(sim: Simulator, season: Season, p: SimPlayer, mode: Mode): 
   const f = { ...p.base };
   for (const [name, slope] of Object.entries(p.per_yard)) f[name] += slope * (line.yards - pace.yards);
   for (const [name, slope] of Object.entries(p.per_td)) f[name] += slope * (line.tds - pace.tds);
+  for (const [name, slope] of Object.entries(p.per_turnover)) f[name] += slope * (line.turnovers - pace.turnovers);
   const s = standing(sim, season, p.team);
-  f.team_win_pct = (s.wins + s.ties / 2) / (s.wins + s.losses + s.ties);
-  f.playoff_seed_inv = (8 - s.seed) / 7;
+  const record = (s.wins + s.ties / 2) / (s.wins + s.losses + s.ties);
+  f.wins_z = (record - sim.win_pct.mean) / sim.win_pct.std;
   return score(sim[mode], f);
 }
 
@@ -126,7 +130,7 @@ export interface Path {
   goQuiet: string[];
 }
 
-/** The smallest finish that puts a player first, asking for help only if he needs it. */
+/** The smallest mistake-free finish that puts a player first, asking for help only if he needs it. */
 export function pathToFirst(sim: Simulator, name: string, mode: Mode = "aware"): Path {
   const player = sim.players.find((p) => p.name === name)!;
   const start = odds(sim, UNTOUCHED, mode);
@@ -169,7 +173,8 @@ export function pathToFirst(sim: Simulator, name: string, mode: Mode = "aware"):
       const tds = Math.round(player.pace_tds * effort);
       if (yards > yardCap && tds > tdCap) return null;
       const line = {
-        yards: player.yards + Math.min(yards, yardCap), tds: player.tds + Math.min(tds, tdCap), buzz: player.buzz,
+        yards: player.yards + Math.min(yards, yardCap), tds: player.tds + Math.min(tds, tdCap),
+        turnovers: player.turnovers, buzz: player.buzz,
       };
       const season = { picks, lines: { ...plan.lines, [name]: line } };
       const result = odds(sim, season, mode);
