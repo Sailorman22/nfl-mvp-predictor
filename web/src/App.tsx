@@ -190,6 +190,7 @@ function Page({ data }: { data: Dashboard }) {
               {mode === "aware" ? <>{lastName(focus.name)} is stuck in {ordinal(place("mvp_prob"))} at {pct(focus.mvp_prob)}.</>
                 : <><b style={ink(focus)}>{pct(focus.mvp_prob_position_blind)}.</b> Up to {ordinal(place("mvp_prob_position_blind"))}, just like that.</>}
             </p>
+            <p className="fine switch-note">Off is a second model that never learned positions. It all adds up to 100%, so one player's jump costs somebody else.</p>
           </div>
         </section>
 
