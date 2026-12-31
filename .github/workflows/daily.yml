@@ -2,10 +2,10 @@ name: Daily update
 
 on:
   schedule:
-    # 12:07 a.m. Central, every day of the season through the awards. GitHub is busiest
-    # on the hour, so a few minutes past starts more reliably. Before the clocks change in
-    # November this lands an hour later, because GitHub schedules in UTC.
-    - cron: "7 6 * 9-12,1-2 *"
+    # 9:07 a.m. Central, every day of the season through the awards. Overnight stats are
+    # in by about 4 a.m. GitHub is busiest on the hour, so a few minutes past is more
+    # reliable. Before the clocks change in November this lands an hour later.
+    - cron: "7 15 * 9-12,1-2 *"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,27 @@ concurrency:
   group: daily-update
 
 jobs:
+  check-date:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.date.outputs.go }}
+    steps:
+      # Scheduled runs are paused until this date. Manual runs always go ahead.
+      - id: date
+        env:
+          RESUME: "2027-01-02"
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT" == "schedule" && "$(date -u +%F)" < "$RESUME" ]]; then
+            echo "Paused until $RESUME."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
   update:
+    needs: check-date
+    if: needs.check-date.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

@@ -39,7 +39,7 @@ The model was locked on December 30, 2026, before Week 17. A last idea, a penalt
 Many setups were compared on the same 27 seasons, so expect new seasons to be a little harder than this table suggests.
 
 ## Daily updates
-`.github/workflows/daily.yml` refreshes stats, headlines, prices and the forecast every day during the season, just after midnight Central, checks the result, and commits it. GitHub only runs it from the `main` branch.
+`.github/workflows/daily.yml` refreshes stats, headlines, prices and the forecast every day during the season, at about 9 a.m. Central, checks the result, and commits it. GitHub only runs it from the `main` branch.
 
 ## Quick Start
 ```bash
