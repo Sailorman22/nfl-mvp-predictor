@@ -7,7 +7,7 @@
 - `buzz` is the share of the last week's MVP headlines that name a player, from one search that names nobody. It never affects `mvp_prob`.
 - `simulator.seeds` has one row for every combination of the listed `games`. Bit *i* of the row number is set when the home team wins game *i*. Each digit is a team's playoff seed, in `teams` order, and 8 means it misses the playoffs. Unlisted games go to the likelier winner.
 - `simulator.players[].per_yard` and `per_td` say how far each stat moves the model's inputs, relative to finishing on pace.
-- `final_call.lead_share` is how often a player finishes with the model's highest score. `avg_prob` is his average MVP chance across the same finishes. `samples` holds a few of those finishes for the site to play back.
+- `final_call.lead_share` is how often a player finishes with the model's highest score. `avg_prob` is his average MVP chance across the same finishes. `leads` is the count behind it. `samples` holds a few real finishes for the site to play back, including at least one for every listed player who ever won.
 
 ```json
 {
@@ -17,15 +17,15 @@
     "remaining_weeks": [
       17
     ],
-    "generated_at_utc": "2026-12-31T01:05:34Z",
+    "generated_at_utc": "2026-12-31T01:31:39Z",
     "model_name": "Regularized Logistic Regression (L2)",
     "training_seasons": "1999-2025 (27 seasons)",
     "data_sources": [
       {
         "name": "nflverse (nflreadpy)",
-        "status": "live",
-        "pulled_at": "2026-12-31T01:05:34Z",
-        "note": "1999-2026 regular season stats and schedules through Week 16 (live pull)."
+        "status": "live_snapshot",
+        "pulled_at": "2026-12-30",
+        "note": "1999-2026 regular season stats and schedules through Week 16 (cached parquet snapshot of live data)."
       }
     ]
   },
@@ -194,25 +194,30 @@
   },
   "final_call": {
     "winner": "Brock Purdy",
-    "simulations": 5000,
+    "simulations": 50000,
     "candidates": [
       {
         "name": "Brock Purdy",
-        "lead_share": 0.636,
-        "avg_prob": 0.384,
+        "leads": 32037,
+        "lead_share": 0.641,
+        "avg_prob": 0.387,
         "market_prob": 0.622
       }
     ],
     "samples": [
       {
-        "Brock Purdy": 0.454,
-        "Josh Allen": 0.156,
-        "Jaxon Smith-Njigba": 0.079,
-        "Joe Burrow": 0.174,
-        "Chuba Hubbard": 0.017,
-        "Christian McCaffrey": 0.033,
-        "Jahmyr Gibbs": 0.008,
-        "Jared Goff": 0.01
+        "finish": 24278,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.376,
+          "Josh Allen": 0.305,
+          "Jaxon Smith-Njigba": 0.084,
+          "Joe Burrow": 0.07,
+          "Chuba Hubbard": 0.011,
+          "Christian McCaffrey": 0.044,
+          "Jahmyr Gibbs": 0.019,
+          "Jared Goff": 0.025
+        }
       }
     ]
   },
