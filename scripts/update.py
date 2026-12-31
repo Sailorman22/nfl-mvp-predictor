@@ -75,7 +75,7 @@ def _metadata(schedules, source, market, news):
         "completed_week": week,
         "remaining_weeks": remaining,
         "generated_at_utc": generated,
-        "model_name": "Regularized Logistic Regression (L2)",
+        "model_name": "Vote-share choice model (multinomial logit)",
         "training_seasons": "1999-2025 (27 seasons)",
         "data_sources": [
             {
@@ -89,6 +89,11 @@ def _metadata(schedules, source, market, news):
                 "pulled_at": "2026-12-30",
                 "note": "Wikipedia AP MVP table (1999-2025). Pro-Football-Reference (PFR) "
                         "returned HTTP 403.",
+            },
+            {
+                "name": "Historical MVP votes", "status": "live_snapshot", "pulled_at": "2026-12-30",
+                "note": "Every player who received AP votes, 1999-2025. From the Pro-Football-Reference "
+                        "tables collected at github.com/jjrawci/NFL-mvp-model, checked against two other sources.",
             },
             {
                 "name": "Offensive Player of the Year winners", "status": "live_snapshot",
@@ -165,8 +170,8 @@ def update(offline=False):
     dashboard = {
         "meta": meta,
         "candidates": _candidate_rows(field, candidates, remaining),
-        "position_bias": position_bias(simulator["aware"]),
-        "feature_weights": feature_weights(simulator["aware"]),
+        "position_bias": position_bias(models[0]),
+        "feature_weights": feature_weights(models[0]),
         "simulator": simulator,
         "final_call": _final_call(field, finish, playback, SIMULATIONS, listed),
         "buzz": {

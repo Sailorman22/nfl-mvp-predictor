@@ -1,13 +1,12 @@
-"""Fit and evaluate MVP models on the regular-season candidate snapshot."""
+"""Learn how MVP voters choose, from every player who received votes since 1999."""
 
-import warnings
+from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import minimize
 from scipy.special import softmax
 from scipy.spatial.distance import cdist
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 if __package__:
@@ -16,11 +15,30 @@ else:
     from data_pipeline import RAW_DIR
 
 TRAINING_SEASONS = range(1999, 2026)
-BLIND_FEATURES = [
+BLIND_FEATURES = ["wins_z", "epa_per_play_z", "total_tds_z", "volume_z", "turnovers_z", "cpoe_z"]
+FEATURES = ["is_qb", "is_receiver", *BLIND_FEATURES]
+# Good numbers may only help and turnovers may only hurt. Overlapping stats could
+# otherwise be played against each other, which fits the past but makes no sense.
+HARMFUL = {"is_receiver", "turnovers_z"}
+PENALTY = 0.001
+COMP_FEATURES = [
     "team_win_pct", "playoff_seed_inv", "total_epa_z", "epa_per_play_z",
     "total_tds_z", "volume_z", "cpoe_z",
 ]
-FEATURES = ["is_qb", *BLIND_FEATURES]
+
+
+@dataclass(frozen=True)
+class VoteModel:
+    """Scores that turn into shares of the vote when compared within a season."""
+
+    features: list[str]
+    means: np.ndarray
+    stds: np.ndarray
+    coefficients: np.ndarray
+
+    def score(self, frame: pd.DataFrame) -> np.ndarray:
+        values = frame[self.features].to_numpy(dtype=float)
+        return (values - self.means) / self.stds @ self.coefficients
 
 
 def _history(candidates: pd.DataFrame) -> pd.DataFrame:
@@ -31,40 +49,52 @@ def _history(candidates: pd.DataFrame) -> pd.DataFrame:
     return history
 
 
-def _fit(training: pd.DataFrame, features: list[str]) -> Pipeline:
-    model = make_pipeline(StandardScaler(), LogisticRegression(C=0.5, max_iter=1000))
-    # Keep C=0.5 for compatibility with scikit-learn 1.5–1.9, which lack alpha.
-    with warnings.catch_warnings():
-        warnings.filterwarnings(
-            "ignore", message="'C' was deprecated in version 1.10 ", category=FutureWarning,
-            module=r"sklearn\.linear_model\._logistic",
-        )
-        return model.fit(training[features], training.won_mvp)
+def _fit(training: pd.DataFrame, features: list[str]) -> VoteModel:
+    """Fit a multinomial choice model: each season, voters split one vote among the field."""
+    training = training.sort_values("season", kind="stable")
+    values = training[features].to_numpy(dtype=float)
+    means, stds = values.mean(axis=0), values.std(axis=0)
+    x = (values - means) / stds
+    _, starts, season = np.unique(training.season, return_index=True, return_inverse=True)
+    votes = training.vote_points.to_numpy(dtype=float)
+    votes = votes / np.add.reduceat(votes, starts)[season]
+
+    def loss(weights):
+        scores = x @ weights
+        top = np.maximum.reduceat(scores, starts)[season]
+        odds = np.exp(scores - top)
+        totals = np.add.reduceat(odds, starts)[season]
+        error = -(votes * (scores - top - np.log(totals))).sum() / len(starts)
+        slope = x.T @ (odds / totals - votes) / len(starts)
+        return error + PENALTY * weights @ weights / 2, slope + PENALTY * weights
+
+    bounds = [(None, 0) if name in HARMFUL else (0, None) for name in features]
+    fit = minimize(loss, np.zeros(len(features)), jac=True, method="L-BFGS-B", bounds=bounds)
+    if not fit.success:
+        raise RuntimeError(f"The vote model did not converge: {fit.message}")
+    return VoteModel(features, means, stds, fit.x)
 
 
-def train_models(candidates: pd.DataFrame) -> tuple[Pipeline, Pipeline]:
-    """Return the position-aware and position-blind models fitted through 2025."""
+def train_models(candidates: pd.DataFrame) -> tuple[VoteModel, VoteModel]:
+    """Return the models with and without position, fitted through 2025."""
     history = _history(candidates)
     return _fit(history, FEATURES), _fit(history, BLIND_FEATURES)
 
 
-def _score(
-    frame: pd.DataFrame, model: Pipeline, features: list[str]
-) -> tuple[pd.Series, pd.Series]:
-    logits = model.decision_function(frame[features])
-    scores = pd.Series(logits, index=frame.index)
+def _score(frame: pd.DataFrame, model: VoteModel) -> tuple[pd.Series, pd.Series]:
+    scores = pd.Series(model.score(frame), index=frame.index)
     probabilities = scores.groupby(frame.season).transform(lambda s: softmax(s.to_numpy()))
     return scores, probabilities
 
 
 def score_candidates(
-    candidates: pd.DataFrame, aware: Pipeline, blind: Pipeline
+    candidates: pd.DataFrame, aware: VoteModel, blind: VoteModel
 ) -> pd.DataFrame:
-    """Rank complete season fields by aware logit, normalizing each model separately."""
+    """Rank complete season fields by position-aware score, normalizing each model separately."""
     scored = candidates.copy()
-    scored["model_score"], scored["mvp_prob"] = _score(scored, aware, FEATURES)
+    scored["model_score"], scored["mvp_prob"] = _score(scored, aware)
     scored["model_score_position_blind"], scored["mvp_prob_position_blind"] = _score(
-        scored, blind, BLIND_FEATURES
+        scored, blind
     )
     scored = scored.sort_values(["season", "model_score"], ascending=[False, False])
     scored["rank"] = scored.groupby("season").cumcount() + 1
@@ -87,16 +117,16 @@ def historical_comps(
     """
     history = _history(history)
     opoy = _award_winners("historical_opoy_winners.csv")
-    scaler = StandardScaler().fit(history[BLIND_FEATURES])
+    scaler = StandardScaler().fit(history[COMP_FEATURES])
     pools = {
-        group: (pool, scaler.transform(pool[BLIND_FEATURES]))
+        group: (pool, scaler.transform(pool[COMP_FEATURES]))
         for group, pool in history.groupby("peer_group")
     }
     rows = []
     for index, group in candidates.peer_group.items():
         pool, profiles = pools[group]
         distances = cdist(
-            scaler.transform(candidates.loc[[index], BLIND_FEATURES]), profiles
+            scaler.transform(candidates.loc[[index], COMP_FEATURES]), profiles
         )[0]
         order = np.argsort(distances, kind="stable")[:count]
         comps = []
@@ -132,7 +162,7 @@ def loso_backtest(candidates: pd.DataFrame) -> dict:
         held_out = history.season == year
         model = _fit(history.loc[~held_out], FEATURES)
         test = history.loc[held_out]
-        scores, probabilities = _score(test, model, FEATURES)
+        scores, probabilities = _score(test, model)
         ranked = test.assign(score=scores, prob=probabilities).sort_values(
             "score", ascending=False, kind="stable", ignore_index=True
         )
