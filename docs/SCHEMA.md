@@ -4,10 +4,10 @@
 
 - `mvp_prob` and `mvp_prob_position_blind` come only from the trained models. Betting odds never affect them.
 - `historical_comps` are the 10 closest seasons since 1999 at the same position. `awards` lists `MVP` and `OPOY` wins.
-- `narrative_score` and `buzz` are null when no coverage was collected.
+- `buzz` is the share of the last week's MVP headlines that name a player, from one search that names nobody. It never affects `mvp_prob`.
 - `simulator.seeds` has one row for every combination of the listed `games`. Bit *i* of the row number is set when the home team wins game *i*. Each digit is a team's playoff seed, in `teams` order, and 8 means it misses the playoffs. Unlisted games go to the likelier winner.
 - `simulator.players[].per_yard` and `per_td` say how far each stat moves the model's inputs, relative to finishing on pace.
-- `final_call.lead_share` is how often a player finishes with the model's highest score. `avg_prob` is his average MVP chance across the same finishes.
+- `final_call.lead_share` is how often a player finishes with the model's highest score. `avg_prob` is his average MVP chance across the same finishes. `samples` holds a few of those finishes for the site to play back.
 
 ```json
 {
@@ -17,14 +17,14 @@
     "remaining_weeks": [
       17
     ],
-    "generated_at_utc": "2026-12-31T00:22:54Z",
+    "generated_at_utc": "2026-12-31T01:05:34Z",
     "model_name": "Regularized Logistic Regression (L2)",
     "training_seasons": "1999-2025 (27 seasons)",
     "data_sources": [
       {
         "name": "nflverse (nflreadpy)",
         "status": "live",
-        "pulled_at": "2026-12-31T00:22:54Z",
+        "pulled_at": "2026-12-31T01:05:34Z",
         "note": "1999-2026 regular season stats and schedules through Week 16 (live pull)."
       }
     ]
@@ -43,10 +43,9 @@
       "mvp_prob": 0.399,
       "mvp_prob_position_blind": 0.418,
       "model_score": -0.726,
-      "market_implied_prob": 0.69,
-      "market_odds_american": "-223",
-      "narrative_score": 0.49,
-      "narrative_summary": "Slipping narrative: front-runner status and a lead that has held drive the case, tempered by a Week 16 stinker; X chatter is mixed across 25 posts (13 engagements), led by fans making his MVP case.",
+      "market_implied_prob": 0.622,
+      "buzz": 0.634,
+      "headlines": 45,
       "name": "Brock Purdy",
       "stats": {
         "passing_yards": 3682,
@@ -161,7 +160,7 @@
         "max_tds": 14,
         "best_yards": 410,
         "best_tds": 4,
-        "buzz": 0.49,
+        "buzz": 0.634,
         "base": {
           "is_qb": 1.0,
           "team_win_pct": 0.867,
@@ -189,7 +188,7 @@
         "blind": -0.553,
         "prob_aware": 0.399,
         "prob_blind": 0.418,
-        "buzz": 0.49
+        "buzz": 0.634
       }
     ]
   },
@@ -201,13 +200,25 @@
         "name": "Brock Purdy",
         "lead_share": 0.636,
         "avg_prob": 0.384,
-        "market_prob": 0.69
+        "market_prob": 0.622
+      }
+    ],
+    "samples": [
+      {
+        "Brock Purdy": 0.454,
+        "Josh Allen": 0.156,
+        "Jaxon Smith-Njigba": 0.079,
+        "Joe Burrow": 0.174,
+        "Chuba Hubbard": 0.017,
+        "Christian McCaffrey": 0.033,
+        "Jahmyr Gibbs": 0.008,
+        "Jared Goff": 0.01
       }
     ]
   },
   "buzz": {
-    "collected": "2026-12-30",
-    "note": "Hand-picked. Quotes are verbatim and every item links to its source.",
+    "updated": "2026-12-31T01:05:31+00:00",
+    "headlines": 93,
     "poll": {
       "title": "Tom Pelissero's survey of 25 team executives",
       "published": "2026-12-30",
@@ -221,13 +232,13 @@
     },
     "items": [
       {
-        "kind": "Analysts",
-        "player": "Jaxon Smith-Njigba",
+        "kind": "On X",
+        "player": "Jahmyr Gibbs",
         "quote": true,
-        "text": "I love JSN and what he's doing this year is ridiculous…but he's not winning MVP",
-        "by": "Chase Daniel, former NFL quarterback",
-        "date": "2026-12-28",
-        "url": "https://www.spokesman.com/stories/2026/dec/28/jaxon-smith-njigbas-mvp-buzz-builds-as-mike-macdon/"
+        "text": "The word 'valuable' is too much of the focus and tilts the award to a QB every year.",
+        "by": "Rob Staton",
+        "date": "2026-12-30",
+        "url": "https://x.com/robstaton/status/2138059502305816590"
       }
     ]
   },

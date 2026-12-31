@@ -10,7 +10,6 @@ import numpy as np
 import pytest
 from scipy.special import softmax
 
-from scripts import update
 from src.data_pipeline import build_candidates, compute_team_records, load_data, load_weeks
 from src.model import (
     FEATURES, historical_comps, loso_backtest, score_candidates, train_models,
@@ -154,7 +153,8 @@ def test_player_limits(dashboard):
 
 def test_final_call(field, models, dashboard):
     schedules, weeks = load_data()[1], load_weeks()
-    finish = simulate_finish(field, models[0], schedules, weeks, simulations=300, seed=3)
+    finish, chances = simulate_finish(field, models[0], schedules, weeks, simulations=300, seed=3)
+    assert chances.shape == (300, len(field)) and np.allclose(chances.sum(axis=1), 1)
     assert finish.lead_share.sum() == pytest.approx(1)
     assert finish.avg_prob.sum() == pytest.approx(1)
     call = dashboard["final_call"]
@@ -162,16 +162,20 @@ def test_final_call(field, models, dashboard):
     assert call["candidates"][0]["lead_share"] == pytest.approx(finish.lead_share[0], abs=0.1)
 
 
-def test_buzz_is_sourced(dashboard):
+def test_buzz_is_sourced_and_balanced(dashboard):
     names = {row["name"] for row in dashboard["simulator"]["field"]}
     assert set(dashboard["buzz"]["poll"]["votes"]) <= names
-    for item in dashboard["buzz"]["items"]:
+    items = dashboard["buzz"]["items"]
+    for item in items:
         assert item["player"] in names and item["url"].startswith("https://")
+        # Two hand-picked quotes and one headline at most, whoever the player is.
+        assert sum(other["player"] == item["player"] for other in items) <= 3
+    assert all(0 <= row["buzz"] <= 1 for row in dashboard["candidates"])
 
 
 def _check_example(actual, example, key=""):
     """Check all required keys and types recursively against the contract's JSON example."""
-    if actual is None and key in ("market_implied_prob", "market_odds_american", "market_prob", "narrative_score", "buzz"):
+    if actual is None and key in ("market_implied_prob", "market_prob"):
         return  # Not all players have a quoted price.
     if isinstance(example, dict):
         assert isinstance(actual, dict)
@@ -195,7 +199,7 @@ def test_dashboard_schema_and_headshots(dashboard, field):
     _check_example(dashboard, json.loads(contract))
     meta = dashboard["meta"]
     assert (meta["season"], meta["completed_week"], meta["remaining_weeks"]) == (2026, 16, [17, 18])
-    assert len(meta["data_sources"]) == 6
+    assert len(meta["data_sources"]) == 5
     for source in meta["data_sources"]:
         datetime.fromisoformat(source["pulled_at"])
     rows = dashboard["candidates"]
@@ -217,23 +221,3 @@ def test_failed_live_pull_uses_cache(monkeypatch):
         players, schedules = load_data(live=True)
     assert players.attrs["source"] == "live_snapshot"
     assert players.season.max() == schedules.season.max() == 2026
-
-
-def test_narrative_fallback(monkeypatch, tmp_path):
-    monkeypatch.setitem(sys.modules, "src.narrative", None)
-    monkeypatch.setattr(update, "PROCESSED", tmp_path)
-    scores, method = update._narratives({})
-    assert scores == {} and "neutral" in method
-    saved = {JSN: {"score": 0.75, "summary": "Strong finish"}}
-    (tmp_path / "narrative_scores.json").write_text(json.dumps({"scores": saved}))
-    assert update._narratives({})[0] == saved
-
-
-def test_update_narratives_include_x_posts(monkeypatch, tmp_path):
-    monkeypatch.setattr(update, "PROCESSED", tmp_path)
-    headlines = json.loads((update.RAW_DIR / "headlines_2026_w17.json").read_text(encoding="utf-8"))
-    posts = json.loads((update.RAW_DIR / "x_posts_2026_w17.json").read_text(encoding="utf-8"))
-    scores, _ = update._narratives(headlines, posts)
-    saved = json.loads((tmp_path / "narrative_scores.json").read_text(encoding="utf-8"))
-    assert saved["inputs"]["x_posts"] == sum(len(c["posts"]) for c in posts["candidates"].values())
-    assert scores[JSN]["x_post_count"] > 0

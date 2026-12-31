@@ -1,0 +1,564 @@
+{
+ "pulled_at_utc": "2026-12-31T01:05:31+00:00",
+ "query": "\"NFL MVP\" when:7d",
+ "headlines": [
+  {
+   "title": "Bills’ Josh Allen Voted MVP Over 49ers’ Brock Purdy By Executives",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZWExTzlhQXNlZXkxTWNoRVM3ZWp6amwxOFh5aVBvZ25ETDRaOUh2LXJVeU95emU1WEhvZ01HZXBqejY2VVZncUlLd1VWTnpnenRLLTEtdzZGOHFqOHF3M0tLQjU5azBaRGtkeWRMcDR5ODBUNmZiQmZNdW5FUVJnTGtpZVVGQQ?oc=5",
+   "published": "2026-12-30T22:05:26+00:00"
+  },
+  {
+   "title": "Player Spotlight: Josh Allen Closes Gap on Brock Purdy in NFL MVP Race",
+   "outlet": "247Sports",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOSU8tVkIzZkd3dHdCb0hXVTQtbDlmb0JYVW4zUkdWX2R4cmJpcUlyOWhqM19UdzBvZC1JWEk5OG9sXzhlZ3VPWVc2NGZLamRGZ1NDZExsbnJFN05lUUhlcGFab21OY3B3RzBSMWp2Yzl1WDVNdVVXVmNPc1p2enVNbjJqeXV2N29fWW52ZF9XbFlxdndkUmlLeFpJUUl4SEh6elAxTVFBWVNUcll5cXhHUHlvQXFEdUpLMk90b1Z2QVFhSDRmZmtjV0Vn?oc=5",
+   "published": "2026-12-30T18:01:00+00:00"
+  },
+  {
+   "title": "49ers dominate Tom Pelissero’s NFL awards poll, but Brock Purdy doesn’t win MVP",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPTE5JV0tlZndjaFlCbGIzVTlVdTRHb0VGT21BTmkxLVVFNFM1VVAzM3p2V3luY2FWVTdEQVB1VFJPcy1scExOanhYbXRldTBJd3F4Y3EzZlk3VnhHOEtPVFFkY0JDaGd2c2tLRV9TYlk1QUJubEtyWjRlc25YdFVId0xIY2RCRmQxcTBURU5n?oc=5",
+   "published": "2026-12-30T17:03:40+00:00"
+  },
+  {
+   "title": "Josh Allen, Brock Purdy or JSN for NFL MVP? Awards Picks",
+   "outlet": "BVM Sports",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQOEJrZmRMNzR2V3lzTWZ1NXVwbFFDdGI3RkQ5aDR2ZG5CQTdCZDdHTU1YSm1jS3NlRExvdEFpNlpqNW5weDI0R0JtSE55RTlHOFFpM2piLVJJZGx4enQ1SU0wdFRKSjVuUXZIdE1rQnpwRVAzMzdnSWRaOGZNbVlYZENKSWRLSUdHeGRDUlZ2bEZIZw?oc=5",
+   "published": "2026-12-30T16:31:10+00:00"
+  },
+  {
+   "title": "The NFL MVP Race Just Changed (Again): Jaxon Smith-Njigba's Case",
+   "outlet": "wtsp.com",
+   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQTmd1VW53Njc2MzM2T3loZHFBaUQyTURVSDRnQ3ctM29TS3E4QUthcnpYYnp2WEhwZlNFS2xCNFdzSHZXd2t5eUhualNNNG4xcmswV09BNm5Pd2lrUjZDaEVRWkdlTWplUVE0NnhFUXNPUEdEUzFiNTNTMkJVZm9ScHJOVFVnbHh2bkZabDgtOVFxbUdyNmEwOVFVdFFWdnpnRnNvcHQ5MmVOd2JQbFF1SVAza0ZyeThJbkFuYzMyU3p3VG5Yb0ZwTElHamJSWko0N3ZVb01VenE5aUJPNUpyUUtFdEtaUlRhS3lXSGg1Ukl4Z1NxdnRPbmUzRDlTWGs?oc=5",
+   "published": "2026-12-30T16:07:00+00:00"
+  },
+  {
+   "title": "NFL Execs Award MVP in New Poll amid Brock Purdy, Josh Allen, JSN, Gibbs' Heated Race",
+   "outlet": "Bleacher Report",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcWQ2ZHBWYXhUb3FZUHFLZVdCRm9YMDdsd3B4SjdCRGJrcWpucHM5bDF3U3hnQndIakZhZDFVRWhpQ3lvdnB3Zi05R3ZlWmdxQWFTNWZ5dk4xdXpHemlRVUtzaTNOMTJlWnJEdmY2MDR2UnJPMkNUOEtaV1Y0MEJvQlMyWW5PWTI3alZPRUY2ODFtUDRSSDY5OV9zUGZIZTRTSzk2ZHRJeW1SUURyNG5HRTFMQnZLMW9hZ2tDd1d2VXU?oc=5",
+   "published": "2026-12-30T16:00:03+00:00"
+  },
+  {
+   "title": "Josh Allen, Brock Purdy Or JSN For MVP? Our NFL Awards Picks With 2 Weeks To Go",
+   "outlet": "FOX Sports",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUFg4S3V3TExIRV9GNGFXRUhyWFF5b1FIOVFhdml6a1ZzM1NaSGYxVUgta3FkWkdBaG1HLXVkQ1E2MUE0eWtxclJ5a25FUnA2ck5BLUI0Sy1LZF9sOE9Ld2JSUkhSQUNVbnFzdXFLTkJSZnFYbVp2RFJtRzVGak5nRnlEZm4xUjBiUG1KdFpTLUhsa0NtWVJ1VWkySFctdE12dGfSAaIBQVVfeXFMT29iZFVQYWYwVUVNV0NYQmlILXNjTmR6ZVZoZnZ4TkFpTGY4TzFWcHJoNjZWdU53UHM3UGxndGQwYnQ2aURDR2swcXhQZE1pTW84YzFESW1YXzczWHlIMzIxV25aejJ0WDdJVVd3LUFETVpXUXRkcjRyQUhyTk90RGxGazlMMjU4cTJpcmR0UFB2MndLQjRuMXJnV3BpMGRZYUVR?oc=5",
+   "published": "2026-12-30T15:50:55+00:00"
+  },
+  {
+   "title": "Jaxon Smith-Njigba Rises To No. 2 In NFL.com MVP Tracker",
+   "outlet": "Dallas Hoops Journal",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaVBiZjJnOWVZTmItRUJ1TG80Vjkxcndkd0JWcTZYOHptSkZ2NDBhYjhIQnp3N3FodldVRGdlWXlFdHhMTnltckIzblBGb0g3N2s0RDhTbUN3a1ZSYllrNXl6TWJTLXcyMk5WRDFTX2VjVTRJMHJKWThlYWZvWlZ6Z1hmUlAtbHZBY2JtR1FfSUI?oc=5",
+   "published": "2026-12-30T15:28:49+00:00"
+  },
+  {
+   "title": "Joe Burrow is having an MVP season. The NFL won’t give him the award for one reason",
+   "outlet": "SB Nation",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9jRWhaMWtyX0NYU29QSzZGOE5yOU91clNkamwxRjkyVjQ2MUJzZ0hGbUJwQlhscWJiaEZhUThPMFNobkxnellQSVY1RmNzc3A0U1BiZ1hyTE5hRmVHSnhnclhWR1FGRk43RmNMcnRqR1FQR1JYM3dJ?oc=5",
+   "published": "2026-12-30T15:26:17+00:00"
+  },
+  {
+   "title": "Josh Allen, Brock Purdy neck and neck for NFL MVP in survey of league executives",
+   "outlet": "Buffalo Rumblings",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZXNvd19LTjJVR1laVl9hYjBscXlMN3BDeWduZVAzbzBiME91WU9XaTVCbHZ4SE01bzNoVklTUjBtX3huV09WaGNvc0VRVlVwakgwaDdoV1RudUExOWEtbkRiZkpWd2N6TndWdC1qeHl6RlZLaXF0alVtc3Y4QzNVZFlQaklHWm9CZkxYUE5TRWRURUtxbFUwNWlqZE1HVjY3TG4yY3lLdmhRWEEyb1lkREF6MXZEX2hGc1IxVmNLZXVJNi1rMVpBOFJsMkZsa3BUMjg5MA?oc=5",
+   "published": "2026-12-30T15:03:57+00:00"
+  },
+  {
+   "title": "Jaxon Smith-Njigba could make Ohio State history in Year 4 in NFL: Buckeye Breakfast",
+   "outlet": "Cleveland.com",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObkNjQVlMb1lSUlV2cmdOZWxSSVBuVC13Q084N1ZDNGxDbnVDY3pIaHhYYnhGeXBaMTU4cGkwVkZHQW9lOUdCNzNyUWxfdmlUYzhSRXE4UVZpRjJmU0ZwX2gxVXFWcThoUDg2ZE00elZobFhUTVRUU3U1T3FCcjZfUGM0UlY3VzQwQ1BhOEhOQVJHOFhHblgyZ3JDMWRqUzRQYTU3UVFoQTNDbG5SR24zTVlKQmxCRXYxRWozYnN5cU1VeURn?oc=5",
+   "published": "2026-12-30T14:41:00+00:00"
+  },
+  {
+   "title": "Why Chargers are considering moving Rashawn Slater to guard in 2027 after latest lost season",
+   "outlet": "NFL.com",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMmpYNkFjem50RHVpY3pvSkNNNEV6UmdraG5rWjlXd000eWZ0MDJ0ME4zWEhKcU96LWNIVHdZdDd6QzU2UzU5TG83Tk1aZVFiRTBFZXlSM3htdHA3bXp1dEpzR0ZvY3U4ZHhQQlB3cUpLUGR2Wk43cE43VzAyU3pRNERrTklSM2VrUUNUdExaS0pGQ1U?oc=5",
+   "published": "2026-12-30T13:14:38+00:00"
+  },
+  {
+   "title": "Ranking NFL MVP candidates into tiers: The seven finalists -- plus a defensive selection",
+   "outlet": "CBS Sports",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZS1HWUpIVTV6eXBJZGJGa3pQNGZQNjk1M3Q0aVhRMFhqeXdLXzBncXVmZy04QmZKUVN0QXFyN2hIT1lRVUVzVzUyRDZPR0dxTGpQaGRzVEpwS3A0c1U1V1Y0Yi1VWlJUamRNSXRLWWZ0MVBRRnBXQ2F5VHpNOFkxMDVmMlM5bzI1WUhXaFU1MVJ1Mjg?oc=5",
+   "published": "2026-12-30T13:10:18+00:00"
+  },
+  {
+   "title": "NFL MVP power rankings: Is Brock Purdy losing his grip on the award entering Week 17?",
+   "outlet": "Central Oregon Daily",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTHFzSHpuZlRXOTBHa0NMVW0xOFNQT2xIVEgtM3dCYUdTR0VuU1U5c2hUM3M3N203WVp0NnBoYV8tWUcwR1ZiSUw2bGdSTEpqcmFsYVZERE12M2tsalNIRXh3R0lIMW1ra3hHMFIwRkZNSXlyWkt2RFRNNVhDbnFrMC0zVFk5bnFrMVRzRFR3X2xFQTF0UUd2bEMxRjNOU3Jpd0JwcVRwb212Y2M0cDFHaE5fSmxpUkhEUkNSM004Qm1oSVZzbzFNOXRELTc3YWhlb0U2dG93c1JYenVrQVV1YWdwX0NvT0lWbzVZSDZVYUFCaFJjT3BDandlWHVlUGt3UHc?oc=5",
+   "published": "2026-12-30T11:08:02+00:00"
+  },
+  {
+   "title": "2026 NFL MVP Race: It’s Time to Actually Consider a Non-QB For the League’s Top Award",
+   "outlet": "Sports Illustrated",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTU5BNXZEeWxsdHVVa2dCMG9KUFI0MTBMRmVzNU9GS3RLa0FVVjluck5zcVJoRnVELXM1SWVmWUVDQVgxTXB5cW5HbW9leFFINVk5WG9yZjZWY2VhR01MZy1wU1p3RHgwMFhuSmdnRFdCcmpoWTYxcTkzM0ZqcWpxN3E0am5odw?oc=5",
+   "published": "2026-12-30T11:08:00+00:00"
+  },
+  {
+   "title": "Nick Wright says the NFL MVP award could be about to change forever",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMTRJOUE5S0RaY1REY3czVXJEVllvd2R2VzB3VkZUWkpWTnd4dzk3bzdMeGVmT0J6Skx5SDJHMEpjTnFnbHdoR3ZCSzVuSUNZSFZRR3JubWhvZlBBYTVwT3otaTFkRXY3d2JvVG1FQXdLdUhxT01kbGI5ZlNSUFVpQ3pTVQ?oc=5",
+   "published": "2026-12-30T10:56:58+00:00"
+  },
+  {
+   "title": "The NFL MVP Award Is Losing Its Meaning, And QB Bias Is To Blame",
+   "outlet": "NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQ3ZYNExEQW9Gcy1aLVBuemhIamJraU5uUWNEa2dja0NZc1E1MFlHczJMcENMZ3BCd0xwU0hxdlloODlYTkh0NzQyZEVTN3hRZTJIMXRRYjlfYkZuOUo4QzZRT1dESWJZVC1tUllTeDU2dGFBZHhLbTlMcF9CNU5LVTZMb3B6Mm5YdENjMGdUX0pPUzFCQVNCNXlBTXNPcVkwaUhWc0NHclQzR3B2QWhySGZjRnMzQlZRX0lEN3BTWDN2dw?oc=5",
+   "published": "2026-12-30T10:20:01+00:00"
+  },
+  {
+   "title": "NFL MVP power rankings: Brock Purdy falters as Jaxon Smith-Njigba, Josh Allen close the gap",
+   "outlet": "ClutchPoints",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPY0ZLZG1idDNJOU1CaEZkazhRX3o2aG51dDd2eEgySDA4d3VkU05lbEltUHJaNlJ5WjNQYmN1VE5tNWpJdWg0R0RPT2dZTVhhdHBwV1NjQTZTQmZXY0ZNdEFSaU9fbjlVa29XR2RNN21xeGlfV2JHM0F1QVVwaXRRSlAwQms2VDZ2VWJZbzJCXzNleF8zcXg3V0NCYk5SOEViNjczaHZ0SEdyazdnakNSYnpXR3NnZw?oc=5",
+   "published": "2026-12-30T04:23:00+00:00"
+  },
+  {
+   "title": "Jaxon Smith-Njigba Is the NFL's MVP: Why JSN Deserves It Over Brock Purdy",
+   "outlet": "kcentv.com",
+   "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOdWMwQ05KVWFJMU9PSmJVMHVxWFBkeUdTajZqekw0WWNIWm1JRS1rQUhZXzF1SFhtdGNudTBjOEdFbXlzWndOM2JsVDVhVmsxcXo3bDNYN1U2dHFsaC1aLUU5MmdoWmhfWDdVRlRVQUdPN3ZPbHEwVzhIMjlwbEJtMnJHSU5qV2M3a1ZpVVdsZXRaLU4xeXJFRG1Vck5aak9jTmpSazFJWHYyUVhzNFp4RFFtLTVCQjZqZ1JMMXZ6T1RtbmZYVHVKS2I0RmlCUmsyUjl1ZjdLNXF5Tk9ldnhOeWhLejhDbGFLeElTQ3ZaR2NvVmE3MFRxLTB1V0V5UTQxYVhocDVlY0gxOTZybHdGRVAyV3pnMXVtQVNibw?oc=5",
+   "published": "2026-12-30T04:06:50+00:00"
+  },
+  {
+   "title": "NFL MVP Tiers | NFL Daily",
+   "outlet": "NFL.com",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBQQlRjTVlvUV9KTUFaSDJsNVFDRWxLSzFZVFhjdmlsMFRaSEJkeEpPb1R1ZHlzLU1ES19NSnN4bkRDdEZjUDVDYUlQMk9NRE16cW05RG13QmNQUQ?oc=5",
+   "published": "2026-12-30T01:51:34+00:00"
+  },
+  {
+   "title": "Week 17 NFL MVP Rankings: Burrow, Allen climb while Purdy falls",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSkhTWVN1OVVMdkNYUG0wYXo0T2ZKa2xIbV9TaTRpMmtBUFhPZU5leTEzbmlVanhRRGlaMnY2ZzB5c1ZUX3lpUTJKclFETlZOaXhBM1lwSzljOHYtb2pzWGRpV2lEd0tFUzIyRVRsY3NPdzlqNFBhamN0a3UwZ1Rxdmpicw?oc=5",
+   "published": "2026-12-30T01:00:00+00:00"
+  },
+  {
+   "title": "49ers’ Brock Purdy Gets Ditched by Stephen A. Smith in New NFL MVP Pick",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOTlVsYUFpY1duMWg2STFwWVhfX3RxMDRQV3NrSXFiTk5BYkpWWEdxV0h4c2pnWkNlYU5JSkFyRWMwUTV0RTJ6QjNrTnBSOFVjdmVFQ3BmSHZZU3JHVU81SHRQalNIUFVRR1ZCRUJ4ZUtCRm9ZYVdIR0pRcFFTb3hZOWljX3RPWDB0Tmc4?oc=5",
+   "published": "2026-12-30T00:15:00+00:00"
+  },
+  {
+   "title": "Retired All-Pro Bashes Bills Josh Allen’s MVP Case As Award Race Heats Up",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQTGwzeGFpUkN5TWl6ZmNtYkYtSU5iUUhRNk9sWjFjX3BSenVydjRIa0hxUzZzYS1VS2tBYTlpa1oyVE5FLWZFNWltQjRPOFBwcE45YXdlR3d1SW83NmZudnlHRTNRMVBFbE14X0c3cDNPeklmUlk1NnFTeUZXX0F4cWtIQzl2aHFJVUE?oc=5",
+   "published": "2026-12-30T00:14:00+00:00"
+  },
+  {
+   "title": "Ex-NFL MVP berates Cam Skattebo's 'idiotic' behavior as John Harbaugh clash labeled 'disgrace'",
+   "outlet": "NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOYW9veWRQZjNaUE5ycnFnLS1EbUtBWGhWWHR6VHBZMzZ3V2tNcVZUOWtLSm5sUG5FWXljVV9MUUtWellZM3VoRG9lT3VVZjIyN1RONmJsX2JFd3pnMDhLVVZ1bWtqOUdEaFhnZnppdFZqSjAwNjdjTzY3TDJaM0FUZ3NiMVpxNUNkVkozRHRZMWJSVXpHTGlLNmF5M01ZMllwVHp0MkFUczFrNmFMRHpldGZUeU5XNnhZckF1dk5MWVhzWHdEZU5DNWZqczJmclExQmMxZEVCaThCR2RyYnhkWG9GWVV3Tkk?oc=5",
+   "published": "2026-12-29T23:48:58+00:00"
+  },
+  {
+   "title": "Former NFL MVP Calls Cam Skattebo ‘Idiotic’ In Wild Rant After Sideline Clash With John Harbaugh [VIDEO]",
+   "outlet": "NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxObGk1Wkd6a3ZjUUNxTUdxek16VFNCZ21QWE1oSE1pdzJsaGUwb1hBMk9RUjVQRWRpLWRzaG1hdk9xclFuRWh3eXcxYmhYenpKRjhHMEdQUWxoU01IYnVvZmZfcjE5SVZXU2V2aWlMOUhCNDBVOUZDNTh1NlJYOFJjZXZabTVmY0wtMFh6TVBVcXBEdDE4Zk9VWWZuVGxPQXVxVUZIRmZyVGcwQnVLQUlUQ3VTOHdaUElpNGpDb2J4SWlJb2FIT2Q1RDY5SkZhWUw3NGZ2NnNGajQ1RGZoWTgxbFRlTzlWcUUtQzBCUGJuZGw0eXM4d1k3LWMxRQ?oc=5",
+   "published": "2026-12-29T23:31:30+00:00"
+  },
+  {
+   "title": "‘A Suspicious Way to Present the Graphic,’ ‘Crazy’ — NFL World Calls Out ESPN’s MVP Race Graphic for Leaving Off Joe Burrow, Brock Purdy’s Stats",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSnR4dE41NzZoYTB0YXg1NnZqU0tBbTN1aWE2UVJSdFZBSmlLTTdXMjh4dmJ1Y1p0bm90RVByMkRGZzhpeGd5cjR5YU02UGRVX3d5WVBSUmc0cWdiM1dyWi11LVhaMjhuZGlKWm9DbWRFQ3Z3ZS1yOThkZkJyUlZ0VUEtVXZsbjdqZC1jQWtiZU9uWjg?oc=5",
+   "published": "2026-12-29T23:13:36+00:00"
+  },
+  {
+   "title": "Race For NFL MVP: Brock Purdy vs. Josh Allen",
+   "outlet": "247Sports",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOWF9IN2Rsa09UVUVnd3NnMDFBbE1WaUhnNGYzOTVvWk5tRTRfSkJWc29YSWg1SXZqSC1LT3c1cGVFU0pTNDdDb0RYX2kzRnFGeG9aM2dLRmFzMUw4SXZuS3FtUEJlZzZCcS0wU05VRWY1UUZCc29iX0VfN3FMaGZyMlp2M3IyX2s?oc=5",
+   "published": "2026-12-29T21:55:00+00:00"
+  },
+  {
+   "title": "Week 17 NFL MVP tracker: Case for/against top five candidates to win award",
+   "outlet": "NFL.com",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOOENFWVdhN1FjenYxU0NYOW5mYWhwN2FRekpOSkJzckJUbkt4dVBaNlBiYWJ1YzcxbjNSWWxMTWRGTDBmeGxfZXgxc3lMYmo3V3lmN2t3aEgwNDVFR2Y2SkhYTnZ0bmNCbmVXNTBVRF9oQkVsUmpaQ1lvM1JQcFRtMUhUWkFwZGF1TG9uR2dISHMxbGpMU0wwWWwzV3pFcDQ?oc=5",
+   "published": "2026-12-29T21:22:31+00:00"
+  },
+  {
+   "title": "Kalshi NFL MVP Market Tightening Fast Between Josh Allen and Brock Purdy",
+   "outlet": "Sports Illustrated",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWEdsWFBDMkt0OXlKbm9uUEFWU3BnWWp4TXpkNjNMcVRyWEg1WWZIb1laLVQwV2Z6TVFHV1RhNmhDNjdLTHVKbWdYalZfb2EzcWFycFV2OUo3WGc1WExfMXY2RkVuXzZISTBjUXRPekVqbEUwcmt3eEFjNy1qYVZkLU1aX0FGaFdUS0kySWcwbk1iZklpNjdneXVrTWNtVnZVanEtLUR2LThEZ0NmdkRCZGtoaDJkVFQwbGNJejNLU0I?oc=5",
+   "published": "2026-12-29T21:06:54+00:00"
+  },
+  {
+   "title": "NFL MVP Race: Josh Allen, Jahmyr Gibbs Pressure Favorite Brock Purdy",
+   "outlet": "NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcG9GbnhDYlpRTlhfUVRhdGNrRkhRUVNua2VxRUZwRVB5SU00VWRFYWtuQ1BFaUlmTFQxQjFYcHBaLWx2c3hHc0lPLUZWWGl4aUJpa1JHdnFCVG85ZndvV25qclJNbGtNc3phTGhxQ0pOZWJTTV9KU1phb3N0TVF4R0pwZFdCRWMybF9vQ0NYYWRjUFdNdVVjS3Y3UU4xdWxGV0tyMm1GZmQ3dm9JOGE1dVBMMlV0ODBxb3pWMGNKQk5oQQ?oc=5",
+   "published": "2026-12-29T20:31:52+00:00"
+  },
+  {
+   "title": "NFL MVP Watch: Joe Burrow no longer a serious contender to win MVP",
+   "outlet": "stripehype.com",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaFVVVGF2czhocGVWVm5zY1JjMGhOX3ZDN2FIVTZhTjVycEVHUkZEel84ZlpZNlh2eW5GWTkwT0VyWjZWbzZJdnJaNzJjSkphYi02dmwxci1jY0hIc2MwOVRDREJfQ3djVHVrSFlNYlgzZ1FjUnBoNHNHVnlONXR1c2k5NkxWYnBwRmJpZlpJUk9nMGYtbFE3RU5laktOYTloQTlR?oc=5",
+   "published": "2026-12-29T20:00:00+00:00"
+  },
+  {
+   "title": "Watch Colin Cowherd and Nick Wright debate the NFL MVP race - The Herd with Colin Cowherd",
+   "outlet": "FOX One",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNHUxUGg3dzlWMkItdnlsYmFFdDJYTS1CN1dUQ01sUFkxeVJwT19jang4NENlWGJiTzItZWowWFA0OWNFbTF1MTJCU09NLU5kWXB5RU5meXFVVnktOFVqOUFuMEFpYlNaTjNkay1pTEVzQ3hfODQ3NXZHWHo2S0thS2J2d09oc1dqWFZBd0RRLVU1bDdnblVfOEc2VWc1eVhlSGxuLXVpdGQ?oc=5",
+   "published": "2026-12-29T19:27:56+00:00"
+  },
+  {
+   "title": "Making The Case For A Non-QB To Win MVP; Does Anyone Want To Win DPOY?",
+   "outlet": "FOX Sports",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNd0dMNkFaN3BveFVkbExyTzRpM2loM3JWdkE3R3IwU09US1UxR3VsOEtHME1seVhvRlJYdlpnWnZmSGRndy1UQXgxdnNlZkMycUowSGZ5ZUVRWG42Z3ZzQ21aNGg4dGlVa1dXY1BJSVVqMG5YRHp4cEFjYTVOcmJqYjlNcjdibzVfTFFUZVNEUmY0d0stblRvUm05dGJRMDFCU2swVXp2XzdLR3VCWUJhM0VWMWx5UlVpVk04YTh0a1ROQ0NOXzVjVFZYUl9xTDF2RFRPYkVyZ9IB1wFBVV95cUxQZTRMWU9YcVRvQVNVWmx0ZG1jeWZjMm9NczZ2QklpSTB3YkhJY0xkTnhCOTFzOXFSZlpJUVlEU0tIOXNxeEhfaU9SeVY3TFN5RFVwTUNSUWl5eUhlaGJOT1hzR2FqNlNpN2UxMnM1SlRsOTItZ1RGaENZMWJiRk0yNUhlT3M0MXFLcmxWZkl1dU45UVlfaDV4MG9TZm9CVVJXOFp2Vy1RSnIzbUdlZ3hOLWFWQkM3azNxQTBjNXFvLWhURTB0SW9rbzM4bFhYNnBXbjBfRkdnSQ?oc=5",
+   "published": "2026-12-29T18:50:44+00:00"
+  },
+  {
+   "title": "Ben Roethlisberger, Adrian Peterson among 13 players to advance in voting for Hall of Fame",
+   "outlet": "NFL.com",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQVNDWW9VSTRJeHZ0YWo5eW9yUVpra1pka3FFLWhFUTlydHhNY3I2ZFBfMXFjRWFFWVktQUJhalJJMnRobHBHTks5eGtiUlU4NjFBeld6U1R2U1QtQnpKSmpfNmJKZV91X0RpWWJUWFBWVHQtZ08tS1VyTExQWVF2Q3VndW1DWHY0dDl3cllrckh2RWZfbFQ0aEVVanFCSzhNRy1WeWc0d3htTk15X1lhXzFYRmVvT0hxamRMZUx4UXpzbWxKOW9v?oc=5",
+   "published": "2026-12-29T17:32:20+00:00"
+  },
+  {
+   "title": "NFL Week 17 betting: 5 biggest storylines, including Brock Purdy's dwindling NFL MVP odds",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOeExrYURWTnYxcU52YWdnbGN2bWRYNVRNR3N3WWRnUDVDMlhlN3pGUVNQM3JpV3BHa2RaWTRzaG9wZEJPXzJGa0RhV19qYlZleHZRR3BHNk42NGhhZ3pyd3RFLXh1eGVJamtXeGstaXVaM01iVWgwakVsa0VXTXVsb1pRNXBCQWFsaUw3NDZPODM1VUtjSTU0ZmpyOGE3VUpJZmkxZUpxNjRnZ0daQTZiQmdnWms0R254eGttakRmeDdwSEJ1U3pPLURmbXhXcTNINHlWY3NVRFphMXF3cDJV?oc=5",
+   "published": "2026-12-29T17:31:33+00:00"
+  },
+  {
+   "title": "Jaxon Smith-Njigba does not deserve the NFL MVP award",
+   "outlet": "SB Nation",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVDdxdTBHN0tNYTVkWWdBRExlMVByTThOZ29yaHV2d0pzMHhHNHY1S29KdTBiamYzUzZmVmRxbDVrMDAxSHAzWGVQdlp1bGdZaXozRHBoRUNJMzZRQWEzOGZzSUhodkEzdU9Na0VSampfOVdmcFF4QmhWejE2QmJ1cW9DT05OUHhvNktRV0RrVkw4N0doU09vbw?oc=5",
+   "published": "2026-12-29T17:28:31+00:00"
+  },
+  {
+   "title": "Purdy still MVP favorite despite rough Week 16",
+   "outlet": "NBC Sports",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMzkwUjY0TGZKRFVtbTlob3hhc3JGdDJyeUpQWWZhN0dhZEtzUEViZGRxTXhCeVpUdE5HQ1cwNkRwQ1RyT3hPWmpwTFRvY21lbndzeDF4NFJpOGthNXNqMWUtdXpWenZadkpFUG5URl94S0tqRU1ndkZmSVFDMjcxTnlzN0hWUG5UaHE3T0dMSTRRU0pkRU5QN0R6bE5EWVdGdHRJ?oc=5",
+   "published": "2026-12-29T16:46:35+00:00"
+  },
+  {
+   "title": "Jahmyr Gibbs Injured, Latest on Lions' NFL MVP Candidate Ahead of Bears NFC North Rivalry Game",
+   "outlet": "Bleacher Report",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZnNCLU1vQklCbE1RTnZzbGtxQzBVWEt5MG1NYlBrbHF4LS1yWGFMeVJ1dVpQSV9NM2ZIaHI4RF81MFY3LVh3TGJYaHFZZUR6eVcwOFI4YTYxckRqY1E1LVhGNnB3ekNTR1VVMU5iYW5rRTdGVUxsTnI2NFVMOUtkd1hHc0UyaXhrdThCYXJkd25yTHRQOTdELUFoWUhTb1FRcm9MUjRhQmt3dy0yamRYMHMwNkZ0MVpFUUowUExnWmJXUGtmS3liRzd1Yw?oc=5",
+   "published": "2026-12-29T16:35:55+00:00"
+  },
+  {
+   "title": "NFL MVP Power Rankings, Week 17: It's finally time for a non-QB to win",
+   "outlet": "NFL Spin Zone",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbjhuXzF1T2J2X2dXQm5fRllMaEVwcV9ZNDMyWGtmczNFU1g4V0wzMXVfemRQYlJEeTNQMzZEQklmT25LbC1vbS1kMmxjRW80RlhaZzNseTN2Ym1PRUtUX0NLZm0zQmgzTURnNFIwSFVTcVZKNnZjNm10bzdzVi0zN0c5TmxUWjJJM1FYSjFjcW9WRWtZOGNSUE5TeVZMUHY2UG1tSnFzMjk?oc=5",
+   "published": "2026-12-29T16:15:54+00:00"
+  },
+  {
+   "title": "Julian Edelman Backs Seattle Seahawks’ Jaxon Smith-Njigba, A Rockwall Product, For NFL MVP",
+   "outlet": "Dallas Hoops Journal",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOc3UxM25JRnZhZGw0TkU2RjNfYjA2ako3NE9LOVl0R2tzc2VLQWlBcTVucEVta3hNTml5andCZ2tReWd3c3hzbXJhUF9wM0hDZlU5YUVkSGNLeEt1SVZQRFYtTUYxelBaSDVCQ1RyMkdOQVV5RE1DdmJiRXJUSWVpRGw1YlE1LXJMekNaRzU5Vl9CWFhVQ2RkMmVqX2M3a0RybllYb0tydlNxQQ?oc=5",
+   "published": "2026-12-29T16:04:11+00:00"
+  },
+  {
+   "title": "Pre-Snap Reads: Jaxon Smith-Njigba is the real MVP",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRjRPTVFTaWc2RG1xTkF6NFI0bm9WYk5RbEZiUWVWclhPVTZPQnJOTFNrTzlHYzBkS2FLeU9zZFJJR0xGUnE2UWZOcFhuWDBOVVhCX0VjRV9uenp5V1lTNV9maUkyMDFVRndfLXVXLWNabTdETjduUUhpbllhOS1IRVVVb1ZIUQ?oc=5",
+   "published": "2026-12-29T15:37:45+00:00"
+  },
+  {
+   "title": "NFL MVP odds entering Week 17: Jaxon Smith-Njigba makes late push",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVXR2cmNYQktKZ1FmQTQ5UGZUM2FlcWkxOVRGTUd0c2NIRFREZnplM2JncC1LbnJiMjFMN1JWOC1MUlFEcE80S0VDQWlWYUpSbHRfc3JlLUFZcUp3N3RnS0V4eEplZTVlQ0dBa2RLZGd0Z3lHd0VMRWt3d3FNVUtYMTQ5WHJrQVlnRUJN?oc=5",
+   "published": "2026-12-29T15:34:15+00:00"
+  },
+  {
+   "title": "Making the NFL MVP Case For Jahmyr Gibbs",
+   "outlet": "247Sports",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNYU1VSnlXa29TWjBJbFhNYmc0dGJsRFhJUkJEU0hlcWwxcUlOcXFJQ1ZwN2pnS0E5dzNQbllOMzgyNDcyMFNzdnpjRXlKaHFObEhrRHRGdTdaclRsb1gyeGNfV2ctXzBzNlpYQWpmbzA2VklqOEkyV01ONGc0Ukdmd1dzS1A?oc=5",
+   "published": "2026-12-29T15:26:00+00:00"
+  },
+  {
+   "title": "ESPN’s NFL MVP Graphic Has Fans Fuming For Several Good Reasons [PHOTO]",
+   "outlet": "NewsBreak: Local News & Alerts",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPU1p1N2t0aUdhaTFSTFhJM2ViRGFaSVJTbng4VE8yNW5ubjRNTVQ0TEdkX0tNRUg2LUFTRExBeXJfQUlaOU56bW9VMUNEaWZkek9NZkZfV1FuSHU2UjI2cWRFeExxUzBnWVRfaUExN0MwLS1XV1d5aFZ0TXNLZ0FlWFBsQ3p4NFB2TE44bURXVHVWckJiRTNHUEJhMl9ZV2lyQmtWeUp5VVRRNEpxcVJiVFdGcm9wRW83UGhlTXpHZUxtYWpsYTJFekQtb1BPYkV3WGc?oc=5",
+   "published": "2026-12-29T15:14:51+00:00"
+  },
+  {
+   "title": "Julian Edelman Says Seahawks WR Jaxon Smith-Njigba Is NFL MVP",
+   "outlet": "BVM Sports",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMTNMRjlKV1ZXZW5GaE1kaHBKX3Z2b056R1hOWTlnYVlDRnJ4YkFnSVlmcWNIdjFPVlVidFBOZHFvTzJfRTRwRkw3OC1zXzZBdVFRWUhXYjRqai1NX183cUlkc1JHZi1LajFxRFFqSldDcnBoczl2QlZ6Q1JIVl9ZWG1CRGFiZGlrMXQ0ZzkxREwxZUNadXRTeWJQRQ?oc=5",
+   "published": "2026-12-29T15:05:15+00:00"
+  },
+  {
+   "title": "Watch Big Cat argues Jaxon Smith-Njigba deserves NFL MVP over Brock Purdy - Wake Up Barstool",
+   "outlet": "FOX One",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOalZQcVY3TFFfb3Ytd2ttQUFEQnJ6U25xT0s0bGNwSGNFQ09GV0ZhNVFhX3cwaWU5OG1VSjV2UkEyUVhKWmJHNmlRajlkRTZ3WmVfN25Zd25FMk5qUWwxcnRRN3kzcXJSNDRuVXdSN3BReEt6LUtzM2ZzRXpJNmc4Z1ZOLTBqMHJqdGJ0QjltOW1BNXpHR1A1YXFoQXRsVXBFUkRDcWIzMHpJX2JzSTZPMDlVcDhjZ3FuSDlJ?oc=5",
+   "published": "2026-12-29T15:04:29+00:00"
+  },
+  {
+   "title": "Who should be the 2026 NFL MVP? | 'GMFB'",
+   "outlet": "NFL.com",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBBV0Z0MzhWcEhKS0lSWjFDeFNTMUpQRlBYcl9NWVh4dzBXTGQ0RDk4bW0zWWJLYXRaRy1Pd3NlNGxELUdwV1M5dUFUay10OWFIckw2VEc5RjF1NTJSQXZocTJEamdxSGNZbHdmU0lyWQ?oc=5",
+   "published": "2026-12-29T14:59:43+00:00"
+  },
+  {
+   "title": "Who should be the 2026 NFL MVP? 'GMFB'",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0wS2JEZG1Yck54eEtSbEVmeE1fOXNSRk55eTRTcHIzeUt6eGFja3N3M0hnRnpOZlRTRGZ5N0hweWoxdFdEWHBaZGI1bTU5ZzVBTEJoRGh6TkpHQWlCQmVXSnpEQXU3NGJMb2g1ajlucDhGbnNGZEI1RWhEVkU?oc=5",
+   "published": "2026-12-29T14:58:10+00:00"
+  },
+  {
+   "title": "Why Julian Edelman Believes Seahawks WR Jaxon Smith-Njigba Is The NFL MVP",
+   "outlet": "FOX Sports",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNU2FkaU9IRHYxdVFPY0MwMC0zWm5VTTNnUVpZZWpOOHdRVks3bjZ3NjMxa01JdnpuNXVLbnl3UUJaNTBrVEx3aG9tb1ZhQUFHTm1nOThSRC1ULVRwSGJPVjFENWRicUVlMmdfU0R0b1RBTTU4Njh3YjFuRXdqd3NIcGdYa2dKQ3Vua1FDR1VyaENkY2NmSVU4c0NPNEfSAZwBQVVfeXFMT0I2TDB4MkxQc2g4U1dEZ1I2V0MxcXdWYUxyUmp5ekdXamNUdTdfbW5ZSXpFbVlhdXVTbVBjcTBQVFNtMjE4dXF2WHBuNldOT3BDbkw3QlJra1NBTU9SMndwZVItX1lnMVIzZUJyeDJqdEhtQTBQSG9jT2pOekxtN2RyM285RjBEU3A2c1VsR2VLTFR0SHFvVnZwQjg5?oc=5",
+   "published": "2026-12-29T14:27:10+00:00"
+  },
+  {
+   "title": "NFL MVP Race 2026-27 Predictions After Updated Odds Entering Week 17",
+   "outlet": "Bleacher Report",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMVFBY2N3ZjhzRTJPcl80Vktsc3Jmb0VPVXU2TzVTd1NvY3pwbmZaU0RVT3YxeEYzZ3kzZ1djakluYnV4THdxdVMtTDZESnA4ODZERXpQX0QyYU00QlowWVlpaWlBbm5abFhsWlloT1FlMWhqS1JQREhCME1MdktaTWY0bWUtSDFpVzlGQjMzc3o0Z2hyNzU2aHF2LXBLLVdsS1VIdEs5RGJDWmFORWdJWEJhbw?oc=5",
+   "published": "2026-12-29T14:08:25+00:00"
+  },
+  {
+   "title": "Joe Burrow has outperformed NFL MVP contenders Brock Purdy and Josh Allen vs. common opponents",
+   "outlet": "Cincy Jungle",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQZkgyOFFHVVJmNEREbGMxaFI0ZThYQldhanVQbF83bjVHeWljVENfWHowam5pRVdFeWhVUzRKQU9yckRtVVJjVXgzYkJBSzNEQ0cyYi0zZWxPTzhCUWNVNFRGU3U2bXZIMFZ0U3IySDBCSV9fM0NFQUF4X1g0S3BXRHRLTVYzaWd2UmhyeHIzbGQxMnJxNFlUVlZrQ3pLdFRKS1ZFSmNXcmxlRzhBenpCYjVxU0pZZzcyYkdrM0hFSVd4TTh1TktiX0xMX2VCWVRE?oc=5",
+   "published": "2026-12-29T13:05:24+00:00"
+  },
+  {
+   "title": "NFL MVP Watch: Josh Allen's odds skyrocket, Brock Purdy's numbers take a dip",
+   "outlet": "BuffaLowDown",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVkswdU42NnBzcWVkbE4wS1BRNHdBVUdiTmx1ZXVrR2JjLXB0Y2J6QkdDRlp2UHUyaFlnOFpfLS01MW1JUDhiQVNJbTlNaVFUYkZZaEtzNVgyVjVuTHdIc0dlTURMbWhON1F3Y3VUUXRpTjJEUmhyMEFlZDF1YnRTWWxCa0lmd0RIaktEMzBoN3JVM18yNmttb2otT1dzWmJGU0p1bkhRMzFIbFFUVG9qUENn?oc=5",
+   "published": "2026-12-29T13:00:00+00:00"
+  },
+  {
+   "title": "NFL Week 17 awards tracker: three big games put Allen back in the MVP race",
+   "outlet": "DAZN",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVGNFcmpxalVuSElaWGJiUXhUdHBsUjhSNWRUdjJzVmh6NXZnSWxxWUpXd1dfcXFSRFZmcmpueDB2TkZYcGU1MGhURDQ1bWNxNHItMzN0SUlCMlhpRklMaDVCXzdpLUp4RWFUQUlGbFEydjNjekRWYzJPX3psNXRqTHpZcVVubFNHXzVpdnY4SmZUVlE3MXJrUTdXVHVBWGFHa296RmxoZjdlT0lFUEJLUkhLSDJuVmpHWkc3T05n?oc=5",
+   "published": "2026-12-29T12:51:23+00:00"
+  },
+  {
+   "title": "“Joe Burrow Ragebait Campaign,” “Completely Insane”: NFL Fans Rip ESPN for Snubbing Bengals QB From MVP Race Despite Better Stats Than Josh Allen, Brock Purdy",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQN3ZZU3NYQ1NZNWZ4ZG1KeFdJWTlKbkpSZkdQQnR2eG8tLVhaUmtNYllLamFpWllBQ0E3aktiZ21sY1NaRkM1UXRyRldUdDJWaFJ4R1MwTUY5ck5wbE43X2pJS3U4R2NCaXJUM094TDI3aVJxMGdJTUZSQzlra3ZDS0lHQ2V1SGZrQmMzYzFYYzdSV2RUQnow?oc=5",
+   "published": "2026-12-29T12:34:22+00:00"
+  },
+  {
+   "title": "When will the NFL MVP be announced? These are the five finalists from the 2026 season",
+   "outlet": "Diario AS",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNakxIdE9uR3l6aGpqbWpSYlpSRG9yUmRON0xEbVRrSVFOM1dSOFlLZVZqR1VWclJZcWNFRzhlcmQtM2I1RTl6eHdadktHcUdScVNPRk9OekI0MUlCS0VRNUtNSnc1WWZvamtjUDhJbWVyelVKYUoxUURwUE43UTZZLXBpTmpIQVFucnlaa21xM3pET2ZTVDVuQzIwTHB3MjlRWEJ5a1cwVDhqN0M4Q05UU25fdVNZbWtL0gHMAUFVX3lxTE5keUN4NWRrdzJkUWtTMGc0NkV3a0oweTM0YTV5ajlWM3hoUENnRERmcnVaaHNVekVQVDF5akFkMkttR1E3blBXY0QtT2RJZDJHRk1XOVhDMVROM3lEelhFZFZ2cV9LejVkNkhidUJpc3ZBSHE4WWNKUkM3cTRib1Y1N1A4TEZyLUU0YjFHa2NLcnUzZG1rZDZiRW5McHVLOXU3U2Q1ZjdZRFVYMGdxTU5ybTlQaTA5WGsyejFjMXlOZzBtZ1E0ZnFxNTJFeQ?oc=5",
+   "published": "2026-12-29T11:22:28+00:00"
+  },
+  {
+   "title": "Did Brock Purdy’s dud open door for Josh Allen in MVP race? NFL QB stock report, Week 17 - The Athletic",
+   "outlet": "The New York Times",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOHRCZkppaUYwQlZYZURvbnNidGhoUGVBUzVaWkhzRVRQTWZ1eWNEekJwODQ3dGVSTlpYQW1kNm0zb3kyQndfUVhMQ1BrYlVWcThkdm5HQmRLYVVEZV9TYWxkUnNtbVBRa2otdTNqRXJ4cG94SmI5Q29PRnBDV2RPODFQTmkwbmlJX1dyRmxvSUVPU2ZjN0M0LTdzUUdnYnN2M2ZNaUpRNUs?oc=5",
+   "published": "2026-12-29T10:31:25+00:00"
+  },
+  {
+   "title": "Seahawks’ Jaxon Smith-Njigba Receives Strong NFL MVP Verdict",
+   "outlet": "Heavy.com",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOLUhIQ3hrT25WZG9JVU1HMUVqdXNCeW9zaklaMGtmOURmZ0JEX09jbmFON1dhejk0bWRQM3JvV09tY3BsRjBRT0pXaVR0VklITFZ0MG9fZVdHOFM0UGRzYjVOV2x4VjVtZmNYSEx1ZkRod2pab2NSeC14SVBrQWxMS044MUlMbkRD?oc=5",
+   "published": "2026-12-29T10:23:00+00:00"
+  },
+  {
+   "title": "NFL MVP Odds 2026: Brock Purdy (-225) Predicted to Win",
+   "outlet": "BetMGM US",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1VQ2FpbEFVU0ZaRW9YSGZVd3pJQnVsa1JBeFA4MGplUGtJU2l2dVNPN3NOTGJmaWZuVXJJdmQwOTRoOFBBTWdFUG9NVW1LVmRNczdqY09EVFNWSXFtVmxIOHJpNEhNZW9zOHpKUzVSbmltaFY5WjA1RGV2WkxkZw?oc=5",
+   "published": "2026-12-29T08:00:00+00:00"
+  },
+  {
+   "title": "Lions' Jahmyr Gibbs Joins Historic NFL Club With Rare Stats Amid MVP Race",
+   "outlet": "Bleacher Report",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSFFZMVVPM0loa0IwSEtFcXhxM3hNN3BRT0owSzZJclA2bFBoTWVBWjVRXzdmZk1tZlpwTWhvajBrT3VCUTV3bW12cFpFWXRMT0JfTWl4UnlmN3d2Uk9DRUE0WUJra19adW9BeHVfTHZkOUVCRVFxaVVKdDRjNVNGel9id3N6NWo0LWRYMlFER3oyRXJFM3U0clk0c012S3JxMEtsV08ydDh6NkFBY2RZY2tn?oc=5",
+   "published": "2026-12-29T03:49:04+00:00"
+  },
+  {
+   "title": "49ers QB Brock Purdy Gets MVP Boost From NFL Legend",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPOERQanoxcDZ6U09Cd2RVRHlPOW5EVmRLWF82dWRrRGZycGpXZlFXTTFJUUVZWlY1WEd3VFBITWZBQm9FamlWWlhFNkNVVFdiLWtLVlh2dFpveTFQRFVSUW9EQkRyaFRiZndQQ2x3eVhsQ21uSGFIS0d3SDFfS21xbGZsR1k?oc=5",
+   "published": "2026-12-28T23:47:42+00:00"
+  },
+  {
+   "title": "The NFL MVP Race Just Got A LOT More Interesting",
+   "outlet": "BVM Sports",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPWVFQeEdLeElkQ0RWTkRVMHhma3ROem1ua2tFcGVadzRwOWhVbS1OUkY0ekhNRDdUZzJ4MGVpRm9nYjY0MlRSdXNDTEZKdWxRX3A3Zm85YndrcnNmYTE1UzhwbUY4NEtRZzhCTVlUX01mRktlUFVjcXFULUhaNkNzR1B0bzVmZV9yVWc?oc=5",
+   "published": "2026-12-28T22:30:20+00:00"
+  },
+  {
+   "title": "‘I’d Be Careful Not to Overreact,’ ‘Josh Allen Should Be The Frontrunner’ — NFL Analysts Put Brock Purdy’s MVP Case Under the Microscope After 49ers-Chiefs",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdWUtM0I0M2tKS2o1Qkt2S1dCdDB4NTVvODRDZzlrcy1DMWtkQklvNHZ3TnIybzFnLXRfdnBjVVlJUm5QTGppc1EyeWZjbGpKb1FwLTVKRDg5Z1ZGN2d3ZDM2cE44Y2ZGYXZZMWFNbUtRZlkzUzNhY0dBd2xfSWNYdnI4ZXFwMFly?oc=5",
+   "published": "2026-12-28T22:21:47+00:00"
+  },
+  {
+   "title": "Watch Nick Wright explains why Josh Allen is not the NFL MVP - First Things First",
+   "outlet": "FOX One",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbC1OLUlMal9zSXFINWlEa0NWR0xOalFCYzZLSFBBamdtMmo0aEpHVk9ScVRZb09kTURWWDBNdzhMZmlaOUdnRjNnV011V3Y5M3hwY0IxT1E4X1pMcWdsaHVCeTFia1FqTktGWVVpempoQTJuM0FhMEhmcDVMa0FCTHdLaml0dTRPQXlBdWtFOFFBd0Ewb0plZERHWDZnSE1RMEFneFBqaE5uUQ?oc=5",
+   "published": "2026-12-28T21:18:43+00:00"
+  },
+  {
+   "title": "Joe Burrow should still be a top NFL MVP candidate despite strong competition",
+   "outlet": "Yardbarker",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPaFY5STVRZXRrcldXWm9ZTDRMRW1SVTZJaVJnMUxrVl9sMGJITjRELXZMVDdrLUVwdzBESllVekx1TVFwUmxKOG5vSUp5b0tqQkdsTWtXTWl3Ni1JcnpOUksyZGdUZEFrSnJaSDRTTmpVRGJUMjlvd09vWnQ5M1NweUx4MFF3Z1lrTFk3b0otQ3ZsUmpfNDBDTDl1R3Y3bzRGQnpNYzR3RlpTd2tFalI0OGJjcDcxdFk4M29Zd0ZBV0haTFVLakFCSVZXaEFOb1gw?oc=5",
+   "published": "2026-12-28T20:43:02+00:00"
+  },
+  {
+   "title": "Mike Tomlin Makes Compelling Case for Josh Allen as NFL MVP After Bills' Week 16 Win",
+   "outlet": "Sports Illustrated",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVmc2OTdQQkVrVzlvaU9pRFFuTmZtR3p1Z2lfblhIZ01vOHNlQUlINmdvRXdKQ0R4ZEZjS1hlTC05OEJxUTZtR295c1ZKTm1YNXp6aXMwck9rdndSLVN5N2xVdWZuUXdjVC1fSEdfU3JBdTBoUXE5c1NLVF94alZsbzI2MWljbmE4REVHeU5EYk15N2pWS2ZsREtUMDNuWWhtOHpmRU8xT2FNVF96WHlIRHhKcXd0aE03Q0g1ZGl0Y2cxZw?oc=5",
+   "published": "2026-12-28T20:02:18+00:00"
+  },
+  {
+   "title": "NFL MVP odds: Josh Allen closes in on Brock Purdy, Jaxon Smith-Njigba now No. 3 - The Athletic",
+   "outlet": "The New York Times",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNnVmWUUxNnpOZWNfNTBRd2hCdDNJcVlqSXQtOVpaMDhnQnBHNEcyU25aUHNEU29INVJkaDdJTXNRS0RzOEZ2Y0lBakE5Y2NteG5hTk1hT0Q4Slk0alF4V1ZFWVJjWXNOLUtOWlVsYWYtOF9CNUxTSXZMQnFLLWE0V0syX0tmSG4xNndR?oc=5",
+   "published": "2026-12-28T19:43:00+00:00"
+  },
+  {
+   "title": "Joe Brady Talks NFL MVP, Clock Management, And Coaching Close To Where He Grew Up",
+   "outlet": "Buffalo Bills",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWVVqbEk2bUIyTDFLVk9DTVI5RXdZV0dMVjFtZkhid0pncWY5UGxxM3dpMWVyQXdKQ2JpUWlXSm1RdUlYYmgtOTFoM1g5MVZPMDV4VkhmZXV1eW1ZYnhwQWlPUjJmRkhUd2xxMHgxTVIzM1AtTzVDb0hqb2VvQUZEZDlsR0d4dHhTblVFZGVDQnRDbXdQSzRWT3VBR2tUN3pObTZzSldWUW81N0VYLUtfNWdLZVE?oc=5",
+   "published": "2026-12-28T19:04:38+00:00"
+  },
+  {
+   "title": "2026-27 NFL MVP Odds: Brock Purdy’s Lead Shrinks As Josh Allen, JSN Surge",
+   "outlet": "FOX Sports",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBhanFVcHlzck1ORnFwRzVIalRmdWpwT0JfSHZrdHBDbGNTMlhKVUJyTHB6cEVxX1cycjhFTWdsRG4wNnVmODJ4YmpxR2lxRTdDRzRIWFFERzVEZ25oZlhqdk5Bb19WUUljMkHSAWpBVV95cUxNeW8xcHppZTh5Q201UWFMMFJkbUZGeHM1Tk1ySkFEYjNadlNtV2J4V1IzS21oOUQ5UnVoQVRFeHYtd0Q5dGlnODlvdkVkSDJ2R3k1OEtha2d0MXBpVUlHVVZVeWNCblhkMnVn?oc=5",
+   "published": "2026-12-28T18:20:00+00:00"
+  },
+  {
+   "title": "Allen Closing on Purdy in NFL MVP Odds, Smith-Njigba Still Alive",
+   "outlet": "Covers.com",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMGxyZU14bFdIR2psZWVRV3pYYkxQNWpRMVE4dFhkRlhhOUZhUFhhZFNxUmRCYm5SV1hyN3k0M25sR2tmc3ExSVROUWs1QzBBVTZjSzN3dGw2LTR6WXVlNUxLSFpSRjRxVTlMQ0ZoM0RFT081REk1bXBGX2d6VEdpeDF4VmNLdHhFbEJWUUI5Z1RoaUhQMHFkQjFHNnpvWEI0WEhyS2hfLUFYbEVSWUFMTS1lOA?oc=5",
+   "published": "2026-12-28T17:34:00+00:00"
+  },
+  {
+   "title": "NFL MVP rankings after 16 weeks: Did Brock Purdy cost himself with loss to Chiefs?",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTkF5WnRUaGVXWHVUYXZoeVhnMDU4SFNUOHZkNEFBMG0xajRLMkM5anNPb3BSRC16WVlNNVloeEI2cEhHbW5LN2g1RlRaS3lFUWYwdkdQN3dlUmM2NGNrRU1QV0lnUnR0VG5IUkJPb0VFZ0s4UlRra25hdjB6LUdjcVREWDQ?oc=5",
+   "published": "2026-12-28T17:24:40+00:00"
+  },
+  {
+   "title": "Brock Purdy NFL MVP Price Drops After 49ers Loss",
+   "outlet": "Action Network",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSi1RY2FRVWpBelhxd0ZYNVkwWFQ4dG1tNndHZkJjVUMyTWRqN3NqaXZrVWpkajVjS2wwTFJaWXFoZzNNS0taSjVmazUxRldSQ1FtZkhOSmM2SnAtVGdDSm0tbF9lZjh2RGo3UVd5SkRWaElQNjl4S3ZTQnF1OXpkWjBNNA?oc=5",
+   "published": "2026-12-28T17:17:00+00:00"
+  },
+  {
+   "title": "Should Josh Allen be BACK in NFL MVP conversation? | The Jeremy and Joe Show",
+   "outlet": "Audacy",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeTVoYi11aUo1MWRYVHA5Yl9ZZHpUZlJ2ckxCd0s1TVRDQ2RRazVHRkhyM3pMVGFYNmwzRkFEUHM3YjV6NXlFUkViT1RfMktaM29QWThkVXRacXc0UWVEelpKSWlNREJzQXZ0TXZDZDN4VktvSmVBbUtpbXNmU3BjZkYwYmRHNU9CbXduMFFxbnlOT0F6X1lMRGtjYXFqcnZtc0NDUUNhSU0wQlZrWUJ0UXdpVmtuRVZl?oc=5",
+   "published": "2026-12-28T16:52:11+00:00"
+  },
+  {
+   "title": "Cubs Pitcher Drops Bold NFL MVP Take As Season Comes To End",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPak9yaDBmYmstbXlXNTE5emVKRUJlWFZUT1NYcWZ6OVl4ckhQQzV0akxXLVBNTG0zRWNlTWNMSmRtN05iVzBiSkg3RnFmWXR4SUJicW1aTmZLS1dIczQzX2kzR0dIR0M2TXM0T1JIaFF0ejN1UWJlbjh3OGdiZXZXeWxvTnpQWlk?oc=5",
+   "published": "2026-12-28T16:00:48+00:00"
+  },
+  {
+   "title": "NFL MVP Odds Update: Brock Purdy Still Holding Off Josh Allen, JSN",
+   "outlet": "FanDuel",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNENSUHE1TEcyLTYwN2pKT1RRLVA1RjNma1VCZ0hTQW9nWU9VYXNhYklxaENtOTZWckxRamc4dlp1RFJoOVZGRU1FUk1tYTRxaW9TWGhGMlAxdFhPT2VFVXBxRVZNZWt0dlhZSWstYU9UeFZEYUt0THFuMUpkNW9ObzZFaHlwaDE4Y01UZHlTNA?oc=5",
+   "published": "2026-12-28T15:37:59+00:00"
+  },
+  {
+   "title": "Josh Allen's MVP Odds Soar After Bills' Win, Brock Purdy's Struggles in 49ers' Loss",
+   "outlet": "Sports Illustrated",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVDViSl9VQlE2UDgzanQ1MEZjZ0tVOERfMmswQ1I3R1pJbTdRSThoYUVHeHdiVW1peUFiZUI5OEVxeHd0M1Z2dDROdm40b1V0U19peEhVNE12X1p4dEJIVDhvMkpFNDR4UEdkQ0FWNEY1TFF0QlNlVWxoRjJjUVRKQjFLTWJJRWFWTWM4ZGNhOFh1RkJGamR0eWpLYVpvVGpEMWp1OWRCUlpQOGxTSF9HdHJ0ZGY1anpmVFlBVQ?oc=5",
+   "published": "2026-12-28T15:20:00+00:00"
+  },
+  {
+   "title": "Brock Purdy’s subpar day tightens MVP race with Josh Allen",
+   "outlet": "NBC Sports",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSGNHTUFUSnRGS3pzUVBfc1I1T20xOGRXVkNCS3BUNTNPQld5NFZBeWdoQmt4VHFJS0gybDdYN0hMaklhTmE1cTFqSnZEdTkyZXBVdlNSUmpoTG44LUozWU1LVGRFOXloT3dkbjRqWVd3MU1FeXJtdzJBYVo4MWlzNVBGOEw3bWR4Q0ZpVzl6NEljQUVXbFI1SU9GUXNKLTFYZVAzUlBIOHZnc014dUExTmx0d0FCbU9TMTBN?oc=5",
+   "published": "2026-12-28T14:53:26+00:00"
+  },
+  {
+   "title": "Seahawks WR Jaxon Smith-Njigba has 1 path to MVP",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTzhPdTVuYUFrTzFUbEJwQWpvc2VJcXlOWHE5TFRVV1JwcDJPQ1V4bS1DeGNHQUF0WUdibE9SOTQtQl9lbkpBQkpmOWtjRVFxUGtpX2xuOGlxazdBM2VaTWg5bWN4ZHhSNFI1TUVrSDd4ZkpKdjc2eUN6elNpZE9Bel9MNXI5NllYZXpv?oc=5",
+   "published": "2026-12-28T14:01:09+00:00"
+  },
+  {
+   "title": "History is being used against Joe Burrow in the NFL MVP race despite Brock Purdy's rough Week 16 outing",
+   "outlet": "A to Z Sports",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNTXo1ZUVWT0ZieGNKTHRkNURqclRvanNwV2JwbUw1dkVkb29BSFByb0Vtc1NJejRUNHlaV0NvejMtV1FiWXVndjVkRjhuWXdvUm5ZclFEVzRaS0JuMjctUzFsN25nMWgxQXA1cHRHNkdnRG9FdWNvV1dUS3NlYlZ2bFZTVlVxVi1vOThVU3Bad3psWU9xU0QtT0ZwN0xYeFZNa1lOWGVxNUV3QnF3SHF6VmIyOWpFMEFFUXgzMFJveVJoNUlqSWZV?oc=5",
+   "published": "2026-12-28T13:00:00+00:00"
+  },
+  {
+   "title": "Skip Bayless lists three key Josh Allen stats to dispute ‘Brock Purdy is runaway MVP’ claim",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbTFDaVRQLTRMTTE5c1J6S0FWWU5lbEo1QU1UejVOZFJIck1QdmgycVBJcFRlR0R0RExmN3IxcE9jcDdpdWpwMWdXY1FKcW9md3RDa0syUmxMbVpmVHkzMHZXaUpSNUh1SG95MWt0Y0p2SWg3QS1yaGVPcHFLeUVhSjU0bXRSYlU3?oc=5",
+   "published": "2026-12-28T13:00:00+00:00"
+  },
+  {
+   "title": "NFL MVP Odds: Josh Allen Gaining Momentum After Christmas Win; Brock Purdy Tanks After Loss vs. Chiefs",
+   "outlet": "Sports Illustrated",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZ3hNX2hDOUh2TC1uTXg2MHppcFhRbmZGQmd5WG1FN2tISy1vRUxaOGVRb2ZMWkc0UUhTeW5LYzRGOUlqMjJ4MWhEWXRZNmZtTXpXSUNnUFdaVmYxekp2WU4zZ3pBVXM0SW5KUDhVRHBDSEJ4aWRsS1RtbnBFbDgxeW5LVHE5T3JxMFMyaHNaZ1dDVjcyX05mN25FZWE5TTFFN0NRM05WS2NkZzJoSER1NWZDeTJ6dElMMHV3UjAwZlZoZE5vMUpNQmZSaw?oc=5",
+   "published": "2026-12-28T12:00:01+00:00"
+  },
+  {
+   "title": "‘Irrelevant,’ ‘Same Argument Applies to JSN’ — NFL Fans React as Mike Tomlin Makes His MVP Endorsement",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTmlQeFNWNkNuMmhqaU5qc0xRNWt6SUJnc19uV2dnWW1hSTJjd0JnVkhaNHVPZXV3ODh3enFoanVGYzhvQW5iazBRc2MzMGxfOUVZcTRXRUFZc3V3SGxwUU5Wc2Y3N2wwZk90RmU5akNhS1JxS2NZLVZDWGM1MVVKN1M3dHdqTjU2V3A5NUNaOUkzSWM?oc=5",
+   "published": "2026-12-28T09:48:18+00:00"
+  },
+  {
+   "title": "Did the Chiefs expose the 49ers? Who is the REAL MVP this season? 6 INSTANT takeaways from NFL Week 16",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPeVQ1MWl4eHVxZFpwaXRmekRVNko4RXF2VFRmZTRvM3pqNFE4ZVlzNW01UFFWdUNQS0M5eWZVRWlsbzNJUnA1MXJGWTZyRlJ3ZDlYb1ZfMkdyWGdFeTkxMjZ1QUliMXBkdFpMRTdscmJEd21nWHZFcnpKTmhGY0lhUEl0cUkzUFlHMVZoSE5SV3B3TEtSTEJvN0J3NjFiY3lTR1liUHFQeGoxcVNmWnpvZV9qNm1kb25jWFJqbmxmSHJEUFdiY1M2c296T1BnaUdIbTB1WlRwa09mM2pHRGgtdk81d0VHWU0?oc=5",
+   "published": "2026-12-28T07:11:00+00:00"
+  },
+  {
+   "title": "Dissecting MVP race between Allen and Purdy",
+   "outlet": "NBC Sports",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQa19xWnlkNDNrMVBOZXRaY2tKUE5XQ2lrZTNZQzFMdDRzbkM3VVpFZUcxZXpoQ3hWbFd5MWZiYmdWa0YzelBaMWlnbEIxdGw2SEdtZnNfUU1sQ0hwQm9IUnloU3BFdkRVajJvZHhCaHN0U3AzT1l2bnRWeDJDMUdNQjNjWHdrU01xN2dJbmY1N2VvYklocm9UaVFPeGl2MVU?oc=5",
+   "published": "2026-12-28T06:16:03+00:00"
+  },
+  {
+   "title": "Bills QB Josh Allen gets huge Mike Tomlin endorsement for MVP",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNjNzUGluQlE4MzY0MFFtRTRpclIzRGdGUFVESDluQ3pZMXRGbWh6UDFqMHRWaUNMLWhyLXdlQUwtS19odU53VGhETHJqVk1tdkxpR3pMY0VkM2hGN2RQS2lwN3h6UFJIT3Vtam9TdWNfU1oxcG04bHoyNHJ4MGpKOEptTQ?oc=5",
+   "published": "2026-12-28T05:50:00+00:00"
+  },
+  {
+   "title": "Brock Purdy’s Updated MVP Odds Emerge After 49ers’ Loss to Chiefs",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPaXBHLXB1TF81UkY3akx2U2YwR0lCNTFDckpXOEgxV2Zad2JEcGlNa0ZTaEMyWWpka2I0am5TcUtLeFoxLUpJdXBUekZBQjZqRW5PNTNCMUh2cEk4bjZKLVNuaUtnRmlpaXdMRmNjSF95d3FRTmVtLTBLTURJWUxta3RWeGJOOVFz?oc=5",
+   "published": "2026-12-28T03:25:00+00:00"
+  },
+  {
+   "title": "Brock Purdy's MVP hopes may have died with 49ers loss in Kansas City",
+   "outlet": "Niners Wire",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPT3ZlTWdGTk9EWmlud1Z6a0JsZGplSUFRS3NSd3pjLUZsYjhzeFpnMm1BTXc2VVZwWVJWbUtCY0ZmZGZaa0tELW43Q3E2T3ltRnhGMEpONzlWN1BGOTNRTnBiRzl5bE84cGlKaVJDY0EtTzhjNldnYVltektmQTNXMkV3Z2pxei1oMVJVeXpTRnFZMFNjOGRlRGRVQllWS2IwdG5XLWlZbGpFYmFFNlNoTWV3TXZsdGFI?oc=5",
+   "published": "2026-12-28T03:00:00+00:00"
+  },
+  {
+   "title": "Brock Purdy’s NFL MVP Odds Plummet After 49ers’ Loss to Chiefs",
+   "outlet": "Newsweek",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd2lIT0x2OHdVcTQ1NUVRRmNmVkUzV2tkYmNCeU45NGZ6a09ab296NGZMTjRBVHF3emktS2dia1M3MHZ3Y2VHNGJTNUxsMnFBMTZFY1RSdnBLbVNaamwyYVRUaXJ4WlVDUXlnano0SnpqZzc1d0RWZ2FFdGRucDRyVUtvMWk1dFIwWmh1VWtBNFZXemJhWHlQQlJlcldsTDBGeE9zM09Rbw?oc=5",
+   "published": "2026-12-28T01:46:00+00:00"
+  },
+  {
+   "title": "NFL MVP Odds 2026-27 for Brock Purdy, Josh Allen, More After 49ers' Loss to Chiefs, Week 16 Results",
+   "outlet": "Bleacher Report",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQVnZQaExBaEFoY0RVUk15dHA3cGVSV2pfQlFTc3FtbHVaX2tSMkhRaTNXWHBReXlMNXVHc0pUa1hCNEtYak9OcGIxaEVlTDc5RUd0Xy01RThRbXpwa21CZzY0ajJKNU5PZ3hHNEJHUTJVV3ZtZENaeE5pSjBXNXVYUGpmMmpodHpHOTVYNDJXUlg2UDRwbzJneDZ0R3dLZ25OVUNoR25WT2dtMy1aV0owR1ZCM0lQbmtjazYzdUp0TVpjX1M4c2p6WEVaUy02dw?oc=5",
+   "published": "2026-12-28T01:36:11+00:00"
+  },
+  {
+   "title": "What 49ers loss means for Brock Purdy, Josh Allen, Jaxon Smith-Njigba in NFL MVP race",
+   "outlet": "Yahoo Sports",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcHI3LXNGNnVZbnRaNjVtZkNtclV2QlBDUlBfc29XMk5kOXBKdklxbDdHX1k2Z3RIRGhERFR2cUNyZWF0a1FJZ3QyNHhJLWNlbXhIaVlTSFdTU2t0QW4ycVRfYy01WFVrNkpjNU90SmNSTkc2ODJXR2dRRy13QjNCZEM2bjgtRzVD?oc=5",
+   "published": "2026-12-28T01:35:00+00:00"
+  },
+  {
+   "title": "Video: Why JSN should be NFL MVP and not Brock Purdy",
+   "outlet": "Seahawks Draft Blog",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQNWRVeEF4SWEzN1lfdTNTTWFrT3dHUDRYV2NiY0pYa19rRUZWNzNsYmtHVXJwcGxHbDRXWGVnd2FZLVZldzNDT1R3S0xWWDVEOVFxSTRDTElNZjZlMWU1Zk1XUXAtdkJyY1U2UmhMNnRHd1lJd01PcEFWdGNIY3Z1d1M5dw?oc=5",
+   "published": "2026-12-28T01:06:52+00:00"
+  },
+  {
+   "title": "Jaxon Smith-Njigba’s record-chasing season should force NFL MVP voters to reconsider",
+   "outlet": "FanSided",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYmdhOFVJYTcxb3Z4ZXNzYUtRRDRvZGZyTVdTUjFNOXVDTzBvc2p0V0pscXd2VFpwM2lzYWh5QklOZGRUalYtZWY0UEFWTWtTbGc0dFJKbWhBWWVFamNXZHhSdHVSckRwOS1wMXVPYVFYcy1ndXhRMXVEWDVsQnBoUmlkM2ZuSzYyTVljcjVhSVNicW4wbWNkUm0xNzFndV9ENll4dEVTR2RWQ0Q5eXc?oc=5",
+   "published": "2026-12-26T18:57:16+00:00"
+  },
+  {
+   "title": "Joe Burrow May Not Get The NFL MVP, But Could He Get A Record 3rd Comeback Player Of The Year Award?",
+   "outlet": "TigerRag.com |",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSWo2YWFyR3NSLUFzelhTNTlVdWlYSlpCWDRrNjFGZ2RlR25BMlpidUUxX2ZNLTR4NUQwWGRIaWZwVGJNSTRyajJzSG9uT1Q2aThKQ2ExX0xaR010ZW5KdjJRMGFhRTZPRC1Ub2VjMXZVXzRlUy1SMkVyTHRXTngtdXZSMTFfSzNzWTlpb29CR2Y5R2dubmFzSWJza09rSkZELWdoenNkNGVTbDk0UmZhaVFUUUF5c0FtdkJPMVBoNzBOQQ?oc=5",
+   "published": "2026-12-25T17:28:55+00:00"
+  },
+  {
+   "title": "MVP favorite Brock Purdy tries to get the 49ers past the hurdle of the Chiefs",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQekhiZzRBWWtickFINy1JTF83RE5kRk9mRDJEX3AzTzhocTlIaVFFUGZjRWxSdDZlLXJYTUJVQzRKblV2Um9MRW1DYklUd0NTaFQzQmhIOGFQaHdHRW9QVXo5a2tuWFBHY0RVT3R2Z2FfcnJ2ai0tVENWb192Mnh5cVBMdzVUTXRFYjFBQ0tkQk05Umw3cUU3TmJpRl_SAaIBQVVfeXFMT0FyYVFDc1VkNmU0SEFsbmxOVFJtdXZOLUxXS1Z3UGtYeTlweTZKNGVHQmRmN0xjcW1hTV96ZC13ZWpDaExWZkhFRHh6QXJpbThUNXFrMU1rd1luQ29oYkd1VG5EblllUUlxOGxob2MyM1hYRnBOVlIyLUJROUstRjZBVEtHa0kyeTA1c1JsOEZKdlE2eXZQd2RaakRtS25aQld3?oc=5",
+   "published": "2026-12-25T00:11:59+00:00"
+  }
+ ]
+}

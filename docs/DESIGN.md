@@ -11,8 +11,8 @@
 2. **The cards.** Holographic top three that tilt and flip to the past seasons each player resembles.
 3. **Position bias.** One switch. JSN's story lands here.
 4. **The simulator.** Edit several players at once and pick winners of the remaining games.
-5. **The final call.** The model names a winner, then says what everyone else needs.
-6. **The buzz.** Hand-picked, linked quotes and headlines beside the model's order.
+5. **The final call.** Real simulated finishes play out on the field, the winner runs it into the end zone, and everyone else sees what they need.
+6. **The buzz.** Headlines, the model and team executives as three plain ranked lists, then linked quotes.
 7. **The receipts.** How often the model has been right, and where the data comes from.
 
 ## Rules
@@ -29,4 +29,4 @@
 - **Simulator first:** simplest to use, weakest first impression.
 
 ## Not doing
-Live social feeds, accounts, or betting advice.
+Social feeds, accounts, or betting advice.

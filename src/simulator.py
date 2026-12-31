@@ -132,12 +132,13 @@ def _game_lines(field: pd.DataFrame, weeks: pd.DataFrame) -> list[np.ndarray]:
 def simulate_finish(
     field: pd.DataFrame, aware: Pipeline, schedules: pd.DataFrame, weeks: pd.DataFrame,
     simulations: int = SIMULATIONS, seed: int = 17,
-) -> pd.DataFrame:
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Score thousands of possible finishes with the trained model alone.
 
     Every remaining game is drawn from the teams' records, and every candidate
     replays his own 2026 games at random. Standings use the real tie-breaks, so
-    only finishes that can still happen are counted.
+    only finishes that can still happen are counted. Returns the summary, then
+    every finish with one column of MVP chances per candidate.
     """
     rng = np.random.default_rng(seed)
     games = remaining_games(schedules)
@@ -179,11 +180,13 @@ def simulate_finish(
     table = pd.DataFrame({name: features[name].ravel() for name in FEATURES})
     probabilities = softmax(aware.decision_function(table).reshape(wins.shape), axis=1)
     leaders = np.bincount(probabilities.argmax(axis=1), minlength=len(field))
-    return pd.DataFrame({
-        "name": field.player_display_name.to_numpy(),
+    names = field.player_display_name.to_numpy()
+    summary = pd.DataFrame({
+        "name": names,
         "lead_share": leaders / simulations,
         "avg_prob": probabilities.mean(axis=0),
     }).sort_values("lead_share", ascending=False, kind="stable", ignore_index=True)
+    return summary, pd.DataFrame(probabilities, columns=names)
 
 
 def _select_players(field: pd.DataFrame, games: list[dict]) -> pd.DataFrame:
@@ -223,7 +226,7 @@ def _player(player, peers: pd.DataFrame, left: int, best) -> dict:
         "pace_yards": round(yards * left / games), "pace_tds": round(tds * left / games),
         "max_yards": most_yards * left, "max_tds": most_tds * left,
         "best_yards": int(best[0]), "best_tds": int(best[1]),
-        "buzz": None if player.narrative_score is None else float(player.narrative_score),
+        "buzz": float(player.buzz),
         "base": {name: float(player[name]) for name in FEATURES},
         "per_yard": {
             "total_epa_z": epa_per_yard / spread.total_epa,
@@ -279,7 +282,7 @@ def build_simulator(
             {"name": p.player_display_name, "aware": float(p.model_score),
              "blind": float(p.model_score_position_blind), "prob_aware": float(p.mvp_prob),
              "prob_blind": float(p.mvp_prob_position_blind),
-             "buzz": 0.5 if p.narrative_score is None else float(p.narrative_score)}
+             "buzz": float(p.buzz)}
             for p in field.itertuples(index=False)
         ],
     }

@@ -15,8 +15,12 @@ It started with one question: can Seahawks receiver Jaxon Smith-Njigba become th
 ## Data Sources & Provenance
 - **nflverse via `nflreadpy` (LIVE):** Regular-season player stats (1999–2026 through Week 16), schedules, EPA, CPOE, and team records.
 - **Historical AP NFL MVP Labels (1999–2025):** Verified from Wikipedia's AP NFL Most Valuable Player table (`data/raw/historical_mvp_winners.csv`). *Note:* Direct automated requests to Pro-Football-Reference returned HTTP 403/Cloudflare timeouts from this environment, so verified Wikipedia AP MVP winner & vote-share records are used for 1999–2025.
-- **Sportsbook & Prediction Market Odds (comparison only, Dec 30, 2026):** Pulled from CypherOdds (Polymarket, Kalshi, FanDuel NJ, BetRivers NJ) and BettorEdge (`data/raw/odds_2026_w17.json`).
-- **Media Narrative Scores:** Scored per candidate per week from collected Week 17 NFL MVP articles and chatter (`data/raw/headlines_2026_w17.json`) via `src/narrative.py`.
+- **Media buzz (daily):** the share of the past week's MVP headlines that name each player. One Google News search for "NFL MVP" covers everybody, and wording makes no difference (`src/buzz.py`).
+- **Prediction market (daily):** Polymarket prices, shown for comparison only.
+- **Quotes and executive poll:** picked by hand in `data/raw/takes.json`, each linked to its source.
+
+## Daily updates
+`.github/workflows/daily.yml` refreshes stats, headlines, prices and the forecast every morning during the season, checks the result, and commits it. GitHub only runs it from the `main` branch.
 
 ## Quick Start
 ```bash
