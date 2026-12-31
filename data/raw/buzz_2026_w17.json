@@ -1,0 +1,22 @@
+{
+  "collected": "2026-12-30",
+  "note": "Hand-picked. Quotes are verbatim and every item links to its source.",
+  "poll": {
+    "title": "Tom Pelissero's survey of 25 team executives",
+    "published": "2026-12-30",
+    "url": "https://bleacherreport.com/articles/25550480-nfl-execs-award-mvp-new-poll-amid-brock-purdy-josh-allen-jsn-gibbs-heated-race",
+    "votes": {"Josh Allen": 9.5, "Brock Purdy": 8.5, "Jaxon Smith-Njigba": 5, "Jahmyr Gibbs": 2}
+  },
+  "items": [
+    {"kind": "Analysts", "player": "Jaxon Smith-Njigba", "quote": true, "text": "I love JSN and what he's doing this year is ridiculous…but he's not winning MVP", "by": "Chase Daniel, former NFL quarterback", "date": "2026-12-28", "url": "https://www.spokesman.com/stories/2026/dec/28/jaxon-smith-njigbas-mvp-buzz-builds-as-mike-macdon/"},
+    {"kind": "Inside the league", "player": "Jaxon Smith-Njigba", "quote": true, "text": "The guy's having maybe the best season of all time at receiver", "by": "Mike Macdonald, Seahawks head coach", "date": "2026-12-28", "url": "https://www.spokesman.com/stories/2026/dec/28/jaxon-smith-njigbas-mvp-buzz-builds-as-mike-macdon/"},
+    {"kind": "On X", "player": "Brock Purdy", "quote": true, "text": "Anyone who thinks one game knocked Purdy from airtight MVP status doesn't know ball, math, or objectivity (or all 3)", "by": "David Lombardi", "date": "2026-12-29", "url": "https://x.com/LombardiHimself/status/2137651275953057849"},
+    {"kind": "News", "player": "Josh Allen", "quote": false, "text": "Three straight comeback wins put Josh Allen right back in the MVP race", "by": "DAZN", "date": "2026-12-29", "url": "https://www.dazn.com/en-US/news/football/nfl-week-17-awards-tracker-josh-allen-back-in-mvp-race/gmjk8g64wsw711j7eo5px8zl8"},
+    {"kind": "Analysts", "player": "Brock Purdy", "quote": true, "text": "Expect Purdy to edge out Allen, with Smith-Njigba rightfully earning a couple of first-place votes.", "by": "Kristopher Knox, Bleacher Report", "date": "2026-12-29", "url": "https://bleacherreport.com/articles/25549487-nfl-mvp-race-2026-27-predictions-after-updated-odds-entering-week-17"},
+    {"kind": "Analysts", "player": "Jaxon Smith-Njigba", "quote": false, "text": "Why Julian Edelman believes Seahawks WR Jaxon Smith-Njigba is the NFL MVP", "by": "Fox News / OutKick", "date": "2026-12-29", "url": "https://www.foxnews.com/outkick-sports/julian-edelman-seahawks-jaxon-smith-njigba-nfl-mvp-winners"},
+    {"kind": "On X", "player": "Jahmyr Gibbs", "quote": true, "text": "The word 'valuable' is too much of the focus and tilts the award to a QB every year.", "by": "Rob Staton", "date": "2026-12-30", "url": "https://x.com/robstaton/status/2138059502305816590"},
+    {"kind": "News", "player": "Jaxon Smith-Njigba", "quote": false, "text": "Seahawks WR Jaxon Smith-Njigba has 1 path to MVP: break 2,000 receiving yards", "by": "Seahawks Wire", "date": "2026-12-28", "url": "https://seahawkswire.usatoday.com/story/sports/nfl/seahawks/2026/12/28/seahawks-wr-jaxon-smith-njigba-has-1-path-to-mvp/93394159007/"},
+    {"kind": "Inside the league", "player": "Jaxon Smith-Njigba", "quote": true, "text": "(If) they don't give it to him, I don't know who you could give it to", "by": "Byron Murphy II, Seahawks teammate", "date": "2026-12-28", "url": "https://www.spokesman.com/stories/2026/dec/28/jaxon-smith-njigbas-mvp-buzz-builds-as-mike-macdon/"},
+    {"kind": "News", "player": "Joe Burrow", "quote": false, "text": "Joe Burrow climbs back into Top 5 leading NFL with 36 pass TDs, though late-season dip caps ceiling", "by": "Touchdown Wire", "date": "2026-12-29", "url": "https://touchdownwire.usatoday.com/story/sports/nfl/touchdown/2026/12/29/week-17-nfl-mvp-rankings-burrow-allen-climb-while-purdy-falls/93416549007/"}
+  ]
+}
