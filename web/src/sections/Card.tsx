@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import { headshot, num, pct } from "../lib/format";
 import { teamColors, teamInk } from "../lib/teams";
 import type { Candidate } from "../types";
@@ -6,7 +6,7 @@ import type { Candidate } from "../types";
 const closeness = (similarity: number, best: number) => `${Math.round((similarity / best) * 100)}%`;
 
 /** A trading card that leans toward the pointer. A sweep of foil wipes the front away to show similar seasons. */
-export function Card({ c, place, motion }: { c: Candidate; place: number; motion: boolean }) {
+export const Card = memo(function Card({ c, place, motion }: { c: Candidate; place: number; motion: boolean }) {
   const tilt = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const band = useRef<HTMLSpanElement>(null);
@@ -38,6 +38,8 @@ export function Card({ c, place, motion }: { c: Candidate; place: number; motion
     };
     const hit = el.parentElement!;
     const move = (e: PointerEvent) => {
+      // A finger on the card is usually just scrolling past it.
+      if (e.pointerType === "touch") return;
       const box = hit.getBoundingClientRect();
       goal.x = Math.max(-1, Math.min(1, ((e.clientX - box.left) / box.width) * 2 - 1));
       goal.y = Math.max(-1, Math.min(1, ((e.clientY - box.top) / box.height) * 2 - 1));
@@ -119,4 +121,4 @@ export function Card({ c, place, motion }: { c: Candidate; place: number; motion
       </div>
     </div>
   );
-}
+});

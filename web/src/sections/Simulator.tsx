@@ -1,5 +1,5 @@
 import { useMemo, useState, type CSSProperties } from "react";
-import { gamesFor, odds, onPace, pathToFirst, rankOf, standing, winnerOf, type Line, type Season } from "../lib/engine";
+import { collapsePath, gamesFor, odds, onPace, pathToFirst, rankOf, standing, winnerOf, type Line, type Season } from "../lib/engine";
 import { headshot, lastName, num, pct } from "../lib/format";
 import { teamColors, teamInk } from "../lib/teams";
 import type { Mode, Simulator as Sim } from "../types";
@@ -47,6 +47,7 @@ export function Simulator({ sim, mode, season, onChange, onReset }: Props) {
   const all = useMemo(() => odds(sim, season, mode), [sim, season, mode]);
   const start = useMemo(() => odds(sim, { lines: {}, picks: {} }, mode), [sim, mode]);
   const path = useMemo(() => pathToFirst(sim, p.name, mode), [sim, p.name, mode]);
+  const fall = useMemo(() => collapsePath(sim, p.name, mode), [sim, p.name, mode]);
   const line = season.lines[p.name] ?? onPace(p);
   const pace = onPace(p);
   const table = standing(sim, season, p.team);
@@ -102,9 +103,10 @@ export function Simulator({ sim, mode, season, onChange, onReset }: Props) {
           {path.level !== "ahead" && path.level !== "none" && (
             <button className="btn" onClick={() => onChange(path.season)}>Show me how {lastName(p.name)} wins</button>
           )}
+          {fall && <button className="btn ghost" onClick={() => onChange(fall.season)}>Show the collapse</button>}
           {touched && <button className="btn ghost" onClick={onReset}>Start over</button>}
         </div>
-        {path.level === "none" && <p className="seed">We tried everything the rules allow. {lastName(p.name)} can't get to first.</p>}
+        {path.level === "none" && !fall && <p className="seed">We tried everything the rules allow. {lastName(p.name)} can't get to first.</p>}
       </div>
       <ol className="board" aria-label="Live standings">
         {[...sim.players].sort((a, b) => all[b.name] - all[a.name]).map((q) => (

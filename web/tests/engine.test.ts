@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { gamesFor, odds, onPace, pathToFirst, rankOf, standing, UNTOUCHED, winnerOf } from "../src/lib/engine.ts";
+import { collapsePath, gamesFor, odds, onPace, pathToFirst, rankOf, standing, UNTOUCHED, winnerOf } from "../src/lib/engine.ts";
 import type { Dashboard } from "../src/types.ts";
 
 const data: Dashboard = JSON.parse(readFileSync(new URL("../public/data/dashboard_data.json", import.meta.url), "utf8"));
@@ -86,4 +86,20 @@ test("the simulator still works once every game has been played", () => {
   const all = odds(over, UNTOUCHED, "aware");
   assert.ok(Math.abs(total(all) - 1) < 1e-9);
   for (const p of over.players) assert.ok(["ahead", "none"].includes(pathToFirst(over, p.name).level));
+});
+
+test("a collapse puts the player first without breaking any rules", () => {
+  const team = new Map(sim.players.map((p) => [p.name, p.team]));
+  for (const p of sim.players) {
+    const fall = collapsePath(sim, p.name);
+    if (!fall) continue;
+    assert.equal(rankOf(odds(sim, fall.season, "aware"), p.name), 1, p.name);
+    assert.ok(gamesFor(sim, p.team).every((g) => winnerOf(sim, fall.season, g.id) === p.team));
+    assert.ok(fall.loseOut.every((r) => team.get(r) !== p.team));
+    assert.ok(fall.teammates.every((r) => team.get(r) === p.team));
+    // It should never ask more of him than doing it without help.
+    const alone = pathToFirst(sim, p.name);
+    if (alone.level === "reach" && alone.loseOut.length === 0) assert.ok(fall.line.yards <= alone.line.yards, p.name);
+  }
+  assert.equal(collapsePath(sim, data.candidates[0].name), null);
 });

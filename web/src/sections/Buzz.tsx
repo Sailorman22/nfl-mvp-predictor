@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { headshot, lastName, pct } from "../lib/format";
 import type { Dashboard } from "../types";
 
 const day = (iso: string) => new Date(iso.length > 10 ? iso : `${iso}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric" });
 const SHOWN = 4;
 
-export function Buzz({ data }: { data: Dashboard }) {
+export const Buzz = memo(function Buzz({ data }: { data: Dashboard }) {
   const { items, poll, updated, headlines } = data.buzz;
   const kinds = ["Everyone", ...new Set(items.map((i) => i.kind))];
   const [kind, setKind] = useState("Everyone");
+  const [all, setAll] = useState(false);
+  const quotes = items.filter((i) => kind === "Everyone" || i.kind === kind);
   const player = new Map(data.candidates.map((c) => [c.name, c]));
   const ranked = (rows: [string, number][]) => rows.filter(([n, v]) => v > 0 && player.has(n)).sort((a, b) => b[1] - a[1]).slice(0, SHOWN);
   const lists = [
@@ -42,17 +44,18 @@ export function Buzz({ data }: { data: Dashboard }) {
       <div className="filters" role="group" aria-label="Filter quotes">
         {kinds.map((k) => <button key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{k}</button>)}
       </div>
-      <div className="quotes">
-        {items.filter((i) => kind === "Everyone" || i.kind === kind).map((i) => (
+      <div className={`quotes ${all ? "is-all" : ""}`}>
+        {quotes.map((i) => (
           <a key={i.text} href={i.url} target="_blank" rel="noopener noreferrer">
             <p>{i.quote ? `“${i.text}”` : i.text}</p>
             <small>{i.by}, {day(i.date)}</small>
           </a>
         ))}
       </div>
+      {!all && quotes.length > 4 && <button className="btn ghost more" onClick={() => setAll(true)}>Show all {quotes.length}</button>}
       <p className="fine">
         Headlines last checked {day(updated)}: {headlines} MVP stories from the past week, found with one search that names nobody. One story can name several players. Executive votes are from <a href={poll.url} target="_blank" rel="noopener noreferrer">{poll.title}</a>. None of this touches the rankings. Headlines count for 15% in the simulator.
       </p>
     </div>
   );
-}
+});
