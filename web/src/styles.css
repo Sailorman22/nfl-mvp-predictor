@@ -214,11 +214,15 @@ section { position: relative; padding: 120px var(--gutter) 90px; min-height: 100
 .path-face img { width: 148px; max-width: none; height: max-content; }
 .path-who strong { display: block; font: 900 32px/0.95 var(--display); color: var(--ink); }
 .path-who span { font-size: 15px; color: var(--dim); }
-.path p { max-width: 56ch; padding: 14px 0; }
+.ways { max-width: 68ch; padding: 16px 0; }
+.ways p { display: grid; grid-template-columns: 84px 1fr; align-items: baseline; max-width: none; padding: 0; }
+.path p + p { margin-top: 8px; }
+.path p strong { font: 800 21px/1 var(--display); color: var(--text); }
 .path p b { color: var(--flag); font-weight: 650; }
 .path em { font: 800 25px/1 var(--display); text-align: right; color: var(--grass); }
 .path.is-long em { color: var(--sky); }
 .path.is-miracle em { color: var(--flag); }
+.path.is-chaos em { color: var(--hot); }
 .path.is-none em { color: var(--dim); }
 
 /* Buzz */
@@ -308,7 +312,8 @@ footer { position: relative; z-index: 2; background: var(--night); padding: 34px
   .path { grid-template-columns: 84px 1fr; gap: 0 14px; padding: 16px 0; }
   .path-face { align-self: start; height: 74px; }
   .path-face img { width: 116px; }
-  .path p { grid-column: 1 / -1; padding: 12px 0 8px; }
+  .ways { grid-column: 1 / -1; padding: 12px 0 10px; }
+  .ways p { grid-template-columns: 1fr; gap: 2px; }
   .path em { grid-column: 1 / -1; margin: 0; }
   .quotes { columns: 1; }
   .years { grid-template-columns: repeat(9, 1fr); }
