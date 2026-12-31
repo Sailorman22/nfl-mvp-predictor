@@ -1,5 +1,5 @@
 {
- "pulled_at_utc": "2026-12-31T01:05:31+00:00",
+ "pulled_at_utc": "2026-12-31T01:40:48+00:00",
  "query": "\"NFL MVP\" when:7d",
  "headlines": [
   {
@@ -81,15 +81,15 @@
    "published": "2026-12-30T13:10:18+00:00"
   },
   {
-   "title": "NFL MVP power rankings: Is Brock Purdy losing his grip on the award entering Week 17?",
-   "outlet": "Central Oregon Daily",
-   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTHFzSHpuZlRXOTBHa0NMVW0xOFNQT2xIVEgtM3dCYUdTR0VuU1U5c2hUM3M3N203WVp0NnBoYV8tWUcwR1ZiSUw2bGdSTEpqcmFsYVZERE12M2tsalNIRXh3R0lIMW1ra3hHMFIwRkZNSXlyWkt2RFRNNVhDbnFrMC0zVFk5bnFrMVRzRFR3X2xFQTF0UUd2bEMxRjNOU3Jpd0JwcVRwb212Y2M0cDFHaE5fSmxpUkhEUkNSM004Qm1oSVZzbzFNOXRELTc3YWhlb0U2dG93c1JYenVrQVV1YWdwX0NvT0lWbzVZSDZVYUFCaFJjT3BDandlWHVlUGt3UHc?oc=5",
-   "published": "2026-12-30T11:08:02+00:00"
-  },
-  {
    "title": "2026 NFL MVP Race: It’s Time to Actually Consider a Non-QB For the League’s Top Award",
    "outlet": "Sports Illustrated",
    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTU5BNXZEeWxsdHVVa2dCMG9KUFI0MTBMRmVzNU9GS3RLa0FVVjluck5zcVJoRnVELXM1SWVmWUVDQVgxTXB5cW5HbW9leFFINVk5WG9yZjZWY2VhR01MZy1wU1p3RHgwMFhuSmdnRFdCcmpoWTYxcTkzM0ZqcWpxN3E0am5odw?oc=5",
+   "published": "2026-12-30T11:08:00+00:00"
+  },
+  {
+   "title": "NFL MVP power rankings: Is Brock Purdy losing his grip on the award entering Week 17?",
+   "outlet": "USA Today",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOckZlZzF6XzJTNXRQUDNCTVFibklzbVJjbFlhQkhSdFNSMzdNWXBJdGpNeEZ5ZHlhaWhsVGJVcjZEajN0bTh4cDNNMVptcXAyV2ZjaHJ1aDIyNm9XeE9MWUk4WGFrOE8zU0hNNDZRUTVQRmR3TTdUNWU4Z1JOdVF6WHB5a2VXS0lsVExjOTc3TDlMN0o3dHc1Y3V5Qi1RYU9hUWtV?oc=5",
    "published": "2026-12-30T11:08:00+00:00"
   },
   {
@@ -303,15 +303,15 @@
    "published": "2026-12-29T14:08:25+00:00"
   },
   {
-   "title": "Joe Burrow has outperformed NFL MVP contenders Brock Purdy and Josh Allen vs. common opponents",
-   "outlet": "Cincy Jungle",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQZkgyOFFHVVJmNEREbGMxaFI0ZThYQldhanVQbF83bjVHeWljVENfWHowam5pRVdFeWhVUzRKQU9yckRtVVJjVXgzYkJBSzNEQ0cyYi0zZWxPTzhCUWNVNFRGU3U2bXZIMFZ0U3IySDBCSV9fM0NFQUF4X1g0S3BXRHRLTVYzaWd2UmhyeHIzbGQxMnJxNFlUVlZrQ3pLdFRKS1ZFSmNXcmxlRzhBenpCYjVxU0pZZzcyYkdrM0hFSVd4TTh1TktiX0xMX2VCWVRE?oc=5",
-   "published": "2026-12-29T13:05:24+00:00"
-  },
-  {
    "title": "NFL MVP Watch: Josh Allen's odds skyrocket, Brock Purdy's numbers take a dip",
    "outlet": "BuffaLowDown",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVkswdU42NnBzcWVkbE4wS1BRNHdBVUdiTmx1ZXVrR2JjLXB0Y2J6QkdDRlp2UHUyaFlnOFpfLS01MW1JUDhiQVNJbTlNaVFUYkZZaEtzNVgyVjVuTHdIc0dlTURMbWhON1F3Y3VUUXRpTjJEUmhyMEFlZDF1YnRTWWxCa0lmd0RIaktEMzBoN3JVM18yNmttb2otT1dzWmJGU0p1bkhRMzFIbFFUVG9qUENn?oc=5",
+   "published": "2026-12-29T13:00:00+00:00"
+  },
+  {
+   "title": "Joe Burrow has outperformed NFL MVP contenders Brock Purdy and Josh Allen vs. common opponents",
+   "outlet": "Cincy Jungle",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQZkgyOFFHVVJmNEREbGMxaFI0ZThYQldhanVQbF83bjVHeWljVENfWHowam5pRVdFeWhVUzRKQU9yckRtVVJjVXgzYkJBSzNEQ0cyYi0zZWxPTzhCUWNVNFRGU3U2bXZIMFZ0U3IySDBCSV9fM0NFQUF4X1g0S3BXRHRLTVYzaWd2UmhyeHIzbGQxMnJxNFlUVlZrQ3pLdFRKS1ZFSmNXcmxlRzhBenpCYjVxU0pZZzcyYkdrM0hFSVd4TTh1TktiX0xMX2VCWVRE?oc=5",
    "published": "2026-12-29T13:00:00+00:00"
   },
   {

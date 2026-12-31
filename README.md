@@ -9,7 +9,7 @@ It started with one question: can Seahawks receiver Jaxon Smith-Njigba become th
 - **Shows the position bias.** Two models, one that knows who plays quarterback and one that doesn't.
 - **Finds similar seasons** among 2,471 since 1999, matched by position, with MVP and OPOY winners labelled.
 - **Lets you finish the season.** Change stats for several players and pick the remaining games. Playoff seeds follow the NFL's tie-break rules, so impossible finishes never appear.
-- **Makes a final call** from 5,000 simulated finishes.
+- **Makes a final call** from 1,000,000 simulated finishes.
 - **Checks itself.** Each past season is predicted by a model that never saw it.
 
 ## Data Sources & Provenance

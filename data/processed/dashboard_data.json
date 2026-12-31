@@ -6,14 +6,14 @@
       17,
       18
     ],
-    "generated_at_utc": "2026-12-31T01:05:34Z",
+    "generated_at_utc": "2026-12-31T01:40:53Z",
     "model_name": "Regularized Logistic Regression (L2)",
     "training_seasons": "1999-2025 (27 seasons)",
     "data_sources": [
       {
         "name": "nflverse (nflreadpy)",
         "status": "live",
-        "pulled_at": "2026-12-31T01:05:34Z",
+        "pulled_at": "2026-12-31T01:40:53Z",
         "note": "1999-2026 regular season stats and schedules through Week 16 (live pull)."
       },
       {
@@ -31,13 +31,13 @@
       {
         "name": "Media buzz",
         "status": "live",
-        "pulled_at": "2026-12-31T01:05:31+00:00",
+        "pulled_at": "2026-12-31T01:40:48+00:00",
         "note": "93 headlines from one Google News search for \"NFL MVP\" over seven days. Buzz is the share that name a player."
       },
       {
         "name": "Prediction market",
         "status": "live",
-        "pulled_at": "2026-12-31T01:05:33+00:00",
+        "pulled_at": "2026-12-31T01:40:53+00:00",
         "note": "Polymarket prices, shown for comparison only and never used in a prediction."
       }
     ]
@@ -57,7 +57,7 @@
       "mvp_prob_position_blind": 0.4182214536281474,
       "model_score": -0.7257254083505451,
       "market_implied_prob": 0.622,
-      "buzz": 0.6339623275567249,
+      "buzz": 0.6339576640031531,
       "headlines": 45,
       "name": "Brock Purdy",
       "stats": {
@@ -200,7 +200,7 @@
       "mvp_prob_position_blind": 0.09831056841152438,
       "model_score": -0.9894959304853828,
       "market_implied_prob": 0.2095,
-      "buzz": 0.4715317325022118,
+      "buzz": 0.4715250960230275,
       "headlines": 33,
       "name": "Josh Allen",
       "stats": {
@@ -345,7 +345,7 @@
       "mvp_prob_position_blind": 0.17770984553945435,
       "model_score": -2.191682345857588,
       "market_implied_prob": 0.133,
-      "buzz": 0.3658399857906933,
+      "buzz": 0.3658446468256109,
       "headlines": 25,
       "name": "Jaxon Smith-Njigba",
       "stats": {
@@ -486,7 +486,7 @@
       "mvp_prob_position_blind": 0.0944446724963674,
       "model_score": -2.4242482417523528,
       "market_implied_prob": 0.0035,
-      "buzz": 0.12610542809490277,
+      "buzz": 0.12609439066413064,
       "headlines": 9,
       "name": "Joe Burrow",
       "stats": {
@@ -909,8 +909,8 @@
       "mvp_prob": 0.01872185541535435,
       "mvp_prob_position_blind": 0.0425234397750902,
       "model_score": -3.786072162130136,
-      "market_implied_prob": 0.023,
-      "buzz": 0.07798653914812928,
+      "market_implied_prob": 0.0225,
+      "buzz": 0.07798753274641321,
       "headlines": 5,
       "name": "Jahmyr Gibbs",
       "stats": {
@@ -4470,7 +4470,7 @@
         "max_tds": 14,
         "best_yards": 410,
         "best_tds": 4,
-        "buzz": 0.6339623275567249,
+        "buzz": 0.6339576640031531,
         "base": {
           "is_qb": 1.0,
           "team_win_pct": 0.8666666666666667,
@@ -4505,7 +4505,7 @@
         "max_tds": 14,
         "best_yards": 357,
         "best_tds": 5,
-        "buzz": 0.4715317325022118,
+        "buzz": 0.4715250960230275,
         "base": {
           "is_qb": 1.0,
           "team_win_pct": 0.8666666666666667,
@@ -4540,7 +4540,7 @@
         "max_tds": 12,
         "best_yards": 171,
         "best_tds": 3,
-        "buzz": 0.3658399857906933,
+        "buzz": 0.3658446468256109,
         "base": {
           "is_qb": 0.0,
           "team_win_pct": 0.6666666666666666,
@@ -4575,7 +4575,7 @@
         "max_tds": 14,
         "best_yards": 472,
         "best_tds": 6,
-        "buzz": 0.12610542809490277,
+        "buzz": 0.12609439066413064,
         "base": {
           "is_qb": 1.0,
           "team_win_pct": 0.6666666666666666,
@@ -4680,7 +4680,7 @@
         "max_tds": 12,
         "best_yards": 252,
         "best_tds": 3,
-        "buzz": 0.07798653914812928,
+        "buzz": 0.07798753274641321,
         "base": {
           "is_qb": 0.0,
           "team_win_pct": 0.8,
@@ -4743,7 +4743,7 @@
         "blind": -0.5534476849604797,
         "prob_aware": 0.39942992137450223,
         "prob_blind": 0.4182214536281474,
-        "buzz": 0.6339623275567249
+        "buzz": 0.6339576640031531
       },
       {
         "name": "Josh Allen",
@@ -4751,7 +4751,7 @@
         "blind": -2.0013272373727933,
         "prob_aware": 0.30682201134490505,
         "prob_blind": 0.09831056841152438,
-        "buzz": 0.4715317325022118
+        "buzz": 0.4715250960230275
       },
       {
         "name": "Jaxon Smith-Njigba",
@@ -4759,7 +4759,7 @@
         "blind": -1.4093066315379748,
         "prob_aware": 0.09221118139540674,
         "prob_blind": 0.17770984553945435,
-        "buzz": 0.3658399857906933
+        "buzz": 0.3658446468256109
       },
       {
         "name": "Joe Burrow",
@@ -4767,7 +4767,7 @@
         "blind": -2.041444583750404,
         "prob_aware": 0.07307713306016629,
         "prob_blind": 0.0944446724963674,
-        "buzz": 0.12610542809490277
+        "buzz": 0.12609439066413064
       },
       {
         "name": "Chuba Hubbard",
@@ -4791,7 +4791,7 @@
         "blind": -2.83940332254644,
         "prob_aware": 0.01872185541535435,
         "prob_blind": 0.0425234397750902,
-        "buzz": 0.07798653914812928
+        "buzz": 0.07798753274641321
       },
       {
         "name": "Jared Goff",
@@ -5341,314 +5341,336 @@
   },
   "final_call": {
     "winner": "Brock Purdy",
-    "simulations": 5000,
+    "simulations": 1000000,
     "candidates": [
       {
         "name": "Brock Purdy",
-        "lead_share": 0.6356,
-        "avg_prob": 0.3840494220727389,
+        "leads": 641599,
+        "lead_share": 0.641599,
+        "avg_prob": 0.3875819362073623,
         "market_prob": 0.622
       },
       {
         "name": "Josh Allen",
-        "lead_share": 0.3574,
-        "avg_prob": 0.3054716670422924,
+        "leads": 351942,
+        "lead_share": 0.351942,
+        "avg_prob": 0.30341317581299665,
         "market_prob": 0.2095
       },
       {
         "name": "Jaxon Smith-Njigba",
-        "lead_share": 0.004,
-        "avg_prob": 0.08326666788049056,
+        "leads": 3782,
+        "lead_share": 0.003782,
+        "avg_prob": 0.08266802213760185,
         "market_prob": 0.133
       },
       {
         "name": "Joe Burrow",
-        "lead_share": 0.003,
-        "avg_prob": 0.08336628441604509,
+        "leads": 2674,
+        "lead_share": 0.002674,
+        "avg_prob": 0.0830066747110099,
         "market_prob": 0.0035
       },
       {
+        "name": "Jahmyr Gibbs",
+        "leads": 3,
+        "lead_share": 3e-06,
+        "avg_prob": 0.024482593365125038,
+        "market_prob": 0.0225
+      },
+      {
         "name": "Chuba Hubbard",
+        "leads": 0,
         "lead_share": 0.0,
-        "avg_prob": 0.021037110033413423,
+        "avg_prob": 0.020822110852030565,
         "market_prob": null
       },
       {
         "name": "Christian McCaffrey",
+        "leads": 0,
         "lead_share": 0.0,
-        "avg_prob": 0.019276820895327056,
+        "avg_prob": 0.01936362770294894,
         "market_prob": 0.0005
       },
       {
-        "name": "Jahmyr Gibbs",
-        "lead_share": 0.0,
-        "avg_prob": 0.024428597095882354,
-        "market_prob": 0.023
-      },
-      {
         "name": "Jared Goff",
+        "leads": 0,
         "lead_share": 0.0,
-        "avg_prob": 0.012443582408296374,
+        "avg_prob": 0.012387648057974345,
         "market_prob": 0.0005
       },
       {
         "name": "Trevor Lawrence",
+        "leads": 0,
         "lead_share": 0.0,
-        "avg_prob": 0.011072644562015711,
+        "avg_prob": 0.011033942591602555,
         "market_prob": 0.0005
       },
       {
         "name": "Dak Prescott",
+        "leads": 0,
         "lead_share": 0.0,
-        "avg_prob": 0.009667671319112853,
+        "avg_prob": 0.009650398804726505,
         "market_prob": 0.0005
       }
     ],
     "samples": [
       {
-        "Brock Purdy": 0.4538,
-        "Josh Allen": 0.1561,
-        "Jaxon Smith-Njigba": 0.0786,
-        "Joe Burrow": 0.1742,
-        "Chuba Hubbard": 0.017,
-        "Christian McCaffrey": 0.0327,
-        "Jahmyr Gibbs": 0.008,
-        "Jared Goff": 0.0101
+        "finish": 330003,
+        "winner": "Jaxon Smith-Njigba",
+        "chances": {
+          "Brock Purdy": 0.2018,
+          "Josh Allen": 0.1657,
+          "Jaxon Smith-Njigba": 0.2311,
+          "Joe Burrow": 0.18,
+          "Chuba Hubbard": 0.0231,
+          "Christian McCaffrey": 0.0312,
+          "Jahmyr Gibbs": 0.058,
+          "Jared Goff": 0.024
+        }
       },
       {
-        "Brock Purdy": 0.4546,
-        "Josh Allen": 0.291,
-        "Jaxon Smith-Njigba": 0.1085,
-        "Joe Burrow": 0.0281,
-        "Chuba Hubbard": 0.0256,
-        "Christian McCaffrey": 0.0141,
-        "Jahmyr Gibbs": 0.0098,
-        "Jared Goff": 0.0116
+        "finish": 975001,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.4764,
+          "Josh Allen": 0.1102,
+          "Jaxon Smith-Njigba": 0.1146,
+          "Joe Burrow": 0.129,
+          "Chuba Hubbard": 0.0134,
+          "Christian McCaffrey": 0.0456,
+          "Jahmyr Gibbs": 0.0065,
+          "Jared Goff": 0.013
+        }
       },
       {
-        "Brock Purdy": 0.1892,
-        "Josh Allen": 0.3927,
-        "Jaxon Smith-Njigba": 0.1577,
-        "Joe Burrow": 0.1099,
-        "Chuba Hubbard": 0.0215,
-        "Christian McCaffrey": 0.0321,
-        "Jahmyr Gibbs": 0.0124,
-        "Jared Goff": 0.0087
+        "finish": 724957,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.3725,
+          "Josh Allen": 0.2794,
+          "Jaxon Smith-Njigba": 0.1177,
+          "Joe Burrow": 0.1434,
+          "Chuba Hubbard": 0.0117,
+          "Christian McCaffrey": 0.0101,
+          "Jahmyr Gibbs": 0.0146,
+          "Jared Goff": 0.0076
+        }
       },
       {
-        "Brock Purdy": 0.372,
-        "Josh Allen": 0.2452,
-        "Jaxon Smith-Njigba": 0.1595,
-        "Joe Burrow": 0.0671,
-        "Chuba Hubbard": 0.0556,
-        "Christian McCaffrey": 0.0244,
-        "Jahmyr Gibbs": 0.0097,
-        "Jared Goff": 0.0052
+        "finish": 730001,
+        "winner": "Josh Allen",
+        "chances": {
+          "Brock Purdy": 0.3275,
+          "Josh Allen": 0.329,
+          "Jaxon Smith-Njigba": 0.1,
+          "Joe Burrow": 0.1052,
+          "Chuba Hubbard": 0.023,
+          "Christian McCaffrey": 0.0152,
+          "Jahmyr Gibbs": 0.0074,
+          "Jared Goff": 0.0173
+        }
       },
       {
-        "Brock Purdy": 0.5106,
-        "Josh Allen": 0.1494,
-        "Jaxon Smith-Njigba": 0.0781,
-        "Joe Burrow": 0.0844,
-        "Chuba Hubbard": 0.0121,
-        "Christian McCaffrey": 0.0177,
-        "Jahmyr Gibbs": 0.0727,
-        "Jared Goff": 0.0111
+        "finish": 216222,
+        "winner": "Jahmyr Gibbs",
+        "chances": {
+          "Brock Purdy": 0.1425,
+          "Josh Allen": 0.173,
+          "Jaxon Smith-Njigba": 0.0814,
+          "Joe Burrow": 0.1012,
+          "Chuba Hubbard": 0.017,
+          "Christian McCaffrey": 0.0223,
+          "Jahmyr Gibbs": 0.2577,
+          "Jared Goff": 0.0651
+        }
       },
       {
-        "Brock Purdy": 0.6518,
-        "Josh Allen": 0.1362,
-        "Jaxon Smith-Njigba": 0.0927,
-        "Joe Burrow": 0.0423,
-        "Chuba Hubbard": 0.0113,
-        "Christian McCaffrey": 0.0108,
-        "Jahmyr Gibbs": 0.0092,
-        "Jared Goff": 0.0059
+        "finish": 554209,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.3733,
+          "Josh Allen": 0.1508,
+          "Jaxon Smith-Njigba": 0.208,
+          "Joe Burrow": 0.1129,
+          "Chuba Hubbard": 0.0104,
+          "Christian McCaffrey": 0.0277,
+          "Jahmyr Gibbs": 0.0314,
+          "Jared Goff": 0.0072
+        }
       },
       {
-        "Brock Purdy": 0.3945,
-        "Josh Allen": 0.3199,
-        "Jaxon Smith-Njigba": 0.0475,
-        "Joe Burrow": 0.0632,
-        "Chuba Hubbard": 0.0278,
-        "Christian McCaffrey": 0.0099,
-        "Jahmyr Gibbs": 0.0499,
-        "Jared Goff": 0.0217
+        "finish": 40160,
+        "winner": "Josh Allen",
+        "chances": {
+          "Brock Purdy": 0.3725,
+          "Josh Allen": 0.4028,
+          "Jaxon Smith-Njigba": 0.043,
+          "Joe Burrow": 0.0766,
+          "Chuba Hubbard": 0.0149,
+          "Christian McCaffrey": 0.0232,
+          "Jahmyr Gibbs": 0.0149,
+          "Jared Goff": 0.0042
+        }
       },
       {
-        "Brock Purdy": 0.3094,
-        "Josh Allen": 0.3501,
-        "Jaxon Smith-Njigba": 0.0716,
-        "Joe Burrow": 0.075,
-        "Chuba Hubbard": 0.0461,
-        "Christian McCaffrey": 0.0202,
-        "Jahmyr Gibbs": 0.0354,
-        "Jared Goff": 0.0101
+        "finish": 255001,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.6607,
+          "Josh Allen": 0.0879,
+          "Jaxon Smith-Njigba": 0.0234,
+          "Joe Burrow": 0.0965,
+          "Chuba Hubbard": 0.0194,
+          "Christian McCaffrey": 0.0299,
+          "Jahmyr Gibbs": 0.0222,
+          "Jared Goff": 0.0071
+        }
       },
       {
-        "Brock Purdy": 0.4682,
-        "Josh Allen": 0.339,
-        "Jaxon Smith-Njigba": 0.0298,
-        "Joe Burrow": 0.0781,
-        "Chuba Hubbard": 0.01,
-        "Christian McCaffrey": 0.0092,
-        "Jahmyr Gibbs": 0.0077,
-        "Jared Goff": 0.0068
+        "finish": 635457,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.6137,
+          "Josh Allen": 0.1308,
+          "Jaxon Smith-Njigba": 0.0404,
+          "Joe Burrow": 0.0831,
+          "Chuba Hubbard": 0.0288,
+          "Christian McCaffrey": 0.019,
+          "Jahmyr Gibbs": 0.0157,
+          "Jared Goff": 0.0032
+        }
       },
       {
-        "Brock Purdy": 0.2608,
-        "Josh Allen": 0.6024,
-        "Jaxon Smith-Njigba": 0.0347,
-        "Joe Burrow": 0.0145,
-        "Chuba Hubbard": 0.0285,
-        "Christian McCaffrey": 0.004,
-        "Jahmyr Gibbs": 0.0152,
-        "Jared Goff": 0.0051
+        "finish": 845003,
+        "winner": "Josh Allen",
+        "chances": {
+          "Brock Purdy": 0.228,
+          "Josh Allen": 0.4561,
+          "Jaxon Smith-Njigba": 0.071,
+          "Joe Burrow": 0.0738,
+          "Chuba Hubbard": 0.0353,
+          "Christian McCaffrey": 0.0216,
+          "Jahmyr Gibbs": 0.0432,
+          "Jared Goff": 0.0112
+        }
       },
       {
-        "Brock Purdy": 0.4422,
-        "Josh Allen": 0.2642,
-        "Jaxon Smith-Njigba": 0.0585,
-        "Joe Burrow": 0.1079,
-        "Chuba Hubbard": 0.014,
-        "Christian McCaffrey": 0.0101,
-        "Jahmyr Gibbs": 0.0371,
-        "Jared Goff": 0.0074
+        "finish": 630116,
+        "winner": "Joe Burrow",
+        "chances": {
+          "Brock Purdy": 0.2072,
+          "Josh Allen": 0.2536,
+          "Jaxon Smith-Njigba": 0.1054,
+          "Joe Burrow": 0.2848,
+          "Chuba Hubbard": 0.0075,
+          "Christian McCaffrey": 0.0276,
+          "Jahmyr Gibbs": 0.0334,
+          "Jared Goff": 0.029
+        }
       },
       {
-        "Brock Purdy": 0.2835,
-        "Josh Allen": 0.367,
-        "Jaxon Smith-Njigba": 0.1395,
-        "Joe Burrow": 0.0728,
-        "Chuba Hubbard": 0.02,
-        "Christian McCaffrey": 0.0071,
-        "Jahmyr Gibbs": 0.0355,
-        "Jared Goff": 0.0111
+        "finish": 675004,
+        "winner": "Josh Allen",
+        "chances": {
+          "Brock Purdy": 0.288,
+          "Josh Allen": 0.4436,
+          "Jaxon Smith-Njigba": 0.1004,
+          "Joe Burrow": 0.0394,
+          "Chuba Hubbard": 0.0177,
+          "Christian McCaffrey": 0.01,
+          "Jahmyr Gibbs": 0.021,
+          "Jared Goff": 0.0039
+        }
       },
       {
-        "Brock Purdy": 0.3698,
-        "Josh Allen": 0.2358,
-        "Jaxon Smith-Njigba": 0.0423,
-        "Joe Burrow": 0.1204,
-        "Chuba Hubbard": 0.0335,
-        "Christian McCaffrey": 0.0346,
-        "Jahmyr Gibbs": 0.0561,
-        "Jared Goff": 0.032
+        "finish": 816616,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.6832,
+          "Josh Allen": 0.1195,
+          "Jaxon Smith-Njigba": 0.0209,
+          "Joe Burrow": 0.0686,
+          "Chuba Hubbard": 0.0129,
+          "Christian McCaffrey": 0.01,
+          "Jahmyr Gibbs": 0.0283,
+          "Jared Goff": 0.0049
+        }
       },
       {
-        "Brock Purdy": 0.7367,
-        "Josh Allen": 0.0999,
-        "Jaxon Smith-Njigba": 0.0107,
-        "Joe Burrow": 0.0539,
-        "Chuba Hubbard": 0.0188,
-        "Christian McCaffrey": 0.0116,
-        "Jahmyr Gibbs": 0.0139,
-        "Jared Goff": 0.0158
+        "finish": 407215,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.7403,
+          "Josh Allen": 0.1189,
+          "Jaxon Smith-Njigba": 0.0405,
+          "Joe Burrow": 0.0242,
+          "Chuba Hubbard": 0.0122,
+          "Christian McCaffrey": 0.0042,
+          "Jahmyr Gibbs": 0.0183,
+          "Jared Goff": 0.0026
+        }
       },
       {
-        "Brock Purdy": 0.364,
-        "Josh Allen": 0.2771,
-        "Jaxon Smith-Njigba": 0.2011,
-        "Joe Burrow": 0.0321,
-        "Chuba Hubbard": 0.0057,
-        "Christian McCaffrey": 0.0379,
-        "Jahmyr Gibbs": 0.0266,
-        "Jared Goff": 0.0081
+        "finish": 176663,
+        "winner": "Josh Allen",
+        "chances": {
+          "Brock Purdy": 0.129,
+          "Josh Allen": 0.3863,
+          "Jaxon Smith-Njigba": 0.0563,
+          "Joe Burrow": 0.2221,
+          "Chuba Hubbard": 0.0199,
+          "Christian McCaffrey": 0.0273,
+          "Jahmyr Gibbs": 0.0207,
+          "Jared Goff": 0.0058
+        }
       },
       {
-        "Brock Purdy": 0.3499,
-        "Josh Allen": 0.3628,
-        "Jaxon Smith-Njigba": 0.051,
-        "Joe Burrow": 0.1035,
-        "Chuba Hubbard": 0.0466,
-        "Christian McCaffrey": 0.0093,
-        "Jahmyr Gibbs": 0.0137,
-        "Jared Goff": 0.0037
+        "finish": 105002,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.3864,
+          "Josh Allen": 0.2986,
+          "Jaxon Smith-Njigba": 0.0941,
+          "Joe Burrow": 0.0769,
+          "Chuba Hubbard": 0.0191,
+          "Christian McCaffrey": 0.0119,
+          "Jahmyr Gibbs": 0.0125,
+          "Jared Goff": 0.012
+        }
       },
       {
-        "Brock Purdy": 0.4506,
-        "Josh Allen": 0.2593,
-        "Jaxon Smith-Njigba": 0.0582,
-        "Joe Burrow": 0.0988,
-        "Chuba Hubbard": 0.0207,
-        "Christian McCaffrey": 0.0176,
-        "Jahmyr Gibbs": 0.0146,
-        "Jared Goff": 0.0246
+        "finish": 190167,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Brock Purdy": 0.2793,
+          "Josh Allen": 0.2728,
+          "Jaxon Smith-Njigba": 0.2336,
+          "Joe Burrow": 0.0759,
+          "Chuba Hubbard": 0.0127,
+          "Christian McCaffrey": 0.0148,
+          "Jahmyr Gibbs": 0.0154,
+          "Jared Goff": 0.006
+        }
       },
       {
-        "Brock Purdy": 0.3095,
-        "Josh Allen": 0.3621,
-        "Jaxon Smith-Njigba": 0.071,
-        "Joe Burrow": 0.1451,
-        "Chuba Hubbard": 0.0054,
-        "Christian McCaffrey": 0.0215,
-        "Jahmyr Gibbs": 0.0223,
-        "Jared Goff": 0.005
-      },
-      {
-        "Brock Purdy": 0.5278,
-        "Josh Allen": 0.1239,
-        "Jaxon Smith-Njigba": 0.1105,
-        "Joe Burrow": 0.0654,
-        "Chuba Hubbard": 0.011,
-        "Christian McCaffrey": 0.0078,
-        "Jahmyr Gibbs": 0.0597,
-        "Jared Goff": 0.0247
-      },
-      {
-        "Brock Purdy": 0.5954,
-        "Josh Allen": 0.2233,
-        "Jaxon Smith-Njigba": 0.0383,
-        "Joe Burrow": 0.0489,
-        "Chuba Hubbard": 0.0134,
-        "Christian McCaffrey": 0.0164,
-        "Jahmyr Gibbs": 0.013,
-        "Jared Goff": 0.0086
-      },
-      {
-        "Brock Purdy": 0.5762,
-        "Josh Allen": 0.2459,
-        "Jaxon Smith-Njigba": 0.0431,
-        "Joe Burrow": 0.0416,
-        "Chuba Hubbard": 0.0065,
-        "Christian McCaffrey": 0.0188,
-        "Jahmyr Gibbs": 0.0185,
-        "Jared Goff": 0.0055
-      },
-      {
-        "Brock Purdy": 0.4258,
-        "Josh Allen": 0.3215,
-        "Jaxon Smith-Njigba": 0.1134,
-        "Joe Burrow": 0.0538,
-        "Chuba Hubbard": 0.0036,
-        "Christian McCaffrey": 0.0086,
-        "Jahmyr Gibbs": 0.0283,
-        "Jared Goff": 0.0062
-      },
-      {
-        "Brock Purdy": 0.6388,
-        "Josh Allen": 0.1927,
-        "Jaxon Smith-Njigba": 0.0372,
-        "Joe Burrow": 0.0455,
-        "Chuba Hubbard": 0.0102,
-        "Christian McCaffrey": 0.0116,
-        "Jahmyr Gibbs": 0.0344,
-        "Jared Goff": 0.0044
-      },
-      {
-        "Brock Purdy": 0.5668,
-        "Josh Allen": 0.1702,
-        "Jaxon Smith-Njigba": 0.0655,
-        "Joe Burrow": 0.0654,
-        "Chuba Hubbard": 0.0171,
-        "Christian McCaffrey": 0.0136,
-        "Jahmyr Gibbs": 0.0174,
-        "Jared Goff": 0.0055
+        "finish": 123314,
+        "winner": "Josh Allen",
+        "chances": {
+          "Brock Purdy": 0.2287,
+          "Josh Allen": 0.4898,
+          "Jaxon Smith-Njigba": 0.1027,
+          "Joe Burrow": 0.0493,
+          "Chuba Hubbard": 0.0166,
+          "Christian McCaffrey": 0.0156,
+          "Jahmyr Gibbs": 0.0231,
+          "Jared Goff": 0.0052
+        }
       }
     ]
   },
   "buzz": {
-    "updated": "2026-12-31T01:05:31+00:00",
+    "updated": "2026-12-31T01:40:48+00:00",
     "headlines": 93,
     "poll": {
       "title": "Tom Pelissero's survey of 25 team executives",
