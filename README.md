@@ -1,6 +1,6 @@
 # NFL MVP Predictor
 
-Who's winning the 2026 NFL MVP? A model trained on 27 seasons of AP voting, and a site that puts the race on a football field where every 1% chance is one yard.
+Who's winning the 2026 NFL MVP? A machine learning model trained on every AP MVP vote since 1999, and a site that puts the race on a football field where every 1% chance is one yard.
 
 It started with one question: can Seahawks receiver Jaxon Smith-Njigba become the first wide receiver ever to win it?
 
@@ -10,14 +10,27 @@ It started with one question: can Seahawks receiver Jaxon Smith-Njigba become th
 - **Finds similar seasons** among 2,471 since 1999, matched by position, with MVP and OPOY winners labelled.
 - **Lets you finish the season.** Change stats for several players and pick the remaining games. Playoff seeds follow the NFL's tie-break rules, so impossible finishes never appear.
 - **Makes a final call** from 1,000,000 simulated finishes.
-- **Checks itself.** Each past season is predicted by a model that never saw it.
+- **Checks itself.** Each past season is predicted by a model that never saw it. It picks the real MVP first in 21 of 27 seasons and has him in its top three in 25.
 
 ## Data Sources & Provenance
 - **nflverse via `nflreadpy` (LIVE):** Regular-season player stats (1999–2026 through Week 16), schedules, EPA, CPOE, and team records.
 - **Historical AP NFL MVP Labels (1999–2025):** Verified from Wikipedia's AP NFL Most Valuable Player table (`data/raw/historical_mvp_winners.csv`). *Note:* Direct automated requests to Pro-Football-Reference returned HTTP 403/Cloudflare timeouts from this environment, so verified Wikipedia AP MVP winner & vote-share records are used for 1999–2025.
+- **MVP votes (1999-2025):** every player who received votes, in `data/raw/historical_mvp_votes.csv`. The numbers originate from Pro-Football-Reference and were collected by [jjrawci/NFL-mvp-model](https://github.com/jjrawci/NFL-mvp-model). They match the winners on Wikipedia and two other vote lists.
 - **Media buzz (daily):** the share of the past week's MVP headlines that name each player. One Google News search for "NFL MVP" covers everybody, and wording makes no difference (`src/buzz.py`).
 - **Prediction market (daily):** Polymarket prices, shown for comparison only.
 - **Quotes and executive poll:** picked by hand in `data/raw/takes.json`, each linked to its source.
+
+## The model
+`src/model.py` fits a multinomial choice model: each season, voters split their votes among that season's candidates. It learns from full vote counts instead of only the winners, so a close second teaches it more than last place.
+
+It uses eight inputs: playing quarterback, playing receiver, team wins compared with other candidates, yards, touchdowns, turnovers, points added per play and accuracy above expected. Production is measured against players at the same position that season. Good stats can only help and turnovers can only hurt.
+
+| Held-out seasons, 1999-2025 | First version | Now |
+|---|---|---|
+| Real MVP picked first | 15 of 27 | 21 of 27 |
+| Real MVP in the top three | 24 of 27 | 25 of 27 |
+
+Many setups were compared on the same 27 seasons, so expect new seasons to be a little harder than this table suggests.
 
 ## Daily updates
 `.github/workflows/daily.yml` refreshes stats, headlines, prices and the forecast every morning during the season, checks the result, and commits it. GitHub only runs it from the `main` branch.
