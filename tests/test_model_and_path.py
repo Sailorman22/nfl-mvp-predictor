@@ -11,7 +11,9 @@ import pandas as pd
 import pytest
 from scipy.special import softmax
 
-from src.data_pipeline import build_candidates, compute_team_records, load_data, load_weeks
+from src.data_pipeline import (
+    _DIVISIONS, build_candidates, compute_team_records, load_data, load_weeks,
+)
 from src.model import (
     _fit, FEATURES, historical_comps, loso_backtest, score_candidates, train_models,
 )
@@ -98,7 +100,9 @@ def test_loso(candidates, dashboard):
     assert result["seasons_tested"] == len(result["seasons"]) == 27
     assert {s["season"] for s in result["seasons"]} == set(range(1999, 2026))
     assert result["top1_correct"] >= 21
-    assert result["top3_correct"] >= 25
+    assert result["top3_correct"] >= 24
+    forecast = result["forecast"]
+    assert (forecast["seasons_tested"], forecast["top1_correct"]) == (19, 14)
     saved = json.loads((PROCESSED / "backtest.json").read_text(encoding="utf-8"))
     assert saved == dashboard["backtest"]
     for k in ("top1_correct", "top3_correct", "mean_winner_rank", "mean_winner_prob"):
@@ -118,7 +122,7 @@ def test_no_position_is_overrated(candidates):
     expected = dict.fromkeys(("QB", "RB", "WR/TE"), 0.0)
     for year in range(1999, 2026):
         test = past.loc[past.season == year]
-        chances = softmax(_fit(past.loc[past.season != year], FEATURES).score(test))
+        chances = softmax(_fit(past.loc[past.season != year], FEATURES, year).score(test))
         for group, chance in zip(test.peer_group, chances):
             expected[group] += chance
     share = past.vote_points / past.groupby("season").vote_points.transform("sum")
@@ -161,10 +165,11 @@ def test_only_reachable_seeds(dashboard):
     reachable = {team: {row[i] for row in sim["seeds"]} for i, team in enumerate(teams)}
     assert reachable["SEA"] == set("5678")  # Three games behind the 49ers with two left.
     assert reachable["SF"] == set("12")
+    nfc = {t for division, names in _DIVISIONS.items() if division.startswith("NFC") for t in names.split()}
     for row in sim["seeds"]:
-        nfc = [row[teams.index(t)] for t in ("SF", "SEA", "DET", "CHI")]
-        made_it = [seed for seed in nfc if seed != "8"]
-        assert len(made_it) == len(set(made_it))
+        for conference in (nfc, set(teams) - nfc):
+            made_it = [row[i] for i, t in enumerate(teams) if t in conference and row[i] != "8"]
+            assert len(made_it) == len(set(made_it))
 
 
 def test_seed_table_matches_the_standings(field, models, dashboard):

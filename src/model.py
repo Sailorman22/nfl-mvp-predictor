@@ -20,7 +20,11 @@ FEATURES = ["is_qb", "is_receiver", *BLIND_FEATURES]
 # Good numbers may only help and turnovers may only hurt. Overlapping stats could
 # otherwise be played against each other, which fits the past but makes no sense.
 HARMFUL = {"is_receiver", "turnovers_z"}
-PENALTY = 0.001
+PENALTY = 0.01
+# Voters change. No running back has won since 2012, so a season counts half as much
+# for every eight years between it and the season being predicted.
+HALF_LIFE = 8
+FIRST_FORECAST = 2007
 COMP_FEATURES = [
     "team_win_pct", "playoff_seed_inv", "total_epa_z", "epa_per_play_z",
     "total_tds_z", "volume_z", "cpoe_z",
@@ -49,13 +53,18 @@ def _history(candidates: pd.DataFrame) -> pd.DataFrame:
     return history
 
 
-def _fit(training: pd.DataFrame, features: list[str]) -> VoteModel:
-    """Fit a multinomial choice model: each season, voters split one vote among the field."""
+def _fit(training: pd.DataFrame, features: list[str], target: int = 2026) -> VoteModel:
+    """Fit a multinomial choice model: each season, voters split one vote among the field.
+
+    Seasons close to `target` count more.
+    """
     training = training.sort_values("season", kind="stable")
     values = training[features].to_numpy(dtype=float)
     means, stds = values.mean(axis=0), values.std(axis=0)
     x = (values - means) / stds
-    _, starts, season = np.unique(training.season, return_index=True, return_inverse=True)
+    years, starts, season = np.unique(training.season, return_index=True, return_inverse=True)
+    weight = 0.5 ** (np.abs(years - target) / HALF_LIFE)
+    weight = (weight / weight.sum())[season]
     votes = training.vote_points.to_numpy(dtype=float)
     votes = votes / np.add.reduceat(votes, starts)[season]
 
@@ -64,8 +73,8 @@ def _fit(training: pd.DataFrame, features: list[str]) -> VoteModel:
         top = np.maximum.reduceat(scores, starts)[season]
         odds = np.exp(scores - top)
         totals = np.add.reduceat(odds, starts)[season]
-        error = -(votes * (scores - top - np.log(totals))).sum() / len(starts)
-        slope = x.T @ (odds / totals - votes) / len(starts)
+        error = -(weight * votes * (scores - top - np.log(totals))).sum()
+        slope = x.T @ (weight * (odds / totals - votes))
         return error + PENALTY * weights @ weights / 2, slope + PENALTY * weights
 
     bounds = [(None, 0) if name in HARMFUL else (0, None) for name in features]
@@ -160,7 +169,7 @@ def loso_backtest(candidates: pd.DataFrame) -> dict:
     seasons = []
     for year in reversed(TRAINING_SEASONS):
         held_out = history.season == year
-        model = _fit(history.loc[~held_out], FEATURES)
+        model = _fit(history.loc[~held_out], FEATURES, year)
         test = history.loc[held_out]
         scores, probabilities = _score(test, model)
         ranked = test.assign(score=scores, prob=probabilities).sort_values(
@@ -193,6 +202,21 @@ def loso_backtest(candidates: pd.DataFrame) -> dict:
         "mean_winner_rank": sum(s["actual_predicted_rank"] for s in seasons) / count,
         "mean_winner_prob": sum(s["actual_predicted_prob"] for s in seasons) / count,
         "seasons": seasons,
+        "forecast": _forecast_backtest(history),
+    }
+
+
+def _forecast_backtest(history: pd.DataFrame) -> dict:
+    """The hardest test: predict each season from earlier seasons only."""
+    ranks = []
+    for year in range(FIRST_FORECAST, TRAINING_SEASONS[-1] + 1):
+        model = _fit(history.loc[history.season < year], FEATURES, year)
+        test = history.loc[history.season == year]
+        scores = pd.Series(model.score(test), index=test.index)
+        ranks.append(int(scores.rank(ascending=False)[test.won_mvp == 1].min()))
+    return {
+        "first_season": FIRST_FORECAST, "seasons_tested": len(ranks),
+        "top1_correct": sum(r == 1 for r in ranks), "top3_correct": sum(r <= 3 for r in ranks),
     }
 
 
