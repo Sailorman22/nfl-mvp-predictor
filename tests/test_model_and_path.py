@@ -11,14 +11,17 @@ import pytest
 from scipy.special import softmax
 
 from scripts import update
-from src.data_pipeline import build_candidates, load_data
+from src.data_pipeline import build_candidates, compute_team_records, load_data, load_weeks
 from src.model import (
     FEATURES, historical_comps, loso_backtest, score_candidates, train_models,
 )
-from src.path_to_favorite import Counterfactual, JSN, build_jsn_path
+from src.simulator import (
+    GAME_LIMITS, remaining_games, simulate_finish,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
+JSN = "Jaxon Smith-Njigba"
 
 
 @pytest.fixture(scope="module")
@@ -58,13 +61,21 @@ def test_full_field_probabilities(field):
 
 
 def test_historical_comps(field, candidates):
-    matches = historical_comps(field, candidates)
-    assert len(matches) == len(field)
-    for comps in matches:
-        assert len(comps) == 3
-        assert all(c["won_mvp"] and c["season"] < 2026 for c in comps)
+    leaders = field.head(15)
+    matches = historical_comps(leaders, candidates)
+    history = candidates.loc[candidates.season < 2026]
+    peer_group = dict(zip(zip(history.season, history.player_display_name), history.peer_group))
+    awards = set()
+    for player, comps in zip(leaders.itertuples(), matches):
+        assert len(comps) == 10
+        assert all(peer_group[c["season"], c["player"]] == player.peer_group for c in comps)
         scores = [c["similarity"] for c in comps]
-        assert 1 >= scores[0] >= scores[1] >= scores[2] > 0
+        assert scores == sorted(scores, reverse=True) and 0 < scores[-1] <= scores[0] <= 1
+        awards.update(tuple(c["awards"]) for c in comps)
+    # The pool now holds ordinary seasons, OPOY seasons and MVP seasons.
+    assert {(), ("OPOY",), ("MVP", "OPOY")} <= awards
+    jsn = matches[list(leaders.player_display_name).index(JSN)]
+    assert (jsn[0]["player"], jsn[0]["season"], jsn[0]["awards"]) == ("Cooper Kupp", 2021, ["OPOY"])
 
 
 def test_loso(candidates, dashboard):
@@ -79,79 +90,88 @@ def test_loso(candidates, dashboard):
         assert saved[k] == pytest.approx(result[k])
 
 
-def test_jsn_stats_and_bias(field, models):
-    path = build_jsn_path(field, *models)
-    assert path["current_stats"] == {
-        "receptions": 109, "receiving_yards": 1734, "receiving_tds": 16, "receiving_epa": 91.77,
-        "team_wins": 10, "team_losses": 5, "playoff_seed": 7,
-    }
-    assert path["milestones"] == {"yards_to_megatron_1964": 231, "yards_to_2000": 266}
-    bias = path["position_bias"]
-    assert bias["historical_wr_mvps"] == 0
-    assert bias["historical_total_mvps_since_1957"] == 69
-    assert bias["historical_qb_mvps_1999_2025"] == 24
-    assert bias["historical_rb_mvps_1999_2025"] == 4
+def test_position_bias(field, models, dashboard):
     aware, _ = models
-    weights = path["feature_weights"]
-    assert [w["feature"] for w in weights] == FEATURES
-    np.testing.assert_allclose([w["coefficient"] for w in weights], aware[1].coef_[0])
-    assert bias["qb_coefficient"] == aware[1].coef_[0, FEATURES.index("is_qb")]
     cases = field.head(2)[FEATURES].copy()
     cases.iloc[1] = cases.iloc[0]
     cases["is_qb"] = [0, 1]
-    wr, qb = aware.decision_function(cases)
-    assert bias["wr_penalty_odds_ratio"] == pytest.approx(np.exp(wr - qb))
+    other, qb = aware.decision_function(cases)
+    bias = dashboard["position_bias"]
+    assert bias["non_qb_odds_ratio"] == pytest.approx(np.exp(other - qb))
+    assert (bias["qb_mvps_since_1999"], bias["rb_mvps_since_1999"]) == (24, 4)
+    assert [w["feature"] for w in dashboard["feature_weights"]] == FEATURES
 
 
 @pytest.mark.parametrize("mode", ["aware", "blind"])
-def test_interactive_probabilities(dashboard, field, mode):
-    path = dashboard["jsn_path"]
-    im = path["interactive_model"]
-    params = im if mode == "aware" else im["position_blind"]
-    base = np.array([im["jsn_base_features"][name] for name in params["feature_names"]])
-    z = (base - params["feature_means"]) / params["feature_stds"]
-    score = params["intercept"] + np.dot(params["coefficients"], z)
-    others = im[f"other_candidates_logits_{mode}"]
-    assert len(others) == len(field) - 1
-    assert JSN not in [other["name"] for other in others]
-    prob = softmax([score, *(other["logit"] for other in others)])[0]
-    key = "current_prob" if mode == "aware" else "current_prob_position_blind"
-    assert prob == pytest.approx(path[key])
+def test_simulator_reproduces_the_model(dashboard, mode):
+    sim = dashboard["simulator"]
+    params = sim[mode]
+    listed = {row["name"]: row for row in sim["field"]}
+    probabilities = softmax([row[mode] for row in sim["field"]])
+    np.testing.assert_allclose(probabilities, [r[f"prob_{mode}"] for r in sim["field"]])
+    for player in sim["players"]:
+        base = np.array([player["base"][name] for name in params["feature_names"]])
+        z = (base - params["feature_means"]) / params["feature_stds"]
+        score = params["intercept"] + np.dot(params["coefficients"], z)
+        assert score == pytest.approx(listed[player["name"]][mode])
 
 
-@pytest.mark.parametrize("mode", ["aware", "blind"])
-def test_scenarios(dashboard, mode):
-    scenarios = dashboard["jsn_path"]["scenarios"]
-    assert [s["projected_yards"] for s in scenarios] == [1965, 2009, 2084, 2084, 1874, 2009]
-    assert [s["projected_tds"] for s in scenarios] == [18, 19, 20, 20, 17, 19]
-    assert [s["added_wins"] for s in scenarios] == [1, 2, 2, 2, 1, 2]
-    assert [s["purdy_stumble"] for s in scenarios] == [False, False, False, True, False, True]
-    assert scenarios[2]["projected_seed"] == scenarios[3]["projected_seed"] == 1
-    pace, historic, nuclear, stumble, quiet, surge = [
-        s[f"prob_position_{mode}"] for s in scenarios
-    ]
-    assert 0 < quiet < pace < historic < nuclear < stumble < 1
-    assert historic < surge < 1
+def test_only_reachable_seeds(dashboard):
+    sim = dashboard["simulator"]
+    assert len(sim["seeds"]) == 2 ** len(sim["games"])
+    teams = [t["team"] for t in sim["teams"]]
+    reachable = {team: {row[i] for row in sim["seeds"]} for i, team in enumerate(teams)}
+    assert reachable["SEA"] == set("5678")  # Three games behind the 49ers with two left.
+    assert reachable["SF"] == set("12")
+    for row in sim["seeds"]:
+        nfc = [row[teams.index(t)] for t in ("SF", "SEA", "CAR", "DET")]
+        made_it = [seed for seed in nfc if seed != "8"]
+        assert len(made_it) == len(set(made_it))
 
 
-@pytest.mark.parametrize("name", [JSN, "Josh Allen"])
-def test_counterfactual_monotonicity(field, models, name):
-    engine = Counterfactual(field, *models, name)
-    base = engine.project(200, 2, 1, projected_seed=6)
-    improvements = [
-        engine.project(250, 2, 1, 6), engine.project(200, 3, 1, 6),
-        engine.project(200, 2, 2, 6), engine.project(200, 2, 1, 5),
-        engine.project(200, 2, 1, 6, narrative_bump=0.15),
-        engine.project(200, 2, 1, 6, purdy_stumble=True),
-    ]
-    for mode in ("aware", "blind"):
-        key = f"prob_position_{mode}"
-        assert all(base[key] < better[key] < 1 for better in improvements)
+def test_seed_table_matches_the_standings(field, models, dashboard):
+    schedules, weeks = load_data()[1], load_weeks()
+    games = remaining_games(schedules)
+    sim = dashboard["simulator"]
+    ids = [g["id"] for g in sim["games"]]
+    row = 2 ** len(ids) - 1  # Every listed home team wins.
+    final = schedules.copy()
+    for g in games:
+        won = g["id"] in ids or g["home_win_prob"] >= 0.5
+        final.loc[final.game_id == g["id"], ["home_score", "away_score"]] = (27, 20) if won else (20, 27)
+    records = compute_team_records(final)
+    seeds = records.loc[records.season == 2026].set_index("team").playoff_seed
+    assert sim["seeds"][row] == "".join(str(seeds[t["team"]]) for t in sim["teams"])
+
+
+def test_player_limits(dashboard):
+    for player in dashboard["simulator"]["players"]:
+        yards, tds = GAME_LIMITS[player["position"]]
+        assert player["max_yards"] == yards * player["games_left"]
+        assert player["pace_yards"] <= player["max_yards"] and player["pace_tds"] <= player["max_tds"]
+        assert player["best_yards"] <= yards and player["best_tds"] <= tds
+
+
+def test_final_call(field, models, dashboard):
+    schedules, weeks = load_data()[1], load_weeks()
+    finish = simulate_finish(field, models[0], schedules, weeks, simulations=300, seed=3)
+    assert finish.lead_share.sum() == pytest.approx(1)
+    assert finish.avg_prob.sum() == pytest.approx(1)
+    call = dashboard["final_call"]
+    assert call["winner"] == call["candidates"][0]["name"] == finish.name[0]
+    assert call["candidates"][0]["lead_share"] == pytest.approx(finish.lead_share[0], abs=0.1)
+
+
+def test_buzz_is_sourced(dashboard):
+    names = {row["name"] for row in dashboard["simulator"]["field"]}
+    assert set(dashboard["buzz"]["poll"]["votes"]) <= names
+    for item in dashboard["buzz"]["items"]:
+        assert item["player"] in names and item["url"].startswith("https://")
 
 
 def _check_example(actual, example, key=""):
     """Check all required keys and types recursively against the contract's JSON example."""
-    if actual is None and key in ("market_implied_prob", "market_odds_american"):
+    if actual is None and key in ("market_implied_prob", "market_odds_american", "market_prob", "narrative_score", "buzz"):
         return  # Not all players have a quoted price.
     if isinstance(example, dict):
         assert isinstance(actual, dict)
@@ -175,7 +195,7 @@ def test_dashboard_schema_and_headshots(dashboard, field):
     _check_example(dashboard, json.loads(contract))
     meta = dashboard["meta"]
     assert (meta["season"], meta["completed_week"], meta["remaining_weeks"]) == (2026, 16, [17, 18])
-    assert len(meta["data_sources"]) == 5
+    assert len(meta["data_sources"]) == 6
     for source in meta["data_sources"]:
         datetime.fromisoformat(source["pulled_at"])
     rows = dashboard["candidates"]
