@@ -127,7 +127,8 @@ function Page({ data }: { data: Dashboard }) {
     ?? data.candidates.find((c) => c.position !== "QB")!;
   const weeks = data.meta.remaining_weeks.length;
   const pack = data.candidates.slice(3, sim.players.length);
-  const passed = data.candidates.find((c) => c.mvp_prob > focus.mvp_prob && c.mvp_prob_position_blind < focus.mvp_prob_position_blind);
+  const place = (key: "mvp_prob" | "mvp_prob_position_blind") => 1 + data.candidates.filter((c) => c[key] > focus[key]).length;
+  const ordinal = (n: number) => ["", "1st", "2nd", "3rd"][n] ?? `${n}th`;
   const ink = (c: { team: string }) => ({ color: teamInk(c.team) });
 
   return (
@@ -180,14 +181,14 @@ function Page({ data }: { data: Dashboard }) {
 
         <section id="bias" data-shot="side">
           <div className="right">
-            <h2>What if QBs <span className="sky">weren't special?</span></h2>
-            <p className="sub">No receiver has ever won MVP. Not one. So the model learned to mark down anyone who isn't a quarterback. Flip it off and watch <b style={ink(focus)}>{lastName(focus.name)}</b> go.</p>
+            <h2>What if position <span className="sky">didn't matter?</span></h2>
+            <p className="sub">No receiver has ever won MVP. Not one. The model learned that from the voters, so it marks receivers down hard. Flip that off and watch <b style={ink(focus)}>{lastName(focus.name)}</b> go.</p>
             <button className="switch" role="switch" aria-checked={mode === "aware"} onClick={() => setMode(mode === "aware" ? "blind" : "aware")}>
-              <i />QB bias is {mode === "aware" ? "on" : "off"}
+              <i />Position bias is {mode === "aware" ? "on" : "off"}
             </button>
             <p className="result" aria-live="polite">
-              {mode === "aware" ? <>{lastName(focus.name)} sits at {pct(focus.mvp_prob)}.</>
-                : <><b style={ink(focus)}>{pct(focus.mvp_prob_position_blind)}.</b> {passed ? `He just blew past ${passed.name}.` : "Look at him go."}</>}
+              {mode === "aware" ? <>{lastName(focus.name)} is stuck in {ordinal(place("mvp_prob"))} at {pct(focus.mvp_prob)}.</>
+                : <><b style={ink(focus)}>{pct(focus.mvp_prob_position_blind)}.</b> Up to {ordinal(place("mvp_prob_position_blind"))}, just like that.</>}
             </p>
           </div>
         </section>
