@@ -5,8 +5,19 @@ export function Receipts({ data }: { data: Dashboard }) {
   const { seasons, seasons_tested, top1_correct, top3_correct, forecast } = data.backtest;
   const ordered = [...seasons].sort((a, b) => a.season - b.season);
   const [open, setOpen] = useState(ordered[ordered.length - 1]);
-  const weights = [...data.feature_weights].sort((a, b) => Math.abs(b.coefficient) - Math.abs(a.coefficient));
-  const heaviest = Math.abs(weights[0].coefficient);
+  // Every bar is on one scale: how far it moves a player's odds. Coefficients are per
+  // standard deviation of the training data, so divide to get the effect of a full step.
+  const model = data.simulator.aware;
+  const step = Object.fromEntries(model.feature_names.map((n, i) => [n, model.coefficients[i] / model.feature_stds[i]]));
+  const weights = [
+    ...data.feature_weights
+      .filter((w) => w.feature !== "is_qb" && w.feature !== "is_receiver")
+      .map((w) => ({ label: w.label, effect: step[w.feature] })),
+    { label: "Playing running back", effect: -step.is_qb },
+    { label: "Playing receiver", effect: step.is_receiver - step.is_qb },
+  ].sort((a, b) => Math.abs(b.effect) - Math.abs(a.effect));
+  const heaviest = Math.abs(weights[0].effect);
+  const share = (odds: number) => `${Math.max(1, Math.round(odds * 100))}%`;
   return (
     <div className="wrap">
       <h2>Does this thing <span className="sky">actually work?</span></h2>
@@ -32,10 +43,10 @@ export function Receipts({ data }: { data: Dashboard }) {
           <summary>What the model cares about</summary>
           <ul className="weights">
             {weights.map((w) => (
-              <li key={w.feature}><span>{w.label}</span><i className={w.coefficient < 0 ? "hurts" : ""} style={{ width: `${Math.max(1, (Math.abs(w.coefficient) / heaviest) * 100)}%` }} /></li>
+              <li key={w.label}><span>{w.label}</span><i className={w.effect < 0 ? "hurts" : ""} style={{ width: `${Math.max(1, (Math.abs(w.effect) / heaviest) * 100)}%` }} /></li>
             ))}
           </ul>
-          <p>Longer bars matter more. Blue helps a player's chances and orange hurts them. It learned all of this from who voters picked, and betting odds aren't on the list because it never sees them.</p>
+          <p>Longer bars matter more. Blue helps, orange hurts. The two positions are compared with playing quarterback: with matching numbers, a running back gets about {share(data.position_bias.rb_vs_qb_odds)} of a quarterback's odds and a receiver about {share(data.position_bias.receiver_vs_qb_odds)}. The rest show what it's worth to be clearly above average. It learned all of this from who voters picked, and it never sees betting odds.</p>
         </details>
         <details>
           <summary>Where the numbers come from</summary>
