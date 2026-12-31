@@ -10,11 +10,17 @@ import warnings
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.data_pipeline import RAW_DIR, build_candidates, get_remaining_schedule_2026, load_data
+from src.data_pipeline import (
+    RAW_DIR, build_candidates, get_remaining_schedule_2026, load_data, load_weeks,
+)
 from src.model import historical_comps, loso_backtest, score_candidates, train_models
-from src.path_to_favorite import JSN, build_jsn_path
+from src.simulator import (
+    SIMULATIONS, build_simulator, feature_weights, position_bias, simulate_finish,
+)
 
 PROCESSED = ROOT / "data" / "processed"
+SITE_DATA = ROOT / "web" / "public" / "data" / "dashboard_data.json"
+JSN = "Jaxon Smith-Njigba"
 STATS = [
     "passing_yards", "passing_tds", "interceptions", "rushing_yards", "rushing_tds",
     "receiving_yards", "receiving_tds", "receptions", "scrimmage_yards", "total_tds",
@@ -103,9 +109,14 @@ def _metadata(schedules, source, odds, headlines, posts, method):
                         "returned HTTP 403.",
             },
             {
+                "name": "Offensive Player of the Year winners", "status": "live_snapshot",
+                "pulled_at": "2026-12-30",
+                "note": "Wikipedia AP OPOY table (1999-2025). Used to label similar seasons.",
+            },
+            {
                 "name": "Sportsbook & Market Odds", "status": "live_snapshot",
                 "pulled_at": odds["pulled_at_utc"],
-                "note": "Dec 30 odds from " + " and ".join(s["name"] for s in odds["sources"]),
+                "note": "Shown for comparison only, never used in a prediction. From " + " and ".join(s["name"] for s in odds["sources"]),
             },
             {
                 "name": "Week 17 News Headlines", "status": "live_snapshot",
@@ -137,11 +148,21 @@ def _candidate_rows(field, history, schedule):
     return rows
 
 
+def _final_call(field, finish, simulations):
+    """Name the model's winner from its own simulated finishes, with no betting odds."""
+    odds = dict(zip(field.player_display_name, field.market_implied_prob))
+    rows = finish.head(10).to_dict("records")
+    for row in rows:
+        row["market_prob"] = odds[row["name"]]
+    return {"winner": rows[0]["name"], "simulations": simulations, "candidates": rows}
+
+
 def update(offline=False):
     candidates, schedules, source = _load_field(offline)
-    odds, headlines, posts = [
+    weeks = load_weeks(live=not offline)
+    odds, headlines, posts, buzz = [
         json.loads((RAW_DIR / f"{name}_2026_w17.json").read_text(encoding="utf-8"))
-        for name in ("odds", "headlines", "x_posts")
+        for name in ("odds", "headlines", "x_posts", "buzz")
     ]
     scores, method = _narratives(headlines, posts)
     meta = _metadata(schedules, source, odds, headlines, posts, method)
@@ -153,19 +174,27 @@ def update(offline=False):
     for key, column in [("implied_prob", "market_implied_prob"), ("american_odds", "market_odds_american")]:
         values = names.map(lambda name: odds["candidates"].get(name, {}).get(key))
         field[column] = values.astype(object).where(values.notna(), None)
-    field["narrative_score"] = names.map(lambda name: scores.get(name, {}).get("score", 0.5))
+    # Leave the score empty for players nobody collected coverage on.
+    buzz_scores = names.map(lambda name: scores.get(name, {}).get("score"))
+    field["narrative_score"] = buzz_scores.astype(object).where(buzz_scores.notna(), None)
     field["narrative_summary"] = names.map(lambda name: scores.get(name, {}).get("summary", ""))
-    team = field.loc[names.eq(JSN), "team"].item()
+    simulator = build_simulator(field, *models, schedules, weeks)
+    finish = simulate_finish(field, models[0], schedules, weeks)
     dashboard = {
         "meta": meta,
         "candidates": _candidate_rows(field, candidates, remaining),
-        "jsn_path": build_jsn_path(field, *models, games_remaining=len(remaining.get(team, []))),
+        "position_bias": position_bias(simulator["aware"]),
+        "feature_weights": feature_weights(simulator["aware"]),
+        "simulator": simulator,
+        "final_call": _final_call(field, finish, SIMULATIONS),
+        "buzz": buzz,
         "backtest": loso_backtest(candidates),
     }
     _write_json(PROCESSED / "backtest.json", dashboard["backtest"])
     _write_json(PROCESSED / "dashboard_data.json", dashboard)
+    _write_json(SITE_DATA, dashboard)
     print(f"Updated {len(dashboard['candidates'])} candidates through Week {meta['completed_week']} "
-          f"({source}) and {dashboard['backtest']['seasons_tested']} backtest seasons.")
+          f"({source}), picked {dashboard['final_call']['winner']} and tested {dashboard['backtest']['seasons_tested']} past seasons.")
 
 
 if __name__ == "__main__":
