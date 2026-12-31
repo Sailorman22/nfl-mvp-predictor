@@ -38,7 +38,7 @@ def field(candidates, models):
 
 @pytest.fixture(scope="module")
 def dashboard():
-    return json.loads((PROCESSED / "dashboard_data.json").read_text())
+    return json.loads((PROCESSED / "dashboard_data.json").read_text(encoding="utf-8"))
 
 
 def test_positional_production(candidates):
@@ -73,7 +73,7 @@ def test_loso(candidates, dashboard):
     assert {s["season"] for s in result["seasons"]} == set(range(1999, 2026))
     assert result["top1_accuracy"] >= 0.55
     assert result["top3_accuracy"] >= 0.80
-    saved = json.loads((PROCESSED / "backtest.json").read_text())
+    saved = json.loads((PROCESSED / "backtest.json").read_text(encoding="utf-8"))
     assert saved == dashboard["backtest"]
     for k in ("top1_correct", "top3_correct", "mean_winner_rank", "mean_winner_prob"):
         assert saved[k] == pytest.approx(result[k])
@@ -171,7 +171,7 @@ def _check_example(actual, example, key=""):
 
 
 def test_dashboard_schema_and_headshots(dashboard, field):
-    contract = (ROOT / "docs" / "SCHEMA.md").read_text().split("```json", 1)[1].split("```", 1)[0]
+    contract = (ROOT / "docs" / "SCHEMA.md").read_text(encoding="utf-8").split("```json", 1)[1].split("```", 1)[0]
     _check_example(dashboard, json.loads(contract))
     meta = dashboard["meta"]
     assert (meta["season"], meta["completed_week"], meta["remaining_weeks"]) == (2026, 16, [17, 18])
@@ -211,9 +211,9 @@ def test_narrative_fallback(monkeypatch, tmp_path):
 
 def test_update_narratives_include_x_posts(monkeypatch, tmp_path):
     monkeypatch.setattr(update, "PROCESSED", tmp_path)
-    headlines = json.loads((update.RAW_DIR / "headlines_2026_w17.json").read_text())
-    posts = json.loads((update.RAW_DIR / "x_posts_2026_w17.json").read_text())
+    headlines = json.loads((update.RAW_DIR / "headlines_2026_w17.json").read_text(encoding="utf-8"))
+    posts = json.loads((update.RAW_DIR / "x_posts_2026_w17.json").read_text(encoding="utf-8"))
     scores, _ = update._narratives(headlines, posts)
-    saved = json.loads((tmp_path / "narrative_scores.json").read_text())
+    saved = json.loads((tmp_path / "narrative_scores.json").read_text(encoding="utf-8"))
     assert saved["inputs"]["x_posts"] == sum(len(c["posts"]) for c in posts["candidates"].values())
     assert scores[JSN]["x_post_count"] > 0
