@@ -32,7 +32,7 @@ It uses eight inputs: playing quarterback, playing receiver, team wins compared 
 
 The harder test predicts each season from earlier seasons only, the way 2026 has to be predicted. Since 2007 it gets 14 of 19 right on the first pick.
 
-The model was locked on December 30, 2026, before Week 17. A last idea, a penalty for teams winning under 70% of their games, was tested first and left out because it did not improve the forecast test.
+The model was locked on December 30, 2026, before Week 17. A last idea, a penalty for teams winning under 70% of their games, was tested first and left out because it did not improve the forecast test. Learning from the Offensive Player of the Year race as well was tested afterward and also left out: the more it counted, the fewer MVPs the model got right.
 
 Many setups were compared on the same 27 seasons, so expect new seasons to be a little harder than this table suggests.
 
