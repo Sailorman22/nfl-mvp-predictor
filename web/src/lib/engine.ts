@@ -86,6 +86,33 @@ function playerScore(sim: Simulator, season: Season, p: SimPlayer, mode: Mode): 
   return score(sim[mode], f);
 }
 
+const untouchedShares = new WeakMap<Simulator, Partial<Record<Mode, number[]>>>();
+
+/** The starting point never changes, so work it out once. */
+function startingShares(sim: Simulator, mode: Mode): number[] {
+  const known = untouchedShares.get(sim) ?? {};
+  untouchedShares.set(sim, known);
+  return (known[mode] ??= shares(sim, UNTOUCHED, mode));
+}
+
+/**
+ * The first step from `low` to `high` that works, or null. More effort never hurts a
+ * player, so halving the range each time finds it in a handful of tries.
+ */
+function firstStep<T>(low: number, high: number, attempt: (step: number) => T | null): T | null {
+  let best = attempt(high);
+  if (!best) return null;
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    const found = attempt(middle);
+    if (found) {
+      best = found;
+      high = middle;
+    } else low = middle + 1;
+  }
+  return best;
+}
+
 /** Model share plus a smaller buzz share for every candidate in the field. */
 function shares(sim: Simulator, season: Season, mode: Mode): number[] {
   const players = new Map(sim.players.map((p) => [p.name, p]));
@@ -106,7 +133,7 @@ function shares(sim: Simulator, season: Season, mode: Mode): number[] {
  * published numbers, and each change moves them by the model's own reaction.
  */
 export function odds(sim: Simulator, season: Season, mode: Mode): Odds {
-  const before = shares(sim, UNTOUCHED, mode);
+  const before = startingShares(sim, mode);
   const after = shares(sim, season, mode);
   const published = sim.field.map((c) => (mode === "aware" ? c.prob_aware : c.prob_blind));
   const moved = published.map((p, i) => sigmoid(logit(p) + logit(after[i]) - logit(before[i])));
@@ -168,19 +195,20 @@ export function pathToFirst(sim: Simulator, name: string, mode: Mode = "aware"):
         ...onPace(r), yards: r.yards + Math.round(r.pace_yards / 2), tds: r.tds + Math.floor(r.pace_tds / 2),
       };
     }
-    for (let effort = 1; ; effort += 0.05) {
-      const yards = Math.round(player.pace_yards * effort);
-      const tds = Math.round(player.pace_tds * effort);
-      if (yards > yardCap && tds > tdCap) return null;
+    // Effort 1 is his usual pace. Stop once both yards and touchdowns hit their limits.
+    const limit = (cap: number, usual: number) => (usual > 0 ? cap / usual : 1);
+    const most = Math.max(1, limit(yardCap, player.pace_yards), limit(tdCap, player.pace_tds));
+    return firstStep(0, Math.ceil((most - 1) / 0.05), (step) => {
+      const effort = 1 + step * 0.05;
       const line = {
-        yards: player.yards + Math.min(yards, yardCap), tds: player.tds + Math.min(tds, tdCap),
+        yards: player.yards + Math.min(Math.round(player.pace_yards * effort), yardCap),
+        tds: player.tds + Math.min(Math.round(player.pace_tds * effort), tdCap),
         turnovers: player.turnovers, buzz: player.buzz,
       };
       const season = { picks, lines: { ...plan.lines, [name]: line } };
       const result = odds(sim, season, mode);
-      if (rankOf(result, name) === 1) return { season, line, chance: result[name] };
-      if (player.pace_yards === 0 && player.pace_tds === 0) return null;
-    }
+      return rankOf(result, name) === 1 ? { season, line, chance: result[name] } : null;
+    });
   };
 
   const left = player.games_left;
@@ -262,9 +290,5 @@ export function collapsePath(sim: Simulator, name: string, mode: Mode = "aware")
     const found = attempt(ahead.slice(0, count), 1);
     if (found) return found;
   }
-  for (let effort = 1.05; effort < 4; effort += 0.05) {
-    const found = attempt(ahead, effort);
-    if (found) return found;
-  }
-  return null;
+  return firstStep(1, 59, (step) => attempt(ahead, 1 + step * 0.05));
 }
