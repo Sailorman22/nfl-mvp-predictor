@@ -14,8 +14,12 @@ from .data_pipeline import FRANCHISES, RAW_DIR, season_records, season_results
 from .model import BLIND_FEATURES, FEATURES
 
 SEASON = 2026
-SIMULATIONS = 50_000
+SIMULATIONS = 1_000_000
+# Tie-breaks take most of the time, so each set of game results is replayed with several
+# sets of player stat lines. That costs a tenth as much for almost the same precision.
+LINES_PER_RESULT = 10
 BATCH = 5000
+PLAYBACK = 18
 MAX_PLAYERS = 8
 MAX_GAMES = 12  # Keeps the seed table at or below 4,096 possible finishes.
 BUZZ_WEIGHT = 0.15
@@ -132,25 +136,31 @@ def _game_lines(field: pd.DataFrame, weeks: pd.DataFrame) -> list[np.ndarray]:
     return [games[key] for key in field.player_id]
 
 
-def _simulate_batch(job) -> np.ndarray:
-    """Play one batch of finishes and return each candidate's MVP chance in every one."""
-    field, aware, games, played, lines, simulations, seed = job
+def _simulate_batch(job) -> tuple[np.ndarray, np.ndarray, dict[int, np.ndarray]]:
+    """Play one batch of finishes.
+
+    Return each candidate's total MVP chance, the winner of every finish, and the
+    chances in a few finishes: some at random, plus the first each player won.
+    """
+    field, aware, games, played, lines, results, seed = job
     rng = np.random.default_rng(seed)
-    chances = np.array([g["home_win_prob"] for g in games])
-    outcomes = rng.random((simulations, len(games))) < chances
-    wins = np.empty((simulations, len(field)))
+    likely = np.array([g["home_win_prob"] for g in games])
+    outcomes = rng.random((results, len(games))) < likely
+    wins = np.empty((results, len(field)))
     seeds = np.empty_like(wins)
     for i, outcome in enumerate(outcomes):
         records = _finish(played, games, outcome)
         wins[i] = [records[team]["team_win_pct"] for team in field.team]
         seeds[i] = [records[team]["playoff_seed"] for team in field.team]
+    wins, seeds = (np.repeat(a, LINES_PER_RESULT, axis=0) for a in (wins, seeds))
 
-    totals = np.empty((simulations, len(field), 4))
+    finishes = len(wins)
+    totals = np.empty((finishes, len(field), 4))
     plays = field.attempts + field.sacks_suffered + field.carries + field.targets
     current = np.column_stack([field.total_yards, field.total_tds, field.total_epa, plays])
     for j, (team, own) in enumerate(zip(field.team, lines)):
         left = sum(team in (g["home"], g["away"]) for g in games)
-        draws = rng.integers(len(own), size=(simulations, left))
+        draws = rng.integers(len(own), size=(finishes, left))
         totals[:, j] = current[j] + own[draws].sum(axis=1)
 
     raw = {
@@ -171,19 +181,22 @@ def _simulate_batch(job) -> np.ndarray:
             z[:, peers] = (sample - sample.mean(axis=1, keepdims=True)) / np.where(spread, spread, 1)
         features[name] = z
     table = pd.DataFrame({name: features[name].ravel() for name in FEATURES})
-    return softmax(aware.decision_function(table).reshape(wins.shape), axis=1)
+    chances = softmax(aware.decision_function(table).reshape(wins.shape), axis=1)
+    winners = chances.argmax(axis=1)
+    keep = {*rng.integers(finishes, size=5).tolist(), *np.unique(winners, return_index=True)[1].tolist()}
+    return chances.sum(axis=0), winners.astype(np.uint8), {row: chances[row] for row in sorted(keep)}
 
 
 def simulate_finish(
     field: pd.DataFrame, aware: Pipeline, schedules: pd.DataFrame, weeks: pd.DataFrame,
     simulations: int = SIMULATIONS, seed: int = 17,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Score thousands of possible finishes with the trained model alone.
+) -> tuple[pd.DataFrame, list[dict]]:
+    """Score a million possible finishes with the trained model alone.
 
     Every remaining game is drawn from the teams' records, and every candidate
     replays his own 2026 games at random. Standings use the real tie-breaks, so
-    only finishes that can still happen are counted. Returns the summary, then
-    every finish with one column of MVP chances per candidate.
+    only finishes that can still happen are counted. Returns the summary, then a
+    few real finishes for the site to play back.
 
     Batches run on separate cores. Results depend only on `seed`, not on how
     many cores there are.
@@ -191,44 +204,50 @@ def simulate_finish(
     games = remaining_games(schedules)
     played = season_results(_regular_season(schedules))
     lines = _game_lines(field, weeks)
-    sizes = [BATCH] * (simulations // BATCH) + ([simulations % BATCH] if simulations % BATCH else [])
+    if simulations % LINES_PER_RESULT:
+        raise ValueError(f"Simulations must be a multiple of {LINES_PER_RESULT}")
+    sizes = [min(BATCH, simulations - start) for start in range(0, simulations, BATCH)]
     streams = np.random.SeedSequence(seed).spawn(len(sizes))
-    jobs = [(field, aware, games, played, lines, size, stream) for size, stream in zip(sizes, streams)]
+    jobs = [(field, aware, games, played, lines, size // LINES_PER_RESULT, stream)
+            for size, stream in zip(sizes, streams)]
     if len(jobs) == 1:
         batches = [_simulate_batch(jobs[0])]
     else:
         with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
             batches = list(pool.map(_simulate_batch, jobs))
-    probabilities = np.concatenate(batches)
 
     names = field.player_display_name.to_numpy()
-    leads = np.bincount(probabilities.argmax(axis=1), minlength=len(field))
+    winners = np.concatenate([batch[1] for batch in batches])
+    leads = np.bincount(winners, minlength=len(field))
     summary = pd.DataFrame({
         "name": names,
         "leads": leads,
         "lead_share": leads / simulations,
-        "avg_prob": probabilities.mean(axis=0),
+        "avg_prob": sum(batch[0] for batch in batches) / simulations,
     }).sort_values("leads", ascending=False, kind="stable", ignore_index=True)
-    return summary, pd.DataFrame(probabilities, columns=names)
+
+    kept = {i * BATCH + row: chances for i, batch in enumerate(batches) for row, chances in batch[2].items()}
+    return summary, _playback(kept, winners, names, seed)
 
 
-def sample_finishes(chances: pd.DataFrame, players: list[str], count: int = 18, seed: int = 17) -> list[dict]:
-    """Pick real finishes to play back, with at least one for every listed player who ever won.
+def _playback(kept: dict[int, np.ndarray], winners, names, seed: int) -> list[dict]:
+    """Pick real finishes to show, with at least one for everybody who ever won.
 
     `finish` is the simulation's own number. The site shows the full tally beside
     these, because rare winners are over-represented here on purpose.
     """
-    leaders = chances.columns.to_numpy()[chances.to_numpy().argmax(axis=1)]
     rng = np.random.default_rng(seed)
-    chosen = [int(rng.choice(np.flatnonzero(leaders == name))) for name in players if (leaders == name).any()]
-    listed = np.flatnonzero(np.isin(leaders, players))
-    for row in rng.permutation(listed):
-        if len(chosen) >= min(count, len(listed)):
-            break
-        if row not in chosen:
-            chosen.append(int(row))
+    by_winner = {}
+    for row in rng.permutation(sorted(kept)).tolist():
+        by_winner.setdefault(int(winners[row]), []).append(row)
+    chosen = [rows.pop() for rows in by_winner.values()]
+    # Share out the other slots the way the wins themselves were shared out.
+    share = np.bincount(winners, minlength=len(names)) / len(winners)
+    slots = max(0, PLAYBACK - len(chosen))
+    for player, rows in by_winner.items():
+        chosen += rows[: round(share[player] * slots)]
     return [
-        {"finish": row + 1, "winner": leaders[row], "chances": chances.iloc[row][players].round(4).to_dict()}
+        {"finish": row + 1, "winner": names[winners[row]], "chances": dict(zip(names, kept[row].round(4).tolist()))}
         for row in rng.permutation(chosen).tolist()
     ]
 

@@ -16,7 +16,7 @@ from src.data_pipeline import (
 )
 from src.model import historical_comps, loso_backtest, score_candidates, train_models
 from src.simulator import (
-    SIMULATIONS, build_simulator, feature_weights, position_bias, sample_finishes, simulate_finish,
+    SIMULATIONS, build_simulator, feature_weights, position_bias, simulate_finish,
 )
 
 PROCESSED = ROOT / "data" / "processed"
@@ -126,13 +126,17 @@ def _candidate_rows(field, history, schedule):
     return rows
 
 
-def _final_call(field, finish, chances, simulations, players):
+def _final_call(field, finish, playback, simulations, players):
     """Name the model's winner from its own simulated finishes, with no betting odds."""
     odds = dict(zip(field.player_display_name, field.market_implied_prob))
     rows = finish.head(10).to_dict("records")
     for row in rows:
         row["market_prob"] = odds[row["name"]]
-    samples = sample_finishes(chances, players)
+    # The field on the site only holds the listed players.
+    samples = [
+        {**row, "chances": {name: row["chances"][name] for name in players}}
+        for row in playback if row["winner"] in players
+    ]
     return {"winner": rows[0]["name"], "simulations": simulations, "candidates": rows, "samples": samples}
 
 
@@ -154,7 +158,7 @@ def update(offline=False):
     field["buzz"] = names.map(lambda name: talk.get(name, {}).get("share", 0.0))
     field["headlines"] = names.map(lambda name: talk.get(name, {}).get("headlines", 0))
     simulator = build_simulator(field, *models, schedules, weeks)
-    finish, chances = simulate_finish(field, models[0], schedules, weeks)
+    finish, playback = simulate_finish(field, models[0], schedules, weeks)
     listed = [player["name"] for player in simulator["players"]]
     today = meta["generated_at_utc"][:10]
     items = [*recent_takes(takes["takes"], today), *pick_headlines(news, listed)]
@@ -164,7 +168,7 @@ def update(offline=False):
         "position_bias": position_bias(simulator["aware"]),
         "feature_weights": feature_weights(simulator["aware"]),
         "simulator": simulator,
-        "final_call": _final_call(field, finish, chances, SIMULATIONS, listed),
+        "final_call": _final_call(field, finish, playback, SIMULATIONS, listed),
         "buzz": {
             "updated": news["pulled_at_utc"], "headlines": len(news["headlines"]),
             "poll": takes["poll"], "items": sorted(items, key=lambda i: i["date"], reverse=True),
