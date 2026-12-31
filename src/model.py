@@ -10,6 +10,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+if __package__:
+    from .data_pipeline import RAW_DIR
+else:
+    from data_pipeline import RAW_DIR
+
 TRAINING_SEASONS = range(1999, 2026)
 BLIND_FEATURES = [
     "team_win_pct", "playoff_seed_inv", "total_epa_z", "epa_per_play_z",
@@ -66,37 +71,53 @@ def score_candidates(
     return scored
 
 
-def historical_comps(candidates: pd.DataFrame, history: pd.DataFrame) -> list[list[dict]]:
-    """Find the three nearest MVP seasons per row, in input order.
+def _award_winners(filename: str) -> set[tuple[int, str]]:
+    winners = pd.read_csv(RAW_DIR / filename)
+    names = winners.player_name.str.casefold().str.replace(r"[^a-z0-9]", "", regex=True)
+    return set(zip(winners.season, names))
+
+
+def historical_comps(
+    candidates: pd.DataFrame, history: pd.DataFrame, count: int = 10
+) -> list[list[dict]]:
+    """Find each row's closest past seasons at the same position, MVP or not.
 
     Scale using the entire historical candidate pool. Convert Euclidean distance
     d to similarity 1 / (1 + d), so an identical profile scores 1.
     """
     history = _history(history)
-    winners = history.loc[history.won_mvp == 1]
+    opoy = _award_winners("historical_opoy_winners.csv")
     scaler = StandardScaler().fit(history[BLIND_FEATURES])
-    distances = cdist(
-        scaler.transform(candidates[BLIND_FEATURES]), scaler.transform(winners[BLIND_FEATURES])
-    )
-    profiles = [
-        {
-            "season": int(w.season),
-            "player": w.player_display_name,
-            "position": w.position,
-            "team": w.team,
-            "label": f"{w.player_display_name} {w.season} ({w.team})",
-            "won_mvp": True,
-            "vote_share": float(w.vote_share),
-        }
-        for w in winners.itertuples(index=False)
-    ]
-    return [
-        [
-            {**profiles[i], "similarity": float(1 / (1 + row[i]))}
-            for i in np.argsort(row, kind="stable")[:3]
-        ]
-        for row in distances
-    ]
+    pools = {
+        group: (pool, scaler.transform(pool[BLIND_FEATURES]))
+        for group, pool in history.groupby("peer_group")
+    }
+    rows = []
+    for index, group in candidates.peer_group.items():
+        pool, profiles = pools[group]
+        distances = cdist(
+            scaler.transform(candidates.loc[[index], BLIND_FEATURES]), profiles
+        )[0]
+        order = np.argsort(distances, kind="stable")[:count]
+        comps = []
+        for i, past in zip(order, pool.iloc[order].itertuples(index=False)):
+            key = "".join(ch for ch in past.player_display_name.casefold() if ch.isalnum())
+            awards = ["MVP"] if past.won_mvp else []
+            if (past.season, key) in opoy:
+                awards.append("OPOY")
+            receiving = past.peer_group == "WR/TE"
+            comps.append({
+                "season": int(past.season),
+                "player": past.player_display_name,
+                "team": past.team,
+                "team_record": past.team_record,
+                "yards": int(past.receiving_yards if receiving else past.total_yards),
+                "tds": int(past.total_tds),
+                "awards": awards,
+                "similarity": float(1 / (1 + distances[i])),
+            })
+        rows.append(comps)
+    return rows
 
 
 def loso_backtest(candidates: pd.DataFrame) -> dict:
@@ -160,7 +181,7 @@ def main() -> None:
         name = f"{row['player_display_name']} ({row['team']}, {row['position']})"
         print(
             f"{row['rank']}. {name:<31} {row['mvp_prob']:8.2%} "
-            f"{row['mvp_prob_position_blind']:8.2%}   {row['historical_comps'][0]['label']}"
+            f"{row['mvp_prob_position_blind']:8.2%}   {row['historical_comps'][0]['player']} {row['historical_comps'][0]['season']}"
         )
 
     results = loso_backtest(candidates)
