@@ -6,14 +6,14 @@
       17,
       18
     ],
-    "generated_at_utc": "2026-12-31T03:48:37Z",
+    "generated_at_utc": "2026-12-31T03:57:20Z",
     "model_name": "Vote-share choice model (multinomial logit)",
     "training_seasons": "1999-2025 (27 seasons)",
     "data_sources": [
       {
         "name": "nflverse (nflreadpy)",
         "status": "live",
-        "pulled_at": "2026-12-31T03:48:37Z",
+        "pulled_at": "2026-12-31T03:57:20Z",
         "note": "1999-2026 regular season stats and schedules through Week 16 (live pull)."
       },
       {
@@ -37,13 +37,13 @@
       {
         "name": "Media buzz",
         "status": "live",
-        "pulled_at": "2026-12-31T03:48:36+00:00",
+        "pulled_at": "2026-12-31T03:57:19+00:00",
         "note": "96 headlines from one Google News search for \"NFL MVP\" over seven days. Buzz is the share that name a player."
       },
       {
         "name": "Prediction market",
         "status": "live",
-        "pulled_at": "2026-12-31T03:48:37+00:00",
+        "pulled_at": "2026-12-31T03:57:20+00:00",
         "note": "Polymarket prices, shown for comparison only and never used in a prediction."
       }
     ]
@@ -63,7 +63,7 @@
       "mvp_prob_position_blind": 0.3342666401948348,
       "model_score": 8.96111169236223,
       "market_implied_prob": 0.632,
-      "buzz": 0.6224654785855616,
+      "buzz": 0.6224654436145485,
       "headlines": 46,
       "name": "Brock Purdy",
       "stats": {
@@ -206,7 +206,7 @@
       "mvp_prob_position_blind": 0.12996056559148972,
       "model_score": 8.401285347351479,
       "market_implied_prob": 0.0035,
-      "buzz": 0.12098254290773766,
+      "buzz": 0.12098255411434775,
       "headlines": 9,
       "name": "Joe Burrow",
       "stats": {
@@ -348,7 +348,7 @@
       "mvp_prob_position_blind": 0.04723656959722065,
       "model_score": 8.25524227535138,
       "market_implied_prob": 0.2095,
-      "buzz": 0.4519980694776628,
+      "buzz": 0.4519981113462334,
       "headlines": 33,
       "name": "Josh Allen",
       "stats": {
@@ -492,8 +492,8 @@
       "mvp_prob": 0.09919254491500508,
       "mvp_prob_position_blind": 0.30676063128574693,
       "model_score": 7.768431048854681,
-      "market_implied_prob": 0.1275,
-      "buzz": 0.3777563161409363,
+      "market_implied_prob": 0.1295,
+      "buzz": 0.377756351132495,
       "headlines": 27,
       "name": "Jaxon Smith-Njigba",
       "stats": {
@@ -772,8 +772,8 @@
       "mvp_prob": 0.07218556497447985,
       "mvp_prob_position_blind": 0.06758096659376424,
       "model_score": 7.450608284262899,
-      "market_implied_prob": 0.0235,
-      "buzz": 0.07482592982183695,
+      "market_implied_prob": 0.024,
+      "buzz": 0.07482593675296105,
       "headlines": 5,
       "name": "Jahmyr Gibbs",
       "stats": {
@@ -4478,7 +4478,7 @@
         "max_turnovers": 10,
         "best_yards": 410,
         "best_tds": 4,
-        "buzz": 0.6224654785855616,
+        "buzz": 0.6224654436145485,
         "base": {
           "is_qb": 1.0,
           "is_receiver": 0.0,
@@ -4518,7 +4518,7 @@
         "max_turnovers": 10,
         "best_yards": 472,
         "best_tds": 6,
-        "buzz": 0.12098254290773766,
+        "buzz": 0.12098255411434775,
         "base": {
           "is_qb": 1.0,
           "is_receiver": 0.0,
@@ -4558,7 +4558,7 @@
         "max_turnovers": 10,
         "best_yards": 357,
         "best_tds": 5,
-        "buzz": 0.4519980694776628,
+        "buzz": 0.4519981113462334,
         "base": {
           "is_qb": 1.0,
           "is_receiver": 0.0,
@@ -4598,7 +4598,7 @@
         "max_turnovers": 10,
         "best_yards": 171,
         "best_tds": 3,
-        "buzz": 0.3777563161409363,
+        "buzz": 0.377756351132495,
         "base": {
           "is_qb": 0.0,
           "is_receiver": 1.0,
@@ -4678,7 +4678,7 @@
         "max_turnovers": 10,
         "best_yards": 252,
         "best_tds": 3,
-        "buzz": 0.07482592982183695,
+        "buzz": 0.07482593675296105,
         "base": {
           "is_qb": 0.0,
           "is_receiver": 0.0,
@@ -4788,7 +4788,7 @@
         "blind": 8.258846082505347,
         "prob_aware": 0.3269291572424171,
         "prob_blind": 0.3342666401948348,
-        "buzz": 0.6224654785855616
+        "buzz": 0.6224654436145485
       },
       {
         "name": "Joe Burrow",
@@ -4796,7 +4796,7 @@
         "blind": 7.314138146917361,
         "prob_aware": 0.1867773298524597,
         "prob_blind": 0.12996056559148972,
-        "buzz": 0.12098254290773766
+        "buzz": 0.12098255411434775
       },
       {
         "name": "Josh Allen",
@@ -4804,7 +4804,7 @@
         "blind": 6.3020754562899395,
         "prob_aware": 0.16139811648285807,
         "prob_blind": 0.04723656959722065,
-        "buzz": 0.4519980694776628
+        "buzz": 0.4519981113462334
       },
       {
         "name": "Jaxon Smith-Njigba",
@@ -4812,7 +4812,7 @@
         "blind": 8.172974824891773,
         "prob_aware": 0.09919254491500508,
         "prob_blind": 0.30676063128574693,
-        "buzz": 0.3777563161409363
+        "buzz": 0.377756351132495
       },
       {
         "name": "Jared Goff",
@@ -4828,7 +4828,7 @@
         "blind": 6.6602334682228985,
         "prob_aware": 0.07218556497447985,
         "prob_blind": 0.06758096659376424,
-        "buzz": 0.07482592982183695
+        "buzz": 0.07482593675296105
       },
       {
         "name": "Christian McCaffrey",
@@ -5414,14 +5414,14 @@
         "leads": 5278,
         "lead_share": 0.005278,
         "avg_prob": 0.0697771438312959,
-        "market_prob": 0.1275
+        "market_prob": 0.1295
       },
       {
         "name": "Jahmyr Gibbs",
         "leads": 2452,
         "lead_share": 0.002452,
         "avg_prob": 0.05955739407342585,
-        "market_prob": 0.0235
+        "market_prob": 0.024
       },
       {
         "name": "Jared Goff",
@@ -5715,7 +5715,7 @@
     ]
   },
   "buzz": {
-    "updated": "2026-12-31T03:48:36+00:00",
+    "updated": "2026-12-31T03:57:19+00:00",
     "headlines": 96,
     "poll": {
       "title": "Tom Pelissero's survey of 25 team executives",
