@@ -33,7 +33,7 @@ const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /** Where a player finishes if he keeps doing what he has done all year. */
 export function onPace(p: SimPlayer): Line {
-  return { yards: p.yards + p.pace_yards, tds: p.tds + p.pace_tds, buzz: p.buzz ?? 0.5 };
+  return { yards: p.yards + p.pace_yards, tds: p.tds + p.pace_tds, buzz: p.buzz ?? 0 };
 }
 
 export function winnerOf(sim: Simulator, season: Season, id: string): string {
@@ -120,54 +120,58 @@ export interface Path {
   season: Season;
   line: Line;
   chance: number;
-  /** Rivals who have to lose out, and whether they also need two quiet weeks. */
-  rivals: string[];
-  quiet: boolean;
+  /** Rivals whose teams have to lose every remaining game. Never a teammate. */
+  loseOut: string[];
+  /** Rivals who also have to put up about half their usual numbers. */
+  goQuiet: string[];
 }
 
 /** The smallest finish that puts a player first, asking for help only if he needs it. */
 export function pathToFirst(sim: Simulator, name: string, mode: Mode = "aware"): Path {
   const player = sim.players.find((p) => p.name === name)!;
   const start = odds(sim, UNTOUCHED, mode);
-  const pace = onPace(player);
-  if (rankOf(start, name) === 1) {
-    return { level: "ahead", season: UNTOUCHED, line: pace, chance: start[name], rivals: [], quiet: false };
-  }
-  const ahead = sim.players
-    .filter((p) => p.name !== name && start[p.name] > start[name])
-    .sort((a, b) => start[b.name] - start[a.name]);
-  const leaders = ahead.slice(0, 2);
-  const help = [
-    { rivals: [] as SimPlayer[], quiet: false },
-    { rivals: leaders.slice(0, 1), quiet: false },
-    { rivals: leaders, quiet: false },
-    { rivals: leaders, quiet: true },
-  ];
+  const stay = { season: UNTOUCHED, line: onPace(player), chance: start[name], loseOut: [], goQuiet: [] };
+  if (rankOf(start, name) === 1) return { level: "ahead", ...stay };
 
-  const attempt = (rivals: SimPlayer[], quiet: boolean, yardCap: number, tdCap: number) => {
+  const leaders = sim.players
+    .filter((p) => p.name !== name && start[p.name] > start[name])
+    .sort((a, b) => start[b.name] - start[a.name])
+    .slice(0, 2);
+  const ownGames = gamesFor(sim, player.team);
+  // His team wins out, so a teammate wins out too. All a teammate can do is go quiet.
+  const canLoseOut = (r: SimPlayer) =>
+    r.team !== player.team && gamesFor(sim, r.team).length > 0;
+  const mates = leaders.filter((r) => r.team === player.team);
+  const others = leaders.filter(canLoseOut);
+  const help: { lose: SimPlayer[]; quiet: SimPlayer[] }[] = [
+    { lose: [], quiet: [] },
+    { lose: [], quiet: mates },
+    ...others.map((_, i) => ({ lose: others.slice(0, i + 1), quiet: mates })),
+    { lose: others, quiet: leaders },
+  ].filter((h, i, all) => i === 0 || JSON.stringify(h) !== JSON.stringify(all[i - 1]));
+
+  const attempt = (lose: SimPlayer[], quiet: SimPlayer[], yardCap: number, tdCap: number) => {
     const picks: Record<string, string> = {};
-    for (const rival of rivals) {
+    for (const rival of lose) {
       for (const g of gamesFor(sim, rival.team)) picks[g.id] = g.home === rival.team ? g.away : g.home;
     }
-    // His own wins come last, so they stand when he plays a rival.
-    for (const g of gamesFor(sim, player.team)) picks[g.id] = player.team;
-    const lines: Record<string, Line> = {};
-    if (quiet) {
-      for (const r of rivals) {
-        lines[r.name] = {
-          ...onPace(r), yards: r.yards + Math.round(r.pace_yards / 2), tds: r.tds + Math.floor(r.pace_tds / 2),
-        };
-      }
+    for (const g of ownGames) picks[g.id] = player.team;
+    // Two rivals can meet each other, and somebody has to win that one.
+    const plan: Season = { picks, lines: {} };
+    if (lose.some((r) => gamesFor(sim, r.team).some((g) => winnerOf(sim, plan, g.id) === r.team))) return null;
+    for (const r of quiet) {
+      plan.lines[r.name] = {
+        ...onPace(r), yards: r.yards + Math.round(r.pace_yards / 2), tds: r.tds + Math.floor(r.pace_tds / 2),
+      };
     }
-    for (let pace = 1; ; pace += 0.05) {
-      const yards = Math.round(player.pace_yards * pace);
-      const tds = Math.round(player.pace_tds * pace);
+    for (let effort = 1; ; effort += 0.05) {
+      const yards = Math.round(player.pace_yards * effort);
+      const tds = Math.round(player.pace_tds * effort);
       if (yards > yardCap && tds > tdCap) return null;
       const line = {
-        yards: player.yards + Math.min(yards, yardCap), tds: player.tds + Math.min(tds, tdCap),
-        buzz: player.buzz ?? 0.5,
+        yards: player.yards + Math.min(yards, yardCap), tds: player.tds + Math.min(tds, tdCap), buzz: player.buzz ?? 0,
       };
-      const season = { picks, lines: { ...lines, [name]: line } };
+      const season = { picks, lines: { ...plan.lines, [name]: line } };
       const result = odds(sim, season, mode);
       if (rankOf(result, name) === 1) return { season, line, chance: result[name] };
       if (player.pace_yards === 0 && player.pace_tds === 0) return null;
@@ -180,10 +184,12 @@ export function pathToFirst(sim: Simulator, name: string, mode: Mode = "aware"):
     { level: "miracle" as const, yards: player.max_yards, tds: player.max_tds },
   ];
   for (const cap of caps) {
-    for (const { rivals, quiet } of help) {
-      const found = attempt(rivals, quiet, cap.yards, cap.tds);
-      if (found) return { level: cap.level, ...found, rivals: rivals.map((r) => r.name), quiet };
+    for (const { lose, quiet } of help) {
+      const found = attempt(lose, quiet, cap.yards, cap.tds);
+      if (found) {
+        return { level: cap.level, ...found, loseOut: lose.map((r) => r.name), goQuiet: quiet.map((r) => r.name) };
+      }
     }
   }
-  return { level: "none", season: UNTOUCHED, line: pace, chance: start[name], rivals: [], quiet: false };
+  return { level: "none", ...stay };
 }

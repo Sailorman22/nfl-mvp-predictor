@@ -6,7 +6,6 @@ import type { Dashboard } from "../src/types.ts";
 
 const data: Dashboard = JSON.parse(readFileSync(new URL("../public/data/dashboard_data.json", import.meta.url), "utf8"));
 const sim = data.simulator;
-const JSN = "Jaxon Smith-Njigba";
 const total = (all: Record<string, number>) => Object.values(all).reduce((a, b) => a + b, 0);
 
 test("an untouched season shows the model's published chances", () => {
@@ -29,7 +28,7 @@ test("better numbers help, and chances always add to 100%", () => {
   for (const p of sim.players) {
     const pace = onPace(p);
     const base = odds(sim, UNTOUCHED, "aware");
-    for (const better of [{ yards: pace.yards + 100 }, { tds: pace.tds + 2 }, { buzz: Math.min(1, pace.buzz + 0.2) }]) {
+    for (const better of [{ yards: pace.yards + 100 }, { tds: pace.tds + 2 }, { buzz: pace.buzz + 0.2 }]) {
       const all = odds(sim, { lines: { [p.name]: { ...pace, ...better } }, picks: {} }, "aware");
       assert.ok(all[p.name] > base[p.name], `${p.name} ${JSON.stringify(better)}`);
       assert.ok(Math.abs(total(all) - 1) < 1e-9);
@@ -37,10 +36,10 @@ test("better numbers help, and chances always add to 100%", () => {
   }
 });
 
-test("Seattle never gets the No. 1 seed, whatever anyone picks", () => {
-  for (let row = 0; row < sim.seeds.length; row++) {
-    const picks = Object.fromEntries(sim.games.map((g, i) => [g.id, (row >> i) & 1 ? g.home : g.away]));
-    assert.notEqual(standing(sim, { lines: {}, picks }, "SEA").seed, 1);
+test("no two teams in a conference ever share a playoff seed", () => {
+  // A repeated digit can only be one team from each conference, so three alike is impossible.
+  for (const row of sim.seeds) {
+    for (const seed of "1234567") assert.ok(row.split(seed).length - 1 <= 2, row);
   }
 });
 
@@ -64,6 +63,27 @@ test("every path really does put the player first, within the rules", () => {
       assert.ok(gamesFor(sim, p.team).every((g) => winnerOf(sim, path.season, g.id) === p.team));
     }
   }
-  assert.equal(pathToFirst(sim, data.final_call.winner).level, "ahead");
-  assert.notEqual(pathToFirst(sim, JSN).level, "none");
+  assert.equal(pathToFirst(sim, data.candidates[0].name).level, "ahead");
+});
+
+test("a teammate is never asked to lose games the player has to win", () => {
+  const team = new Map(sim.players.map((p) => [p.name, p.team]));
+  for (const p of sim.players) {
+    const path = pathToFirst(sim, p.name);
+    for (const rival of path.loseOut) {
+      assert.notEqual(team.get(rival), p.team, `${p.name} and ${rival} are teammates`);
+      const games = gamesFor(sim, team.get(rival)!);
+      assert.ok(games.every((g) => winnerOf(sim, path.season, g.id) !== team.get(rival)), rival);
+    }
+  }
+});
+
+test("the simulator still works once every game has been played", () => {
+  const over = {
+    ...sim, games: [], seeds: [sim.seeds[0]],
+    players: sim.players.map((p) => ({ ...p, games_left: 0, pace_yards: 0, pace_tds: 0, max_yards: 0, max_tds: 0 })),
+  };
+  const all = odds(over, UNTOUCHED, "aware");
+  assert.ok(Math.abs(total(all) - 1) < 1e-9);
+  for (const p of over.players) assert.ok(["ahead", "none"].includes(pathToFirst(over, p.name).level));
 });
