@@ -70,28 +70,25 @@ export function Card({ c, place, motion }: { c: Candidate; place: number; motion
       el.animate([{ transform: `rotateY(${start}deg)` }, { transform: `rotateY(${start + 180}deg)` }], { duration: 380, easing: "ease-in-out" });
       return;
     }
-    const pose = (turn: number, up: number, out: number, roll: number, size: number) =>
-      `translate3d(0,${up}px,${out}px) rotateZ(${roll}deg) rotateY(${start + turn}deg) scale(${size})`;
     el.animate(
       [
-        { transform: pose(0, 0, 0, 0, 1), easing: "cubic-bezier(.3,0,.7,.4)" },
-        { transform: pose(-24, 10, 0, 2, 0.95), offset: 0.14, easing: "cubic-bezier(.2,.5,.4,1)" },
-        { transform: pose(330, -46, 170, -7, 1.06), offset: 0.62, easing: "cubic-bezier(.3,0,.3,1)" },
-        { transform: pose(562, 0, 24, 2, 1.02), offset: 0.84, easing: "ease-in-out" },
-        { transform: pose(540, 0, 0, 0, 1) },
+        { transform: `translate3d(0,0,0) rotateY(${start}deg)`, easing: "cubic-bezier(.4,0,.6,1)" },
+        { transform: `translate3d(0,-14px,70px) rotateZ(-2deg) rotateY(${start + 104}deg)`, offset: 0.42, easing: "cubic-bezier(.2,.6,.4,1)" },
+        { transform: `translate3d(0,0,0) rotateY(${start + 189}deg)`, offset: 0.8, easing: "ease-in-out" },
+        { transform: `translate3d(0,0,0) rotateY(${start + 180}deg)` },
       ],
-      { duration: 1150 },
+      { duration: 520 },
     );
     [...sparks.current!.children].forEach((spark, i, all) => {
       const angle = (i / all.length) * Math.PI * 2 + 0.3;
-      const reach = 210 + (i % 4) * 46;
+      const reach = 200 + (i % 3) * 34;
       spark.animate(
         [
           { transform: "translate(0,0) scale(0)", opacity: 1 },
           { transform: `translate(${Math.cos(angle) * reach * 0.75}px,${Math.sin(angle) * reach}px) scale(1) rotate(${angle}rad)`, opacity: 1, offset: 0.5 },
           { transform: `translate(${Math.cos(angle) * reach * 0.95}px,${Math.sin(angle) * reach * 1.2 + 50}px) scale(0) rotate(${angle * 2}rad)`, opacity: 0 },
         ],
-        { duration: 1050, delay: 330 + (i % 3) * 40, easing: "cubic-bezier(.1,.7,.3,1)" },
+        { duration: 480, delay: 130, easing: "cubic-bezier(.1,.7,.3,1)" },
       );
     });
   }
@@ -105,7 +102,7 @@ export function Card({ c, place, motion }: { c: Candidate; place: number; motion
   return (
     <div className={`card-slot ${near ? "is-near" : ""}`} style={{ "--c1": primary, "--c2": secondary, "--ink": teamInk(c.team) } as CSSProperties}>
       <div className="sparks" ref={sparks} aria-hidden>
-        {Array.from({ length: 18 }, (_, i) => <i key={i} />)}
+        {Array.from({ length: 10 }, (_, i) => <i key={i} />)}
       </div>
       <div className="card-tilt" ref={tilt}>
         <div className="card-spin" ref={spin} style={{ transform: `rotateY(${flipped ? 180 : 0}deg)` }}>
