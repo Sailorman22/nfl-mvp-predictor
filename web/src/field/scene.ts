@@ -26,16 +26,16 @@ const WIDE: Record<Shot, View> = {
   hero: { at: [62, 4.6, -2], look: [24, 6.2, 5.5] },
   side: { at: [29, 31, 60], look: [27, 10, 0] },
   sim: { at: [14, 33, 60], look: [8, 9.5, 0] },
-  call: { at: [82, 6.5, 9], look: [105, 7.2, -5.5] },
+  call: { at: [82, 6.5, 6], look: [105, 6.6, -11.5] },
 };
 const TALL: Record<Shot, View> = {
   hero: { at: [86, 11, -2], look: [30, 17, -2] },
-  side: { at: [20, 36, 74], look: [20, 12, 0] },
+  side: { at: [20, 36, 74], look: [20, 18, 0] },
   sim: { at: [20, 42, 70], look: [20, -9, 0] },
-  call: { at: [72, 9, 0], look: [105, 14, 0] },
+  call: { at: [66, 9, -4.5], look: [105, 23, -4.5] },
 };
 // Each lane keeps its player clear of the others in both the head-on and sideline views.
-const LANES = [-8.5, 5, -1.8, 13.5, 21.5, -22, -15.5, 9.5];
+const LANES = [-6.2, 5, -1.8, 13.5, 21.5, -22, -15.5, 9.5];
 const FONT = '"Saira Extra Condensed", Impact, sans-serif';
 const FLAG = "#ffd21f";
 const NIGHT = "#060907";
@@ -58,7 +58,7 @@ function paintField(detail: number) {
   const [c, g] = canvas(120 * k, Math.round(53.3 * k));
   const h = c.height;
   for (let i = 0; i < 24; i++) {
-    g.fillStyle = i % 2 ? "#2a7a3c" : "#236d36";
+    g.fillStyle = i % 2 ? "#256a36" : "#1f5f30";
     g.fillRect(i * 5 * k, 0, 5 * k + 1, h);
   }
   g.fillStyle = "#154e28";
@@ -89,8 +89,8 @@ function paintField(detail: number) {
   g.globalCompositeOperation = "multiply";
   const falloff = g.createRadialGradient(c.width * 0.45, h * 0.5, h * 0.2, c.width * 0.45, h * 0.5, c.width * 0.62);
   falloff.addColorStop(0, "#ffffff");
-  falloff.addColorStop(0.55, "#a9b8b0");
-  falloff.addColorStop(1, "#55645d");
+  falloff.addColorStop(0.5, "#a3b5ab");
+  falloff.addColorStop(1, "#46564e");
   g.fillStyle = falloff;
   g.fillRect(0, 0, c.width, h);
   return texture(c);
@@ -176,7 +176,9 @@ export async function createField(
     for (const x of [-34, 8, 50, 92, 134]) for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) bulbs.push(x + i * 2.6 - 4, 44 + j * 2.6, side * 74);
   }
   for (const x of [-72, 172]) for (const z of [-24, 0, 24]) for (let i = 0; i < 4; i++) bulbs.push(x, 42 + (i % 2) * 2.6, z + i * 2 - 3);
-  scene.add(points(bulbs, new THREE.PointsMaterial({ map: glow, size: 12, color: "#e9f3ff", ...GLOW })));
+  const floodlights = points(bulbs, new THREE.PointsMaterial({ map: glow, size: 12, color: "#e9f3ff", ...GLOW }));
+  floodlights.renderOrder = -2;
+  scene.add(floodlights);
 
   const seats: number[] = [];
   const shades: number[] = [];
@@ -199,10 +201,13 @@ export async function createField(
     map: glowTexture("#fff", "rgba(255,255,255,.8)"), size: 1.2, vertexColors: true, transparent: true,
     opacity: 0.65, depthWrite: false, fog: false,
   }));
+  crowd.renderOrder = -2;
   crowd.geometry.setAttribute("color", new THREE.Float32BufferAttribute(shades, 3));
   scene.add(crowd);
   const flash = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 } }, vertexShader: FLASH_VERTEX, fragmentShader: FLASH_FRAGMENT, ...GLOW });
-  scene.add(points(cameras, flash));
+  const flashes = points(cameras, flash);
+  flashes.renderOrder = -1;
+  scene.add(flashes);
 
   // The trophy waits in the end zone.
   const trophy = new THREE.Group();
@@ -242,6 +247,7 @@ export async function createField(
     }));
     const face = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, opacity: 0, depthWrite: false, fog: false }));
     face.center.set(0.5, 0);
+    face.renderOrder = 1;
     scene.add(lane, beam, face);
     loader.load(headshot(p.headshot_url, 512), (image) => {
       const [c, g] = canvas(512, Math.round((512 * image.height) / image.width));
@@ -365,8 +371,9 @@ export async function createField(
     let lead = 0;
     for (const actor of actors) {
       const gap = actor.goal - actor.x;
-      if (Math.abs(gap) > 0.01) busy = true;
-      actor.x += gap * (moving ? 1 - Math.exp(-dt * 3) : 1);
+      if (gap) busy = true;
+      // Land exactly, so the label always matches the number in the text.
+      actor.x = Math.abs(gap) < 0.05 ? actor.goal : actor.x + gap * (moving ? 1 - Math.exp(-dt * 3) : 1);
       lead = Math.max(lead, actor.x);
     }
 
@@ -419,6 +426,10 @@ export async function createField(
 
   addEventListener("resize", resize);
   resize();
+  // Compile everything up front so nothing hitches when it first scrolls into view.
+  confetti.visible = true;
+  renderer.compile(scene, camera);
+  confetti.visible = false;
   frame = requestAnimationFrame(tick);
 
   return {
