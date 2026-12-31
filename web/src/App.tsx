@@ -163,7 +163,7 @@ function Page({ data }: { data: Dashboard }) {
         <section id="cards" className="solid">
           <div className="wrap">
             <h2>Meet the <span className="hot">top dogs</span></h2>
-            <p className="sub">Give a card a wiggle, then tap it. The back shows whose season he's replaying.</p>
+            <p className="sub"><span className="for-mouse">Give a card a wiggle, then click it.</span><span className="for-touch">Swipe through, then tap a card.</span> The back shows whose season he's replaying.</p>
             <div className="cards">{data.candidates.slice(0, 3).map((c, i) => <Card key={c.name} c={c} place={i + 1} motion={motion.on} />)}</div>
             <h3 className="pack-title">Still in the chase</h3>
             <ol className="pack" start={4}>
