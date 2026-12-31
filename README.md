@@ -1,19 +1,43 @@
-# 2026 NFL MVP Predictor — Can JSN Win MVP?
+# NFL MVP Predictor
 
-An open-source NFL MVP prediction model and interactive dashboard for the **2026 NFL regular season** (entering Week 17, with Weeks 17 and 18 remaining). Built around the central question: **can Seattle Seahawks WR Jaxon Smith-Njigba (JSN) realistically become the first wide receiver in NFL history to win AP MVP?**
+Who's winning the 2026 NFL MVP? A machine learning model trained on every AP MVP vote since 1999, and a site that puts the race on a football field where every 1% chance is one yard.
 
-## Features
-- **Ranked Top-N 2026 MVP Candidates** with predicted MVP probability, model score, efficiency metrics (EPA/play, CPOE), team record/seed, market odds, and media narrative score.
-- **Historical Comps** — nearest-neighbor past MVP seasons (1999–2025) on standardized production and team-success features (e.g., *"looks like Patrick Mahomes 2018"*).
-- **JSN "Path to Favorite" Counterfactual Engine** — simulates Weeks 17–18 stat lines (yards, TDs, Seahawks wins/seed, 2,000-yard milestone, narrative surge) through the trained model, explicitly showing positional bias (**0 WRs have ever won AP MVP**) with both **position-aware** and **position-blind** model runs.
-- **Leave-One-Season-Out (LOSO) Backtest** across 27 historical seasons (1999–2025), reporting Top-1 and Top-3 accuracy.
-- **Post-Game Update Script** (`scripts/update.py`) to re-pull `nflreadpy` stats, odds, and narrative scores and regenerate dashboard JSON after each game day.
+It started with one question: can Seahawks receiver Jaxon Smith-Njigba become the first wide receiver ever to win it?
+
+## What it does
+- **Ranks the race** from stats, team record and playoff seed. Betting odds are never used in a prediction.
+- **Shows the position bias.** Two models, one that knows who plays quarterback and one that doesn't.
+- **Finds similar seasons** among 2,471 since 1999, matched by position, with MVP and OPOY winners labelled.
+- **Lets you finish the season.** Change stats for several players and pick the remaining games. Playoff seeds follow the NFL's tie-break rules, so impossible finishes never appear.
+- **Makes a final call** from 1,000,000 simulated finishes.
+- **Checks itself.** Each past season is predicted by a model that never saw it. It picks the real MVP first in 21 of 27 seasons and has him in its top three in 25.
 
 ## Data Sources & Provenance
 - **nflverse via `nflreadpy` (LIVE):** Regular-season player stats (1999–2026 through Week 16), schedules, EPA, CPOE, and team records.
 - **Historical AP NFL MVP Labels (1999–2025):** Verified from Wikipedia's AP NFL Most Valuable Player table (`data/raw/historical_mvp_winners.csv`). *Note:* Direct automated requests to Pro-Football-Reference returned HTTP 403/Cloudflare timeouts from this environment, so verified Wikipedia AP MVP winner & vote-share records are used for 1999–2025.
-- **Sportsbook & Prediction Market Odds (LIVE snapshot Dec 30, 2026):** Pulled from CypherOdds (Polymarket, Kalshi, FanDuel NJ, BetRivers NJ) and BettorEdge (`data/raw/odds_2026_w17.json`).
-- **Media Narrative Scores:** Scored per candidate per week from collected Week 17 NFL MVP articles and chatter (`data/raw/headlines_2026_w17.json`) via `src/narrative.py`.
+- **MVP votes (1999-2025):** every player who received votes, in `data/raw/historical_mvp_votes.csv`. The numbers originate from Pro-Football-Reference and were collected by [jjrawci/NFL-mvp-model](https://github.com/jjrawci/NFL-mvp-model). They match the winners on Wikipedia and two other vote lists.
+- **Media buzz (daily):** the share of the past week's MVP headlines that name each player. One Google News search for "NFL MVP" covers everybody, and wording makes no difference (`src/buzz.py`).
+- **Prediction market (daily):** Polymarket prices, shown for comparison only.
+- **Quotes and executive poll:** picked by hand in `data/raw/takes.json`, each linked to its source.
+
+## The model
+`src/model.py` fits a multinomial choice model: each season, voters split their votes among that season's candidates. It learns from full vote counts instead of only the winners, so a close second teaches it more than last place.
+
+It uses eight inputs: playing quarterback, playing receiver, team wins compared with other candidates, yards, touchdowns, turnovers, points added per play and accuracy above expected. Production is measured against players at the same position that season. Good stats can only help and turnovers can only hurt. Voters change, so recent seasons count more: a season's weight halves every eight years.
+
+| Held-out seasons, 1999-2025 | First version | Now |
+|---|---|---|
+| Real MVP picked first | 15 of 27 | 21 of 27 |
+| Real MVP in the top three | 24 of 27 | 25 of 27 |
+
+The harder test predicts each season from earlier seasons only, the way 2026 has to be predicted. Since 2007 it gets 14 of 19 right on the first pick.
+
+The model was locked on December 30, 2026, before Week 17. A last idea, a penalty for teams winning under 70% of their games, was tested first and left out because it did not improve the forecast test.
+
+Many setups were compared on the same 27 seasons, so expect new seasons to be a little harder than this table suggests.
+
+## Daily updates
+`.github/workflows/daily.yml` refreshes stats, headlines, prices and the forecast every morning during the season, checks the result, and commits it. GitHub only runs it from the `main` branch.
 
 ## Quick Start
 ```bash

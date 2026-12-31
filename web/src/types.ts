@@ -1,208 +1,131 @@
-// Types for /data/dashboard_data.json — see docs/SCHEMA.md.
-// Optional fields are extensions the dashboard uses when present and falls back on otherwise.
+// The data published by scripts/update.py. See docs/SCHEMA.md.
 
-export type SourceStatus = "live" | "live_fallback" | "live_snapshot" | string;
+export type Mode = "aware" | "blind";
 
-export interface DataSource {
-  name: string;
-  status: SourceStatus;
-  pulled_at: string;
-  note: string;
-}
-
-export interface Meta {
-  season: number;
-  completed_week: number;
-  remaining_weeks: number[];
-  generated_at_utc: string;
-  model_name: string;
-  training_seasons: string;
-  data_sources: DataSource[];
-  is_example_data?: boolean;
-  example_data_note?: string;
-}
-
-export interface Stats {
-  passing_yards: number;
-  passing_tds: number;
-  interceptions: number;
-  rushing_yards: number;
-  rushing_tds: number;
-  receiving_yards: number;
-  receiving_tds: number;
-  receptions: number;
-  scrimmage_yards: number;
-  total_tds: number;
-  total_epa: number;
-  epa_per_play: number;
-  cpoe: number | null;
-}
-
-export interface HistoricalComp {
+export interface Comp {
   season: number;
   player: string;
-  position: string;
   team: string;
+  team_record: string;
+  yards: number;
+  tds: number;
+  awards: string[];
   similarity: number;
-  label: string;
-  won_mvp: boolean;
-  vote_share: number | null;
 }
 
 export interface Candidate {
   rank: number;
-  player_id: string;
   name: string;
   position: string;
   team: string;
-  headshot_url?: string;
-  games: number;
+  headshot_url: string;
   team_record: string;
-  team_win_pct: number;
-  playoff_seed: number | null;
   mvp_prob: number;
   mvp_prob_position_blind: number;
-  model_score: number;
   market_implied_prob: number | null;
-  market_odds_american: string | null;
-  narrative_score: number | null;
-  narrative_summary?: string;
-  stats: Stats;
-  historical_comps: HistoricalComp[];
-  remaining_schedule: string[];
+  buzz: number;
+  headlines: number;
+  stats: { total_tds: number; passing_yards: number; rushing_yards: number; receiving_yards: number };
+  historical_comps: Comp[];
 }
 
-export interface Scenario {
-  id: string;
-  name: string;
-  description: string;
-  added_yards: number;
-  added_tds: number;
-  added_wins: number;
-  projected_seed: number;
-  narrative_bump: number;
-  purdy_stumble: boolean;
-  projected_yards: number;
-  projected_tds: number;
-  prob_position_aware: number;
-  prob_position_blind: number;
-  projected_rank_aware: number;
-  projected_rank_blind: number;
-}
-
-export interface FeatureWeight {
-  feature: string;
-  label: string;
-  coefficient: number;
-}
-
-export interface OtherCandidateLogit {
-  name?: string;
-  logit: number;
-  narrative_score?: number;
-  market_prob?: number;
-  mvp_prob?: number;
-}
-
-export interface SliderConfig {
-  pace_yards: number;
-  pace_tds: number;
-  current_wins: number;
-  current_losses: number;
-  games_played: number;
-  games_remaining: number;
-  base_receiving_yards: number;
-  base_receiving_tds: number;
-  sensitivities: {
-    total_epa_z_per_yard: number;
-    total_epa_z_per_td: number;
-    epa_per_play_z_per_yard: number;
-    total_tds_z_per_td: number;
-    volume_z_per_yard: number;
-  };
-  seed_projection: Record<string, number>;
-  milestone_narrative_bonus: Record<string, number>;
-  purdy_stumble: { target: string; logit_delta: number };
-}
-
-export interface InteractiveModel {
-  intercept: number;
+export interface ModelParams {
   feature_names: string[];
   coefficients: number[];
   feature_means: number[];
   feature_stds: number[];
-  jsn_base_features: Record<string, number>;
-  other_candidates_logits_aware: Array<number | OtherCandidateLogit>;
-  other_candidates_logits_blind: Array<number | OtherCandidateLogit>;
-  narrative_weight: number;
-  market_weight: number;
-  jsn_narrative_score?: number;
-  jsn_market_prob?: number;
-  slider_config?: Partial<SliderConfig>;
 }
 
-export interface PositionBias {
-  historical_wr_mvps: number;
-  historical_total_mvps_since_1957: number;
-  historical_qb_mvps_1999_2025: number;
-  historical_rb_mvps_1999_2025: number;
-  qb_coefficient: number;
-  wr_penalty_odds_ratio: number;
-  explanation: string;
+export interface Game {
+  id: string;
+  week: number;
+  home: string;
+  away: string;
+  home_win_prob: number;
 }
 
-export interface JsnPath {
-  player_name: string;
-  team: string;
+export interface SimPlayer {
+  name: string;
   position: string;
-  current_rank: number;
-  current_prob: number;
-  current_prob_position_blind: number;
-  current_stats: {
-    receptions: number;
-    receiving_yards: number;
-    receiving_tds: number;
-    receiving_epa: number;
-    team_wins: number;
-    team_losses: number;
-    playoff_seed: number;
-  };
-  milestones: { yards_to_megatron_1964: number; yards_to_2000: number };
-  position_bias: PositionBias;
-  feature_weights: FeatureWeight[];
-  scenarios: Scenario[];
-  interactive_model: InteractiveModel;
+  team: string;
+  headshot_url: string;
+  yards_label: string;
+  yards: number;
+  tds: number;
+  games_left: number;
+  pace_yards: number;
+  pace_tds: number;
+  max_yards: number;
+  max_tds: number;
+  turnovers: number;
+  pace_turnovers: number;
+  max_turnovers: number;
+  best_yards: number;
+  best_tds: number;
+  buzz: number;
+  base: Record<string, number>;
+  per_yard: Record<string, number>;
+  per_td: Record<string, number>;
+  per_turnover: Record<string, number>;
 }
 
-export interface BacktestSeason {
+export interface Simulator {
+  games: Game[];
+  teams: { team: string; wins: number; losses: number; ties: number }[];
+  seeds: string[];
+  win_pct: { mean: number; std: number };
+  buzz_weight: number;
+  aware: ModelParams;
+  blind: ModelParams;
+  players: SimPlayer[];
+  field: { name: string; aware: number; blind: number; prob_aware: number; prob_blind: number; buzz: number }[];
+}
+
+export interface BuzzItem {
+  kind: string;
+  player: string;
+  quote: boolean;
+  text: string;
+  by: string;
+  date: string;
+  url: string;
+}
+
+export interface SeasonResult {
   season: number;
   actual_mvp: string;
-  actual_pos: string;
   predicted_mvp: string;
   actual_predicted_rank: number;
-  actual_predicted_prob: number;
   hit_top1: boolean;
   hit_top3: boolean;
 }
 
-export interface Backtest {
-  method: string;
-  seasons_tested: number;
-  season_range: string;
-  top1_correct: number;
-  top1_accuracy: number;
-  top3_correct: number;
-  top3_accuracy: number;
-  mean_winner_rank: number;
-  mean_winner_prob: number;
-  seasons: BacktestSeason[];
-}
-
-export interface DashboardData {
-  meta: Meta;
+export interface Dashboard {
+  meta: {
+    season: number;
+    completed_week: number;
+    remaining_weeks: number[];
+    generated_at_utc: string;
+    data_sources: { name: string; pulled_at: string; note: string }[];
+  };
   candidates: Candidate[];
-  jsn_path: JsnPath;
-  backtest: Backtest;
+  position_bias: { qb_mvps_since_1999: number; rb_mvps_since_1999: number; receiver_vs_qb_odds: number; rb_vs_qb_odds: number };
+  feature_weights: { feature: string; label: string; coefficient: number }[];
+  simulator: Simulator;
+  final_call: {
+    winner: string;
+    simulations: number;
+    candidates: { name: string; leads: number; lead_share: number; avg_prob: number; market_prob: number | null }[];
+    /** Real finishes to play back. `finish` is the simulation's own number. */
+    samples: { finish: number; winner: string; chances: Record<string, number> }[];
+  };
+  buzz: {
+    updated: string;
+    headlines: number;
+    poll: { title: string; url: string; votes: Record<string, number> };
+    items: BuzzItem[];
+  };
+  backtest: { seasons_tested: number; top1_correct: number; top3_correct: number; seasons: SeasonResult[];
+    forecast: { first_season: number; seasons_tested: number; top1_correct: number; top3_correct: number };
+  };
 }
-
-export type ModelMode = "aware" | "blind";

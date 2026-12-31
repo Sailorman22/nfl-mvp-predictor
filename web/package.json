@@ -1,5 +1,5 @@
 {
-  "name": "nfl-mvp-predictor-dashboard",
+  "name": "nfl-mvp-predictor-web",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,16 +7,20 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "preview": "vite preview",
-    "example-data": "../.venv/bin/python scripts/make_example_data.py"
+    "test": "node --test tests/*.test.ts",
+    "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "@fontsource/saira-extra-condensed": "^6.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.6"

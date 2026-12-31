@@ -149,39 +149,64 @@ def _conference_seeds(records, games, divisions, season):
             records[team]["playoff_seed"] = seed
 
 
+def season_records(results, season: int) -> dict[str, dict]:
+    """Build one season's standings and seeds from (home, away, home margin) results."""
+    alignment = _OLD_DIVISIONS if season < 2002 else _DIVISIONS
+    divisions = {team: div for div, teams in alignment.items() for team in teams.split()}
+    games = defaultdict(list)
+    for home, away, margin in results:
+        games[home].append((away, margin))
+        games[away].append((home, -margin))
+
+    records = {}
+    for team, played in games.items():
+        margins = [m for _, m in played]
+        wins = sum(m > 0 for m in margins)
+        ties = margins.count(0)
+        losses = len(margins) - wins - ties
+        records[team] = {
+            "season": season, "team": team, "conference": divisions[team][:3],
+            "team_wins": wins, "team_losses": losses, "team_ties": ties,
+            "team_record": f"{wins}-{losses}" + (f"-{ties}" if ties else ""),
+            "team_win_pct": _win_pct(margins), "point_diff": sum(margins),
+            "playoff_seed": 8,
+        }
+    _conference_seeds(records, games, divisions, season)
+    return records
+
+
+def season_results(schedule: pd.DataFrame) -> list[tuple[str, str, int]]:
+    """List completed games as (home, away, home margin) with current franchise codes."""
+    done = schedule.dropna(subset=["home_score", "away_score"])
+    return [
+        (FRANCHISES.get(g.home_team, g.home_team), FRANCHISES.get(g.away_team, g.away_team),
+         int(g.home_score - g.away_score))
+        for g in done.itertuples(index=False)
+    ]
+
+
 def compute_team_records(schedules_df: pd.DataFrame) -> pd.DataFrame:
     """Count ties as half a win. Seed 8 denotes any non-playoff team."""
-    completed = schedules_df.loc[
+    regular = schedules_df.loc[
         schedules_df.game_type.eq("REG") & schedules_df.season.isin(SEASONS)
-    ].dropna(subset=["home_score", "away_score"])
+    ]
     rows = []
-    for season, schedule in completed.groupby("season"):
-        alignment = _OLD_DIVISIONS if season < 2002 else _DIVISIONS
-        divisions = {team: div for div, teams in alignment.items() for team in teams.split()}
-        games = defaultdict(list)
-        for game in schedule.itertuples(index=False):
-            home = FRANCHISES.get(game.home_team, game.home_team)
-            away = FRANCHISES.get(game.away_team, game.away_team)
-            margin = int(game.home_score - game.away_score)
-            games[home].append((away, margin))
-            games[away].append((home, -margin))
-
-        records = {}
-        for team, results in games.items():
-            margins = [m for _, m in results]
-            wins = sum(m > 0 for m in margins)
-            ties = margins.count(0)
-            losses = len(margins) - wins - ties
-            records[team] = {
-                "season": season, "team": team, "conference": divisions[team][:3],
-                "team_wins": wins, "team_losses": losses, "team_ties": ties,
-                "team_record": f"{wins}-{losses}" + (f"-{ties}" if ties else ""),
-                "team_win_pct": _win_pct(margins), "point_diff": sum(margins),
-                "playoff_seed": 8,
-            }
-        _conference_seeds(records, games, divisions, season)
-        rows.extend(records.values())
+    for season, schedule in regular.groupby("season"):
+        rows.extend(season_records(season_results(schedule), season).values())
     return pd.DataFrame(rows)
+
+
+def load_weeks(live: bool = False) -> pd.DataFrame:
+    """Return each player's 2026 regular-season games, for simulating the finish."""
+    path = RAW_DIR / "player_weeks_2026.parquet"
+    if live:
+        try:
+            import nflreadpy as nfl
+
+            return nfl.load_player_stats([2026], summary_level="week").to_pandas()
+        except Exception as exc:
+            warnings.warn(f"Live weekly data unavailable, using the snapshot: {exc}", stacklevel=2)
+    return pd.read_parquet(path)
 
 
 def _label_winners(candidates):
@@ -201,6 +226,11 @@ def _label_winners(candidates):
         raise ValueError("Each historical MVP must match exactly one candidate")
     labeled["won_mvp"] = labeled.vote_share.notna().astype(int)
     labeled["vote_share"] = labeled.vote_share.fillna(0.0)
+    # Everyone who received votes, so the model can learn from close seconds too.
+    votes = pd.read_csv(RAW_DIR / "historical_mvp_votes.csv")
+    votes["_name"] = normalize(votes.player_name)
+    labeled = labeled.merge(votes[keys + ["points"]], on=keys, how="left", validate="many_to_one")
+    labeled["vote_points"] = labeled.pop("points").fillna(0.0)
     return labeled.drop(columns="_name")
 
 
@@ -222,6 +252,7 @@ def build_candidates(players: pd.DataFrame, schedules: pd.DataFrame) -> pd.DataF
         raise ValueError("Missing regular-season team record for an MVP candidate")
 
     df["is_qb"] = df.position.eq("QB").astype(int)
+    df["is_receiver"] = df.position.isin(["WR", "TE"]).astype(int)
     df["playoff_seed_inv"] = (8 - df.playoff_seed) / 7
     df["scrimmage_yards"] = df.rushing_yards + df.receiving_yards
     df["total_yards"] = df.passing_yards + df.scrimmage_yards
@@ -237,10 +268,13 @@ def build_candidates(players: pd.DataFrame, schedules: pd.DataFrame) -> pd.DataF
     # Compare production with positional peers. Non-QBs have no CPOE signal,
     # and only the aware model gets an explicit QB indicator.
     df["peer_group"] = df.position.replace({"WR": "WR/TE", "TE": "WR/TE"})
-    features = ["total_epa", "epa_per_play", "total_tds", "total_yards", "cpoe"]
+    features = ["total_epa", "epa_per_play", "total_tds", "total_yards", "cpoe", "turnovers"]
     groups = df.groupby(["season", "peer_group"])[features]
     z = (df[features] - groups.transform("mean")) / groups.transform("std", ddof=0).replace(0, 1)
-    df[["total_epa_z", "epa_per_play_z", "total_tds_z", "volume_z", "cpoe_z"]] = z
+    df[["total_epa_z", "epa_per_play_z", "total_tds_z", "volume_z", "cpoe_z", "turnovers_z"]] = z
+    # Compare each team's record with the rest of that season's candidates.
+    records = df.groupby("season").team_win_pct
+    df["wins_z"] = (df.team_win_pct - records.transform("mean")) / records.transform("std", ddof=0)
     return df
 
 

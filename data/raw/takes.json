@@ -1,0 +1,79 @@
+{
+  "note": "Hand-picked quotes, word for word, each linked to its source. At most two per player are shown, for 10 days.",
+  "poll": {
+    "title": "Tom Pelissero's survey of 25 team executives",
+    "published": "2026-12-30",
+    "url": "https://bleacherreport.com/articles/25550480-nfl-execs-award-mvp-new-poll-amid-brock-purdy-josh-allen-jsn-gibbs-heated-race",
+    "votes": {
+      "Josh Allen": 9.5,
+      "Brock Purdy": 8.5,
+      "Jaxon Smith-Njigba": 5,
+      "Jahmyr Gibbs": 2
+    }
+  },
+  "takes": [
+    {
+      "kind": "Analysts",
+      "player": "Jaxon Smith-Njigba",
+      "quote": true,
+      "text": "I love JSN and what he's doing this year is ridiculous…but he's not winning MVP",
+      "by": "Chase Daniel, former NFL quarterback",
+      "date": "2026-12-28",
+      "url": "https://www.spokesman.com/stories/2026/dec/28/jaxon-smith-njigbas-mvp-buzz-builds-as-mike-macdon/"
+    },
+    {
+      "kind": "Inside the league",
+      "player": "Jaxon Smith-Njigba",
+      "quote": true,
+      "text": "The guy's having maybe the best season of all time at receiver",
+      "by": "Mike Macdonald, Seahawks head coach",
+      "date": "2026-12-28",
+      "url": "https://www.spokesman.com/stories/2026/dec/28/jaxon-smith-njigbas-mvp-buzz-builds-as-mike-macdon/"
+    },
+    {
+      "kind": "On X",
+      "player": "Brock Purdy",
+      "quote": true,
+      "text": "Anyone who thinks one game knocked Purdy from airtight MVP status doesn't know ball, math, or objectivity (or all 3)",
+      "by": "David Lombardi",
+      "date": "2026-12-29",
+      "url": "https://x.com/LombardiHimself/status/2137651275953057849"
+    },
+    {
+      "kind": "Analysts",
+      "player": "Brock Purdy",
+      "quote": true,
+      "text": "Expect Purdy to edge out Allen, with Smith-Njigba rightfully earning a couple of first-place votes.",
+      "by": "Kristopher Knox, Bleacher Report",
+      "date": "2026-12-29",
+      "url": "https://bleacherreport.com/articles/25549487-nfl-mvp-race-2026-27-predictions-after-updated-odds-entering-week-17"
+    },
+    {
+      "kind": "On X",
+      "player": "Jahmyr Gibbs",
+      "quote": true,
+      "text": "The word 'valuable' is too much of the focus and tilts the award to a QB every year.",
+      "by": "Rob Staton",
+      "date": "2026-12-30",
+      "url": "https://x.com/robstaton/status/2138059502305816590"
+    },
+    {
+      "kind": "On X",
+      "player": "Brock Purdy",
+      "quote": true,
+      "text": "I think Brock Purdy is a lock to win MVP. Not my vote, that's just where all the votes are obviously headed.",
+      "by": "Seaside Joe, Seahawks newsletter",
+      "date": "2026-12-30",
+      "url": "https://x.com/seasidejoenews/status/2138079951559762295"
+    },
+    {
+      "kind": "Analysts",
+      "player": "Josh Allen",
+      "quote": true,
+      "text": "Allen already has his MVP, and Purdy has gone from being the last pick in the 2022 draft to being a superstar.",
+      "by": "Kristopher Knox, Bleacher Report",
+      "date": "2026-12-29",
+      "url": "https://bleacherreport.com/articles/25549487-nfl-mvp-race-2026-27-predictions-after-updated-odds-entering-week-17"
+    }
+  ]
+}

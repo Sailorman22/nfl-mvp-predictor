@@ -1,4 +1,4 @@
-// NFL team colors (primary, secondary) used for avatar fallbacks, rings and podium accents.
+// NFL team colors, plus a version of each that stays readable on a dark page.
 
 export interface TeamColors {
   primary: string;
@@ -62,19 +62,18 @@ function luminance(hex: string): number {
   return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
 }
 
-/** Legible text color on top of a team's primary color. */
-export function inkOn(hex: string): string {
-  return luminance(hex) > 0.35 ? "#0b1420" : "#ffffff";
-}
-
-/** "Jaxon Smith-Njigba" -> "JS", "Odell Beckham Jr." -> "OB". */
-export function initials(name: string): string {
-  const parts = name
-    .replace(/[.,]/g, "")
-    .split(/\s+/)
-    .filter((p) => p && !/^(jr|sr|ii|iii|iv|v)$/i.test(p));
-  if (parts.length === 0) return "?";
-  const first = parts[0][0] ?? "";
-  const last = parts.length > 1 ? parts[parts.length - 1][0] ?? "" : "";
-  return (first + last).toUpperCase();
+/** A bright version of the team's main color that reads clearly on near-black. */
+export function teamInk(team: string): string {
+  const { primary, secondary } = teamColors(team);
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const chroma = (hex: string) => Math.max(...rgb(hex)) - Math.min(...rgb(hex));
+  // Navy and black sides disappear at night, so those teams use their other color.
+  const c = rgb(chroma(primary) >= 100 || chroma(primary) > chroma(secondary) ? primary : secondary);
+  const peak = Math.max(...c);
+  if (chroma(primary) < 30 && chroma(secondary) < 30) return "#d5dbe0";
+  // Stretch to full brightness first to keep the hue, then mix in white as needed.
+  let vivid = c.map((v) => (v * 255) / peak);
+  const hex = () => `#${vivid.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+  while (luminance(hex()) < 0.3) vivid = vivid.map((v) => v + (255 - v) * 0.06);
+  return hex();
 }
