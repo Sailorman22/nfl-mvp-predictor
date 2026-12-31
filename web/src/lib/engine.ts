@@ -198,3 +198,73 @@ export function pathToFirst(sim: Simulator, name: string, mode: Mode = "aware"):
   }
   return { level: "none", ...stay };
 }
+
+export interface Collapse {
+  season: Season;
+  line: Line;
+  chance: number;
+  /** Rivals who lose every remaining game and play terribly. */
+  loseOut: string[];
+  /** Teammates who play just as badly while the team still wins. */
+  teammates: string[];
+}
+
+/** A nightmare finish: well under half the usual yards, no touchdowns and a pile of turnovers. */
+function nightmare(p: SimPlayer): Line {
+  return {
+    yards: p.yards + Math.round(p.pace_yards * 0.4),
+    tds: p.tds,
+    turnovers: p.turnovers + Math.min(p.max_turnovers, p.games_left * (p.position === "QB" ? 2 : 1)),
+    buzz: p.buzz,
+  };
+}
+
+/**
+ * What a player needs if the men ahead of him fall apart. It ruins as few rivals as
+ * possible, from the top down, until his usual numbers are enough. If they never are,
+ * everyone ahead collapses and he makes up the rest himself.
+ */
+export function collapsePath(sim: Simulator, name: string, mode: Mode = "aware"): Collapse | null {
+  const player = sim.players.find((p) => p.name === name)!;
+  const start = odds(sim, UNTOUCHED, mode);
+  const ahead = sim.players
+    .filter((p) => start[p.name] > start[name] && p.games_left > 0)
+    .sort((a, b) => start[b.name] - start[a.name]);
+  if (ahead.length === 0 || player.games_left === 0) return null;
+
+  const attempt = (rivals: SimPlayer[], effort: number): Collapse | null => {
+    const picks: Record<string, string> = {};
+    for (const r of rivals.filter((x) => x.team !== player.team)) {
+      for (const g of gamesFor(sim, r.team)) picks[g.id] = g.home === r.team ? g.away : g.home;
+    }
+    for (const g of gamesFor(sim, player.team)) picks[g.id] = player.team;
+    const cap = (n: number, best: number) => Math.min(Math.round(n * effort), best * player.games_left);
+    const line = {
+      yards: player.yards + cap(player.pace_yards, player.best_yards),
+      tds: player.tds + cap(player.pace_tds, player.best_tds),
+      turnovers: player.turnovers, buzz: player.buzz,
+    };
+    const season: Season = {
+      picks, lines: { ...Object.fromEntries(rivals.map((r) => [r.name, nightmare(r)])), [name]: line },
+    };
+    const result = odds(sim, season, mode);
+    if (rankOf(result, name) !== 1) return null;
+    // When two of them meet, one has to win, so only call it losing out if it is.
+    const lost = (r: SimPlayer) => gamesFor(sim, r.team).every((g) => winnerOf(sim, season, g.id) !== r.team);
+    return {
+      season, line, chance: result[name],
+      loseOut: rivals.filter((r) => r.team !== player.team && lost(r)).map((r) => r.name),
+      teammates: rivals.filter((r) => r.team === player.team).map((r) => r.name),
+    };
+  };
+
+  for (let count = 1; count <= ahead.length; count++) {
+    const found = attempt(ahead.slice(0, count), 1);
+    if (found) return found;
+  }
+  for (let effort = 1.05; effort < 4; effort += 0.05) {
+    const found = attempt(ahead, effort);
+    if (found) return found;
+  }
+  return null;
+}
