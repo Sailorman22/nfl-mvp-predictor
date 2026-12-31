@@ -20,22 +20,33 @@ type Vec = [number, number, number];
 interface View {
   at: Vec;
   look: Vec;
+  /** Player height in yards. */
+  tall: number;
+  /** 0 lines players up for a head-on view, 1 gives each his own row across the field. */
+  rows: number;
+  /** How far down the screen to slide the picture, as a share of its height. */
+  drop?: number;
 }
 
 const WIDE: Record<Shot, View> = {
-  hero: { at: [62, 4.6, -2], look: [24, 6.2, 5.5] },
-  side: { at: [29, 31, 60], look: [27, 10, 0] },
-  sim: { at: [14, 33, 60], look: [8, 9.5, 0] },
-  call: { at: [82, 6.5, 6], look: [105, 6.6, -11.5] },
+  hero: { at: [62, 8, -2], look: [24, 6.9, 5.5], tall: 7.4, rows: 0 },
+  side: { at: [35.5, 53, 59], look: [35.5, 0, 0], tall: 4.8, rows: 1 },
+  sim: { at: [11.5, 79, 63.5], look: [11.5, 0, 2], tall: 5, rows: 1 },
+  call: { at: [121, 6.5, -2], look: [104, 6.2, 3.5], tall: 10, rows: 0 },
 };
 const TALL: Record<Shot, View> = {
-  hero: { at: [86, 11, -2], look: [30, 17, -2] },
-  side: { at: [20, 36, 74], look: [20, 18, 0] },
-  sim: { at: [20, 42, 70], look: [20, -9, 0] },
-  call: { at: [66, 9, -4.5], look: [105, 23, -4.5] },
+  hero: { at: [88, 13, -3], look: [30, 19, -3], tall: 7.4, rows: 0 },
+  side: { at: [25, 76, 77], look: [25, 0, 29], tall: 4.6, rows: 1, drop: 0.46 },
+  sim: { at: [25, 76, 77], look: [25, 0, 29], tall: 4.6, rows: 1 },
+  call: { at: [130, 9, -1.7], look: [104, 15, -1.7], tall: 7.4, rows: 0 },
 };
-// Each lane keeps its player clear of the others in both the head-on and sideline views.
-const LANES = [-6.2, 5, -1.8, 13.5, 21.5, -22, -15.5, 9.5];
+// Head-on positions in rank order. The two front-runners stand in gaps between the others.
+const SPOTS = [-6.2, 0.2, -3.5, 12.2, 18.4, -22.6, -17.7, 7.4];
+// Phones show only the front three head-on, so they can spread out.
+const PHONE_SPOTS = [-9.8, 5, -3];
+const ROW = 6.2;
+/** The winner runs through the goal line and stops here. */
+const END_ZONE = { x: 104, z: -1.7 };
 const FONT = '"Saira Extra Condensed", Impact, sans-serif';
 const FLAG = "#ffd21f";
 const NIGHT = "#060907";
@@ -65,7 +76,7 @@ function paintField(detail: number) {
   g.fillRect(0, 0, 10 * k, h);
   g.fillStyle = "#e0b010";
   g.fillRect(110 * k, 0, 10 * k, h);
-  for (let i = 0; i < 26000; i++) {
+  for (let i = 0; i < 40000; i++) {
     g.fillStyle = Math.random() < 0.5 ? "rgba(0,0,0,.12)" : "rgba(190,255,180,.07)";
     g.fillRect(Math.random() * c.width, Math.random() * h, 1.5, 3);
   }
@@ -90,7 +101,7 @@ function paintField(detail: number) {
   const falloff = g.createRadialGradient(c.width * 0.45, h * 0.5, h * 0.2, c.width * 0.45, h * 0.5, c.width * 0.62);
   falloff.addColorStop(0, "#ffffff");
   falloff.addColorStop(0.5, "#a3b5ab");
-  falloff.addColorStop(1, "#46564e");
+  falloff.addColorStop(1, "#6a7a71");
   g.fillStyle = falloff;
   g.fillRect(0, 0, c.width, h);
   return texture(c);
@@ -105,19 +116,6 @@ function glowTexture(inner: string, outer: string) {
   g.fillStyle = r;
   g.fillRect(0, 0, 64, 64);
   return new THREE.CanvasTexture(c);
-}
-
-function goldTexture() {
-  const [c, g] = canvas(256, 256);
-  g.fillStyle = "#3a2500";
-  g.fillRect(0, 0, 256, 256);
-  const r = g.createRadialGradient(92, 78, 4, 128, 128, 128);
-  for (const [at, color] of [[0, "#fffbe0"], [0.16, "#ffe07a"], [0.45, "#d99a12"], [0.74, "#7a4a00"], [0.88, "#e8b53c"], [1, "#4a2d00"]] as const) {
-    r.addColorStop(at, color);
-  }
-  g.fillStyle = r;
-  g.fillRect(0, 0, 256, 256);
-  return texture(c);
 }
 
 function flat(width: number, height: number, material: THREE.Material) {
@@ -146,8 +144,8 @@ const FLASH_FRAGMENT = `varying float a;
 void main() { gl_FragColor = vec4(vec3(1.), a * smoothstep(.5, 0., length(gl_PointCoord - .5))); }`;
 const BEAM_VERTEX = `varying float h;
 void main() { h = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
-const BEAM_FRAGMENT = `uniform vec3 c; varying float h;
-void main() { gl_FragColor = vec4(c, pow(1. - h, 3.) * .3); }`;
+const BEAM_FRAGMENT = `uniform vec3 c; uniform float o; varying float h;
+void main() { gl_FragColor = vec4(c, pow(1. - h, 3.) * .3 * o); }`;
 
 const GLOW = { blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false } as const;
 
@@ -159,10 +157,10 @@ export async function createField(
   const renderer = new THREE.WebGLRenderer({ canvas: target, antialias: true, powerPreference: "high-performance" });
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(NIGHT);
-  scene.fog = new THREE.FogExp2(NIGHT, 0.0072);
+  scene.fog = new THREE.FogExp2(NIGHT, 0.0045);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 400);
 
-  const turf = paintField(17);
+  const turf = paintField(24);
   turf.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const field = flat(120, 53.3, new THREE.MeshBasicMaterial({ map: turf }));
   field.position.x = 50;
@@ -209,41 +207,24 @@ export async function createField(
   flashes.renderOrder = -1;
   scene.add(flashes);
 
-  // The trophy waits in the end zone.
-  const trophy = new THREE.Group();
-  const gold = new THREE.MeshMatcapMaterial({ matcap: goldTexture(), fog: false });
-  const profile = [[0, 0], [2.3, 0], [2.3, 0.5], [1.7, 0.9], [0.75, 2.2], [0.5, 4.2], [0.7, 5.6], [0, 5.7]];
-  trophy.add(new THREE.Mesh(new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), 40), gold));
-  const ball = new THREE.Mesh(
-    new THREE.LatheGeometry(
-      Array.from({ length: 25 }, (_, i) => {
-        const a = (i / 24) * Math.PI;
-        return new THREE.Vector2(1.55 * Math.sin(a) ** 1.25, -2.7 * Math.cos(a));
-      }), 40), gold);
-  ball.position.y = 7.5;
-  ball.rotation.z = -0.85;
-  const laces = new THREE.Group();
-  for (let i = -3; i <= 3; i++) {
-    const lace = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.62), new THREE.MeshBasicMaterial({ color: "#fff8dc", fog: false }));
-    lace.position.set(1.56, i * 0.27, 0);
-    laces.add(lace);
-  }
-  ball.add(laces);
-  trophy.add(ball);
-  trophy.position.set(105, 0, -4.5);
-  trophy.scale.setScalar(1.12);
-  const halo = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4.2, 30, 32, 1, true), new THREE.ShaderMaterial({
-    uniforms: { c: { value: new THREE.Color(FLAG) } }, vertexShader: BEAM_VERTEX, fragmentShader: BEAM_FRAGMENT, side: THREE.DoubleSide, ...GLOW,
-  }));
-  halo.position.set(105, 15, -4.5);
-  scene.add(trophy, halo);
+  // Regulation goalpost at the far end: 10 feet up, 18.5 feet wide, 35-foot uprights.
+  const paint = new THREE.MeshBasicMaterial({ color: "#d8b21c" });
+  const pole = (length: number, x: number, y: number, z: number, lying = false) => {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, length, 10), paint);
+    mesh.position.set(x, y, z);
+    if (lying) mesh.rotation.x = Math.PI / 2;
+    scene.add(mesh);
+  };
+  pole(3.33, -10, 1.67, 0);
+  pole(6.17, -10, 3.33, 0, true);
+  for (const side of [-1, 1]) pole(11.67, -10, 9.16, side * 3.08);
 
   const loader = new THREE.ImageLoader().setCrossOrigin("anonymous");
   const actors = players.map((p, i) => {
     const color = new THREE.Color(teamInk(p.team));
     const lane = flat(1, 2.1, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6, depthWrite: false }));
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 26, 20, 1, true), new THREE.ShaderMaterial({
-      uniforms: { c: { value: color } }, vertexShader: BEAM_VERTEX, fragmentShader: BEAM_FRAGMENT, side: THREE.DoubleSide, ...GLOW,
+      uniforms: { c: { value: color }, o: { value: 1 } }, vertexShader: BEAM_VERTEX, fragmentShader: BEAM_FRAGMENT, side: THREE.DoubleSide, ...GLOW,
     }));
     const face = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, opacity: 0, depthWrite: false, fog: false }));
     face.center.set(0.5, 0);
@@ -269,7 +250,7 @@ export async function createField(
     const chance = document.createElement("b");
     label.append(lastName(p.name), chance);
     labels.append(label);
-    return { ...p, x: 0, goal: 0, z: LANES[i % LANES.length], lane, beam, face, label, chance, shown: "", sx: 0, sy: 0, h: 0, d: 0 };
+    return { ...p, x: 0, goal: 0, z: 0, spot: SPOTS[i % SPOTS.length], row: (i - (players.length - 1) / 2) * ROW, lane, beam, face, label, chance, shown: "", sx: 0, sy: 0, h: 0, d: 0 };
   });
 
   const line = flat(0.45, 53.3, new THREE.MeshBasicMaterial({ color: FLAG }));
@@ -283,6 +264,10 @@ export async function createField(
   scene.add(confetti);
   const bits = Array.from({ length: CONFETTI }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3(), spin: Math.random() * 6 }));
   let party = 0;
+  let scorer: string | null = null;
+  let tall = 7.4;
+  let rows = 0;
+  let drop = 0;
 
   let dirty = true;
   let moving = motion;
@@ -316,13 +301,14 @@ export async function createField(
     dirty = true;
   }
 
-  function placeLabels() {
+  function placePlayers(atCall: boolean) {
     const px = height / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    const phone = width < 900;
+    const inRows = rows > 0.5;
     for (const a of actors) {
       v.set(a.x, 0, a.z);
       a.d = v.distanceTo(camera.position);
-      const tall = a.d < 48 ? 9.4 : Math.max(6.6, 9.4 - (a.d - 48) * 0.2);
-      a.h = Math.min(height * 0.55, (tall * px) / a.d);
+      a.h = Math.min(height * 0.64, (tall * px) / a.d);
       const world = (a.h * a.d) / px;
       a.face.position.copy(v);
       a.face.scale.set(world * 1.387, world, 1);
@@ -330,25 +316,24 @@ export async function createField(
       a.sx = v.z < 1 ? ((v.x + 1) / 2) * width : -999;
       a.sy = ((1 - v.y) / 2) * height;
     }
-    const placed: { x: number; y: number }[] = [];
-    for (const a of [...actors].sort((p, q) => p.sy - q.sy)) {
-      const covered = actors.some(
-        (b) => b !== a && b.d < a.d - 7 && Math.abs(b.sx - a.sx) < b.h * 0.42 && a.sy + 12 > b.sy - b.h && a.sy < b.sy,
-      );
-      let y = a.sy + 2;
-      if (!covered) {
-        for (const other of placed) if (Math.abs(other.x - a.sx) < 104 && y - other.y < 21) y = other.y + 21;
-        placed.push({ x: a.sx, y });
-      }
-      const size = Math.min(44, Math.max(width < 900 ? 15 : 20, a.h * 0.13));
-      a.label.style.transform = `translate3d(${a.sx.toFixed(1)}px,${y.toFixed(1)}px,0) translateX(-50%) scale(${(size / 20).toFixed(3)})`;
-      a.label.style.opacity = covered || a.sx < 30 || a.sx > width - 30 ? "0" : "1";
+    actors.forEach((a, i) => {
+      // Phones only have room for the front three until everyone gets his own row.
+      const crowded = phone && !inRows && i > 2;
+      a.face.visible = a.lane.visible = a.beam.visible = !crowded;
+      const big = !inRows && a.h > (phone ? 110 : 200);
+      const size = inRows ? (phone ? 15 : 21) : big ? Math.min(42, a.h * 0.13) : phone ? 16 : 20;
+      const x = inRows ? a.sx + a.h * 0.42 : a.sx;
+      const y = inRows ? a.sy - a.h * 0.62 : a.sy + 4;
+      a.label.classList.toggle("is-stacked", !inRows && !big);
+      a.label.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(${inRows ? "0,-50%" : "-50%,0"}) scale(${(size / 20).toFixed(3)})`;
+      const hidden = crowded || a.sx < 10 || a.sx > width - 10 || atCall || Math.abs(rows - 0.5) < 0.3;
+      a.label.style.opacity = hidden ? "0" : "1";
       const text = pct(a.x / 100);
       if (text !== a.shown) a.chance.textContent = a.shown = text;
-    }
+    });
   }
 
-  function tick(now: number) {
+    function tick(now: number) {
     frame = requestAnimationFrame(tick);
     if (!visible || document.hidden) {
       last = now;
@@ -364,38 +349,53 @@ export async function createField(
     goalLook.set(...a.look).lerp(v.set(...b.look), t);
     const ease = moving && !snap ? 1 - Math.exp(-dt * 7) : 1;
     snap = false;
+    const wantRows = a.rows + (b.rows - a.rows) * t;
+    const wantTall = a.tall + (b.tall - a.tall) * t;
     let busy = at.distanceToSquared(goalAt) + look.distanceToSquared(goalLook) > 0.0004;
     at.lerp(goalAt, ease);
     look.lerp(goalLook, ease);
+    rows += (wantRows - rows) * ease;
+    tall += (wantTall - tall) * ease;
+    drop += ((a.drop ?? 0) + ((b.drop ?? 0) - (a.drop ?? 0)) * t - drop) * ease;
+    // Sample finishes and the touchdown run only play while the end zone is in view.
+    const atCall = (mix > 0.6 ? to : from) === "call";
+    const scored = atCall && scorer !== null;
 
     let lead = 0;
-    for (const actor of actors) {
-      const gap = actor.goal - actor.x;
+    const phone = views() === TALL;
+    for (const [i, actor] of actors.entries()) {
+      const spot = (phone && PHONE_SPOTS[i]) || actor.spot;
+      const runs = scored && actor.name === scorer;
+      const goal = runs ? END_ZONE.x : actor.goal;
+      const gap = goal - actor.x;
       if (gap) busy = true;
       // Land exactly, so the label always matches the number in the text.
-      actor.x = Math.abs(gap) < 0.05 ? actor.goal : actor.x + gap * (moving ? 1 - Math.exp(-dt * 3) : 1);
-      lead = Math.max(lead, actor.x);
+      actor.x = Math.abs(gap) < 0.05 ? goal : actor.x + gap * (moving ? 1 - Math.exp(-dt * (atCall && !runs ? 9 : 3)) : 1);
+      const z = runs ? END_ZONE.z : spot + (actor.row - spot) * rows;
+      actor.z += (z - actor.z) * (runs && moving ? 1 - Math.exp(-dt * 5) : 1);
+      if (!runs) lead = Math.max(lead, actor.x);
     }
 
     const still = !busy && !dirty && !party;
-    // At rest, only camera flashes and the trophy move, so half the frames are enough.
+    // At rest, only camera flashes move, so half the frames are enough.
     if (still && (!moving || Math.floor(now / 33) === Math.floor((now - elapsed) / 33))) return;
     dirty = false;
 
+    if (drop > 0.001) camera.setViewOffset(width, height, 0, -drop * height, width, height);
+    else if (camera.view?.enabled) camera.clearViewOffset();
     camera.position.copy(at);
     camera.lookAt(look);
     camera.updateMatrixWorld();
     for (const actor of actors) {
-      const run = Math.max(0.05, actor.x);
+      // The winner leaves his lane behind once he scores.
+      const run = scored && actor.name === scorer ? 0.05 : Math.max(0.05, actor.x);
       actor.lane.scale.x = run;
       actor.lane.position.set(run / 2, 0.07, actor.z);
       actor.beam.position.set(actor.x, 13, actor.z);
+      actor.beam.material.uniforms.o.value = scored && actor.name === scorer ? 0 : 1 - rows;
     }
     line.position.x = lead;
-    if (moving) {
-      flash.uniforms.t.value = now / 1000;
-      trophy.rotation.y = now / 2600;
-    }
+    if (moving) flash.uniforms.t.value = now / 1000;
     if (party > 0) {
       party = Math.max(0, party - dt);
       bits.forEach((bit, i) => {
@@ -412,7 +412,7 @@ export async function createField(
       confetti.instanceMatrix.needsUpdate = true;
       confetti.visible = party > 0;
     }
-    placeLabels();
+    placePlayers(atCall);
     renderer.render(scene, camera);
 
     if (elapsed > 24 && elapsed < 200) slow++;
@@ -450,15 +450,18 @@ export async function createField(
       moving = next;
       dirty = true;
     },
-    celebrate(colors: string[]) {
-      if (!moving) return;
+    /** Send the winner into the end zone, or call him back with null. */
+    score(name: string | null, colors: string[] = []) {
+      scorer = name;
+      dirty = true;
+      if (!name || !moving) return;
       bits.forEach((bit, i) => {
-        bit.p.set(104 + Math.random() * 2, 9, -4.5 + (Math.random() - 0.5) * 3);
-        bit.v.set((Math.random() - 0.7) * 16, 6 + Math.random() * 13, (Math.random() - 0.35) * 22);
+        bit.p.set(END_ZONE.x + (Math.random() - 0.5) * 8, 13 + Math.random() * 12, END_ZONE.z + (Math.random() - 0.5) * 26);
+        bit.v.set((Math.random() - 0.4) * 5, 2 + Math.random() * 5, (Math.random() - 0.5) * 8);
         confetti.setColorAt(i, new THREE.Color(colors[i % colors.length]));
       });
       if (confetti.instanceColor) confetti.instanceColor.needsUpdate = true;
-      party = 5;
+      party = 5.5;
     },
     dispose() {
       cancelAnimationFrame(frame);
