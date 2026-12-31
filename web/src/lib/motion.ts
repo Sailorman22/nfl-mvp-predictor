@@ -1,5 +1,16 @@
 import { useEffect, useState } from "react";
 
+/** Run something when the browser has a spare moment. Returns a way to cancel it. */
+export function whenIdle(run: () => void): () => void {
+  // Safari has no idle callback, so give it a short pause instead.
+  if (!("requestIdleCallback" in window)) {
+    const id = setTimeout(run, 60);
+    return () => clearTimeout(id);
+  }
+  const id = requestIdleCallback(run, { timeout: 1500 });
+  return () => cancelIdleCallback(id);
+}
+
 const KEY = "motion";
 type Choice = "on" | "off" | null;
 
