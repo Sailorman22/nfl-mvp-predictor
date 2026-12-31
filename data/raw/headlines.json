@@ -1,5 +1,5 @@
 {
- "pulled_at_utc": "2026-12-31T01:40:48+00:00",
+ "pulled_at_utc": "2026-12-31T02:32:22+00:00",
  "query": "\"NFL MVP\" when:7d",
  "headlines": [
   {
@@ -81,15 +81,15 @@
    "published": "2026-12-30T13:10:18+00:00"
   },
   {
+   "title": "NFL MVP power rankings: Is Brock Purdy losing his grip on the award entering Week 17?",
+   "outlet": "Central Oregon Daily",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTHFzSHpuZlRXOTBHa0NMVW0xOFNQT2xIVEgtM3dCYUdTR0VuU1U5c2hUM3M3N203WVp0NnBoYV8tWUcwR1ZiSUw2bGdSTEpqcmFsYVZERE12M2tsalNIRXh3R0lIMW1ra3hHMFIwRkZNSXlyWkt2RFRNNVhDbnFrMC0zVFk5bnFrMVRzRFR3X2xFQTF0UUd2bEMxRjNOU3Jpd0JwcVRwb212Y2M0cDFHaE5fSmxpUkhEUkNSM004Qm1oSVZzbzFNOXRELTc3YWhlb0U2dG93c1JYenVrQVV1YWdwX0NvT0lWbzVZSDZVYUFCaFJjT3BDandlWHVlUGt3UHc?oc=5",
+   "published": "2026-12-30T11:08:02+00:00"
+  },
+  {
    "title": "2026 NFL MVP Race: It’s Time to Actually Consider a Non-QB For the League’s Top Award",
    "outlet": "Sports Illustrated",
    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTU5BNXZEeWxsdHVVa2dCMG9KUFI0MTBMRmVzNU9GS3RLa0FVVjluck5zcVJoRnVELXM1SWVmWUVDQVgxTXB5cW5HbW9leFFINVk5WG9yZjZWY2VhR01MZy1wU1p3RHgwMFhuSmdnRFdCcmpoWTYxcTkzM0ZqcWpxN3E0am5odw?oc=5",
-   "published": "2026-12-30T11:08:00+00:00"
-  },
-  {
-   "title": "NFL MVP power rankings: Is Brock Purdy losing his grip on the award entering Week 17?",
-   "outlet": "USA Today",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOckZlZzF6XzJTNXRQUDNCTVFibklzbVJjbFlhQkhSdFNSMzdNWXBJdGpNeEZ5ZHlhaWhsVGJVcjZEajN0bTh4cDNNMVptcXAyV2ZjaHJ1aDIyNm9XeE9MWUk4WGFrOE8zU0hNNDZRUTVQRmR3TTdUNWU4Z1JOdVF6WHB5a2VXS0lsVExjOTc3TDlMN0o3dHc1Y3V5Qi1RYU9hUWtV?oc=5",
    "published": "2026-12-30T11:08:00+00:00"
   },
   {
@@ -429,12 +429,6 @@
    "published": "2026-12-28T17:17:00+00:00"
   },
   {
-   "title": "Should Josh Allen be BACK in NFL MVP conversation? | The Jeremy and Joe Show",
-   "outlet": "Audacy",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeTVoYi11aUo1MWRYVHA5Yl9ZZHpUZlJ2ckxCd0s1TVRDQ2RRazVHRkhyM3pMVGFYNmwzRkFEUHM3YjV6NXlFUkViT1RfMktaM29QWThkVXRacXc0UWVEelpKSWlNREJzQXZ0TXZDZDN4VktvSmVBbUtpbXNmU3BjZkYwYmRHNU9CbXduMFFxbnlOT0F6X1lMRGtjYXFqcnZtc0NDUUNhSU0wQlZrWUJ0UXdpVmtuRVZl?oc=5",
-   "published": "2026-12-28T16:52:11+00:00"
-  },
-  {
    "title": "Cubs Pitcher Drops Bold NFL MVP Take As Season Comes To End",
    "outlet": "Yahoo Sports",
    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPak9yaDBmYmstbXlXNTE5emVKRUJlWFZUT1NYcWZ6OVl4ckhQQzV0akxXLVBNTG0zRWNlTWNMSmRtN05iVzBiSkg3RnFmWXR4SUJicW1aTmZLS1dIczQzX2kzR0dIR0M2TXM0T1JIaFF0ejN1UWJlbjh3OGdiZXZXeWxvTnpQWlk?oc=5",
@@ -463,6 +457,12 @@
    "outlet": "Yahoo Sports",
    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTzhPdTVuYUFrTzFUbEJwQWpvc2VJcXlOWHE5TFRVV1JwcDJPQ1V4bS1DeGNHQUF0WUdibE9SOTQtQl9lbkpBQkpmOWtjRVFxUGtpX2xuOGlxazdBM2VaTWg5bWN4ZHhSNFI1TUVrSDd4ZkpKdjc2eUN6elNpZE9Bel9MNXI5NllYZXpv?oc=5",
    "published": "2026-12-28T14:01:09+00:00"
+  },
+  {
+   "title": "Should Josh Allen be BACK in NFL MVP conversation? | The Jeremy and Joe Show",
+   "outlet": "Audacy",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeTVoYi11aUo1MWRYVHA5Yl9ZZHpUZlJ2ckxCd0s1TVRDQ2RRazVHRkhyM3pMVGFYNmwzRkFEUHM3YjV6NXlFUkViT1RfMktaM29QWThkVXRacXc0UWVEelpKSWlNREJzQXZ0TXZDZDN4VktvSmVBbUtpbXNmU3BjZkYwYmRHNU9CbXduMFFxbnlOT0F6X1lMRGtjYXFqcnZtc0NDUUNhSU0wQlZrWUJ0UXdpVmtuRVZl?oc=5",
+   "published": "2026-12-28T13:05:42+00:00"
   },
   {
    "title": "History is being used against Joe Burrow in the NFL MVP race despite Brock Purdy's rough Week 16 outing",
@@ -547,6 +547,12 @@
    "outlet": "FanSided",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYmdhOFVJYTcxb3Z4ZXNzYUtRRDRvZGZyTVdTUjFNOXVDTzBvc2p0V0pscXd2VFpwM2lzYWh5QklOZGRUalYtZWY0UEFWTWtTbGc0dFJKbWhBWWVFamNXZHhSdHVSckRwOS1wMXVPYVFYcy1ndXhRMXVEWDVsQnBoUmlkM2ZuSzYyTVljcjVhSVNicW4wbWNkUm0xNzFndV9ENll4dEVTR2RWQ0Q5eXc?oc=5",
    "published": "2026-12-26T18:57:16+00:00"
+  },
+  {
+   "title": "JSN Buries The Rams: 3 Takeaways From The Seahawks' Win Over Los Angeles",
+   "outlet": "FOX Sports",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOTFsdDdDVmFaajVPWC1VV2J5cmpteWQwVjBhQ0owZTY0eTRHa01VdGpHcW41YVdJYWdXVW43NXBrYXMtQURaSU5yYko1OE9ROGRQc09nMXVZYWpxcmZFMHhVcGdaX0RSZlJYTGlXVTR0SUpkUHBoaGFVVkZ5MVc1RVp4R2pYLWVNVnBDM2o0R3E4ZXlkUmkydTNEVEU3akt6SXZPZlIwcS3SAagBQVVfeXFMTkFvS2gzNklFVDV5aTdKeVJPWGJ3RFBEOXNvZk5hX2xLX1BLZkw2UGlCZnUyMFZxWjQ1cUV6dUctRmZ1a05xNHBzc2hvdHZKU0ZFY2hJTjYwNU5lOF9qcGVwUTNURVExcEVRNUtkeUw4ZjNTd0hTVVFZMmZHR29tSEg3Q2xpeTVxeUhvNzBNN3BnMG5ESTRmQWNUWTE5ajB3NU9nU1VFYk43?oc=5",
+   "published": "2026-12-26T04:32:58+00:00"
   },
   {
    "title": "Joe Burrow May Not Get The NFL MVP, But Could He Get A Record 3rd Comeback Player Of The Year Award?",
