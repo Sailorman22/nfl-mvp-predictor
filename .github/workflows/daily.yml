@@ -2,9 +2,10 @@ name: Daily update
 
 on:
   schedule:
-    # 11:17 a.m. Central (12:17 p.m. Eastern), every day of the season through the awards.
-    # That is after overnight stats are in and before Sunday's early games kick off.
-    - cron: "17 17 * 9-12,1-2 *"
+    # 12:07 a.m. Central, every day of the season through the awards. GitHub is busiest
+    # on the hour, so a few minutes past starts more reliably. Before the clocks change in
+    # November this lands an hour later, because GitHub schedules in UTC.
+    - cron: "7 6 * 9-12,1-2 *"
   workflow_dispatch:
 
 permissions:
@@ -38,7 +39,7 @@ jobs:
             echo "Nothing changed today."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Sailaxman Koppula"
+          git config user.email "279836314+Sailorman22@users.noreply.github.com"
           git commit -m "data: daily refresh for $(date -u +%F)"
           git push
