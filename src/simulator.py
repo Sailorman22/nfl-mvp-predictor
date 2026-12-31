@@ -8,65 +8,60 @@ import numpy as np
 import pandas as pd
 from scipy.special import softmax
 from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
 
 from .data_pipeline import FRANCHISES, RAW_DIR, season_records, season_results
-from .model import BLIND_FEATURES, FEATURES
+from .model import FEATURES, VoteModel
 
 SEASON = 2026
 SIMULATIONS = 1_000_000
-# Tie-breaks take most of the time, so each set of game results is replayed with several
-# sets of player stat lines. That costs a tenth as much for almost the same precision.
-LINES_PER_RESULT = 10
-BATCH = 5000
+BATCH = 10_000
 PLAYBACK = 18
 MAX_PLAYERS = 8
 MAX_GAMES = 12  # Keeps the seed table at or below 4,096 possible finishes.
 BUZZ_WEIGHT = 0.15
 LABELS = {
     "is_qb": "Playing quarterback",
-    "team_win_pct": "Team win rate",
-    "playoff_seed_inv": "Playoff seed",
-    "total_epa_z": "Points added (EPA)",
+    "is_receiver": "Playing receiver",
+    "wins_z": "Winning more than other candidates",
     "epa_per_play_z": "Points added per play",
     "total_tds_z": "Touchdowns",
     "volume_z": "Yards",
+    "turnovers_z": "Turnovers",
     "cpoe_z": "Accuracy above expected",
 }
 # NFL single-game records: 554 passing yards (Van Brocklin, 1951), 336 yards from
 # scrimmage (Anderson, 1989), seven passing touchdowns and six by any other player.
+TURNOVER_LIMIT = 5  # Per game, for the site's slider.
 GAME_LIMITS = {"QB": (554, 7), "RB": (336, 6), "WR": (336, 6), "TE": (336, 6)}
 
 
-def _parameters(model: Pipeline) -> dict:
-    scaler, classifier = model[0], model[1]
+def _parameters(model: VoteModel) -> dict:
     return {
-        "intercept": float(classifier.intercept_[0]),
-        "feature_names": scaler.feature_names_in_.tolist(),
-        "coefficients": classifier.coef_[0].tolist(),
-        "feature_means": scaler.mean_.tolist(),
-        "feature_stds": scaler.scale_.tolist(),
+        "feature_names": model.features,
+        "coefficients": model.coefficients.tolist(),
+        "feature_means": model.means.tolist(),
+        "feature_stds": model.stds.tolist(),
     }
 
 
-def position_bias(params: dict) -> dict:
+def position_bias(model: VoteModel) -> dict:
     winners = pd.read_csv(RAW_DIR / "historical_mvp_winners.csv")
     counts = winners.position.value_counts()
-    i = params["feature_names"].index("is_qb")
-    # The fitted coefficient is for one standard deviation, not a 0 -> 1 switch.
-    ratio = exp(-params["coefficients"][i] / params["feature_stds"][i])
+    # Coefficients are per standard deviation, so divide to get the full 0 -> 1 switch.
+    switch = dict(zip(model.features, model.coefficients / model.stds))
     return {
         "wr_mvps_since_1957": 0,
         "qb_mvps_since_1999": int(counts["QB"]),
         "rb_mvps_since_1999": int(counts["RB"]),
-        "non_qb_odds_ratio": ratio,
+        "receiver_vs_qb_odds": exp(switch["is_receiver"] - switch["is_qb"]),
+        "rb_vs_qb_odds": exp(-switch["is_qb"]),
     }
 
 
-def feature_weights(params: dict) -> list[dict]:
+def feature_weights(model: VoteModel) -> list[dict]:
     return [
-        {"feature": name, "label": LABELS[name], "coefficient": weight}
-        for name, weight in zip(params["feature_names"], params["coefficients"])
+        {"feature": name, "label": LABELS[name], "coefficient": float(weight)}
+        for name, weight in zip(model.features, model.coefficients)
     ]
 
 
@@ -121,7 +116,7 @@ def _finish(played: list, games: list[dict], home_wins) -> dict[str, dict]:
 
 
 def _game_lines(field: pd.DataFrame, weeks: pd.DataFrame) -> list[np.ndarray]:
-    """Return each candidate's games as rows of yards, touchdowns, EPA and plays."""
+    """Return each candidate's games as rows of yards, touchdowns, EPA, plays and turnovers."""
     regular = weeks.loc[weeks.season_type.eq("REG")]
     lines = pd.DataFrame({
         "player_id": regular.player_id,
@@ -129,8 +124,9 @@ def _game_lines(field: pd.DataFrame, weeks: pd.DataFrame) -> list[np.ndarray]:
         "tds": regular.passing_tds + regular.rushing_tds + regular.receiving_tds,
         "epa": regular[["passing_epa", "rushing_epa", "receiving_epa"]].sum(axis=1),
         "plays": regular.attempts + regular.sacks_suffered + regular.carries + regular.targets,
+        "turnovers": regular.passing_interceptions + regular.fumbles_lost_total,
     })
-    lines = lines.fillna({"epa": 0.0, "yards": 0, "tds": 0, "plays": 0})
+    lines = lines.fillna({"epa": 0.0, "yards": 0, "tds": 0, "plays": 0, "turnovers": 0})
     games = {key: rows.drop(columns="player_id").to_numpy(float)
              for key, rows in lines.loc[lines.plays > 0].groupby("player_id")}
     return [games[key] for key in field.player_id]
@@ -142,36 +138,34 @@ def _simulate_batch(job) -> tuple[np.ndarray, np.ndarray, dict[int, np.ndarray]]
     Return each candidate's total MVP chance, the winner of every finish, and the
     chances in a few finishes: some at random, plus the first each player won.
     """
-    field, aware, games, played, lines, results, seed = job
+    field, aware, games, lines, finishes, seed = job
     rng = np.random.default_rng(seed)
     likely = np.array([g["home_win_prob"] for g in games])
-    outcomes = rng.random((results, len(games))) < likely
-    wins = np.empty((results, len(field)))
-    seeds = np.empty_like(wins)
-    for i, outcome in enumerate(outcomes):
-        records = _finish(played, games, outcome)
-        wins[i] = [records[team]["team_win_pct"] for team in field.team]
-        seeds[i] = [records[team]["playoff_seed"] for team in field.team]
-    wins, seeds = (np.repeat(a, LINES_PER_RESULT, axis=0) for a in (wins, seeds))
-
-    finishes = len(wins)
-    totals = np.empty((finishes, len(field), 4))
+    home_wins = rng.random((finishes, len(games))) < likely
+    wins = np.empty((finishes, len(field)))
+    totals = np.empty((finishes, len(field), 5))
     plays = field.attempts + field.sacks_suffered + field.carries + field.targets
-    current = np.column_stack([field.total_yards, field.total_tds, field.total_epa, plays])
-    for j, (team, own) in enumerate(zip(field.team, lines)):
-        left = sum(team in (g["home"], g["away"]) for g in games)
-        draws = rng.integers(len(own), size=(finishes, left))
+    current = np.column_stack([
+        field.total_yards, field.total_tds, field.total_epa, plays, field.turnovers,
+    ])
+    for j, (player, own) in enumerate(zip(field.itertuples(index=False), lines)):
+        mine = [i for i, g in enumerate(games) if player.team in (g["home"], g["away"])]
+        at_home = np.array([games[i]["home"] == player.team for i in mine], dtype=bool)
+        won = (home_wins[:, mine] == at_home).sum(axis=1)
+        season = player.team_wins + player.team_losses + player.team_ties + len(mine)
+        wins[:, j] = (player.team_wins + 0.5 * player.team_ties + won) / season
+        draws = rng.integers(len(own), size=(finishes, len(mine)))
         totals[:, j] = current[j] + own[draws].sum(axis=1)
 
     raw = {
-        "total_epa_z": totals[..., 2], "epa_per_play_z": totals[..., 2] / totals[..., 3],
-        "total_tds_z": totals[..., 1], "volume_z": totals[..., 0],
+        "epa_per_play_z": totals[..., 2] / totals[..., 3], "total_tds_z": totals[..., 1],
+        "volume_z": totals[..., 0], "turnovers_z": totals[..., 4],
     }
     features = {
-        "is_qb": np.broadcast_to(field.is_qb, wins.shape),
-        "cpoe_z": np.broadcast_to(field.cpoe_z, wins.shape),
-        "team_win_pct": wins, "playoff_seed_inv": (8 - seeds) / 7,
+        name: np.broadcast_to(field[name].to_numpy(dtype=float), wins.shape)
+        for name in ("is_qb", "is_receiver", "cpoe_z")
     }
+    features["wins_z"] = (wins - wins.mean(axis=1, keepdims=True)) / wins.std(axis=1, keepdims=True)
     for name, values in raw.items():
         z = np.empty_like(values)
         for group in field.peer_group.unique():
@@ -180,36 +174,34 @@ def _simulate_batch(job) -> tuple[np.ndarray, np.ndarray, dict[int, np.ndarray]]
             spread = sample.std(axis=1, keepdims=True)
             z[:, peers] = (sample - sample.mean(axis=1, keepdims=True)) / np.where(spread, spread, 1)
         features[name] = z
-    table = pd.DataFrame({name: features[name].ravel() for name in FEATURES})
-    chances = softmax(aware.decision_function(table).reshape(wins.shape), axis=1)
+    scores = sum(
+        (features[name] - mean) / std * weight
+        for name, mean, std, weight in zip(aware.features, aware.means, aware.stds, aware.coefficients)
+    )
+    chances = softmax(scores, axis=1)
     winners = chances.argmax(axis=1)
     keep = {*rng.integers(finishes, size=5).tolist(), *np.unique(winners, return_index=True)[1].tolist()}
     return chances.sum(axis=0), winners.astype(np.uint8), {row: chances[row] for row in sorted(keep)}
 
 
 def simulate_finish(
-    field: pd.DataFrame, aware: Pipeline, schedules: pd.DataFrame, weeks: pd.DataFrame,
+    field: pd.DataFrame, aware: VoteModel, schedules: pd.DataFrame, weeks: pd.DataFrame,
     simulations: int = SIMULATIONS, seed: int = 17,
 ) -> tuple[pd.DataFrame, list[dict]]:
     """Score a million possible finishes with the trained model alone.
 
     Every remaining game is drawn from the teams' records, and every candidate
-    replays his own 2026 games at random. Standings use the real tie-breaks, so
-    only finishes that can still happen are counted. Returns the summary, then a
-    few real finishes for the site to play back.
+    replays his own 2026 games at random. Returns the summary, then a few real
+    finishes for the site to play back.
 
     Batches run on separate cores. Results depend only on `seed`, not on how
     many cores there are.
     """
     games = remaining_games(schedules)
-    played = season_results(_regular_season(schedules))
     lines = _game_lines(field, weeks)
-    if simulations % LINES_PER_RESULT:
-        raise ValueError(f"Simulations must be a multiple of {LINES_PER_RESULT}")
     sizes = [min(BATCH, simulations - start) for start in range(0, simulations, BATCH)]
     streams = np.random.SeedSequence(seed).spawn(len(sizes))
-    jobs = [(field, aware, games, played, lines, size // LINES_PER_RESULT, stream)
-            for size, stream in zip(sizes, streams)]
+    jobs = [(field, aware, games, lines, size, stream) for size, stream in zip(sizes, streams)]
     if len(jobs) == 1:
         batches = [_simulate_batch(jobs[0])]
     else:
@@ -268,7 +260,7 @@ def _player(player, peers: pd.DataFrame, left: int, best) -> dict:
     """Describe one player's pace, limits and the model's response to his stats.
 
     Peers are assumed to keep their pace. Extra yards add EPA at the player's
-    current rate, and touchdowns enter separately so they are not counted twice.
+    current rate. Touchdowns and turnovers enter separately.
     """
     games = int(player.team_wins + player.team_losses + player.team_ties)
     growth = (games + left) / games
@@ -277,7 +269,7 @@ def _player(player, peers: pd.DataFrame, left: int, best) -> dict:
     tds = int(player.total_tds)
     epa_per_yard = float((player.receiving_epa if receiving else player.total_epa) / max(1, yards))
     plays = player.attempts + player.sacks_suffered + player.carries + player.targets
-    spread = peers[["total_epa", "epa_per_play", "total_tds", "total_yards"]].std(ddof=0)
+    spread = peers[["epa_per_play", "total_tds", "total_yards", "turnovers"]].std(ddof=0)
     spread = spread.replace(0, 1) * growth
     most_yards, most_tds = GAME_LIMITS[player.position]
     return {
@@ -288,20 +280,23 @@ def _player(player, peers: pd.DataFrame, left: int, best) -> dict:
         "yards": yards, "tds": tds, "games_left": left,
         "pace_yards": round(yards * left / games), "pace_tds": round(tds * left / games),
         "max_yards": most_yards * left, "max_tds": most_tds * left,
+        "turnovers": int(player.turnovers),
+        "pace_turnovers": round(player.turnovers * left / games),
+        "max_turnovers": TURNOVER_LIMIT * left,
         "best_yards": int(best[0]), "best_tds": int(best[1]),
         "buzz": float(player.buzz),
         "base": {name: float(player[name]) for name in FEATURES},
         "per_yard": {
-            "total_epa_z": epa_per_yard / spread.total_epa,
             "epa_per_play_z": epa_per_yard / (max(1, plays) * spread.epa_per_play),
             "volume_z": 1 / spread.total_yards,
         },
         "per_td": {"total_tds_z": 1 / spread.total_tds},
+        "per_turnover": {"turnovers_z": 1 / spread.turnovers},
     }
 
 
 def build_simulator(
-    field: pd.DataFrame, aware: Pipeline, blind: Pipeline,
+    field: pd.DataFrame, aware: VoteModel, blind: VoteModel,
     schedules: pd.DataFrame, weeks: pd.DataFrame,
 ) -> dict:
     """Export the model plus every reachable finish for the leading candidates' teams.
@@ -338,6 +333,8 @@ def build_simulator(
             for t in teams
         ],
         "seeds": seeds,
+        # Turns a final record into the model's comparison with this season's candidates.
+        "win_pct": {"mean": float(field.team_win_pct.mean()), "std": float(field.team_win_pct.std(ddof=0))},
         "buzz_weight": BUZZ_WEIGHT,
         "aware": _parameters(aware), "blind": _parameters(blind),
         "players": players,
