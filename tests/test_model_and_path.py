@@ -154,8 +154,8 @@ def test_player_limits(dashboard):
 
 def test_final_call(field, models, dashboard):
     schedules, weeks = load_data()[1], load_weeks()
-    finish, chances = simulate_finish(field, models[0], schedules, weeks, simulations=300, seed=3)
-    assert chances.shape == (300, len(field)) and np.allclose(chances.sum(axis=1), 1)
+    finish, _ = simulate_finish(field, models[0], schedules, weeks, simulations=3000, seed=3)
+    assert finish.leads.sum() == 3000
     assert finish.lead_share.sum() == pytest.approx(1)
     assert finish.avg_prob.sum() == pytest.approx(1)
     call = dashboard["final_call"]
@@ -166,17 +166,17 @@ def test_final_call(field, models, dashboard):
 def test_batches_do_not_depend_on_cores(field, models, monkeypatch):
     schedules, weeks = load_data()[1], load_weeks()
     monkeypatch.setattr(simulator, "BATCH", 40)
-    split = simulate_finish(field, models[0], schedules, weeks, simulations=100)[1]
+    split = simulate_finish(field, models[0], schedules, weeks, simulations=100)
     monkeypatch.setattr(simulator.os, "cpu_count", lambda: 1)
-    single = simulate_finish(field, models[0], schedules, weeks, simulations=100)[1]
-    assert len(split) == 100
-    np.testing.assert_allclose(split, single)
+    single = simulate_finish(field, models[0], schedules, weeks, simulations=100)
+    assert split[0].equals(single[0]) and split[1] == single[1]
+    assert split[0].leads.sum() == 100
 
 
 def test_playback_is_real_and_includes_rare_winners(dashboard):
     call = dashboard["final_call"]
     listed = {p["name"] for p in dashboard["simulator"]["players"]}
-    assert sum(row["leads"] for row in call["candidates"]) <= call["simulations"] == 50_000
+    assert sum(row["leads"] for row in call["candidates"]) <= call["simulations"] == 1_000_000
     winners = {row["name"] for row in call["candidates"] if row["leads"] and row["name"] in listed}
     assert {s["winner"] for s in call["samples"]} == winners
     for sample in call["samples"]:
