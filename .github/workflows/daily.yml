@@ -2,8 +2,9 @@ name: Daily update
 
 on:
   schedule:
-    # 9:17 a.m. Eastern, every day of the season through the awards.
-    - cron: "17 14 * 9-12,1-2 *"
+    # 11:17 a.m. Central (12:17 p.m. Eastern), every day of the season through the awards.
+    # That is after overnight stats are in and before Sunday's early games kick off.
+    - cron: "17 17 * 9-12,1-2 *"
   workflow_dispatch:
 
 permissions:
