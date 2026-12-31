@@ -49,15 +49,16 @@ h2 { font: 900 clamp(50px, 6.6vw, 100px) / 0.93 var(--display); max-width: 13ch;
 .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--text); }
 
 /* Field */
-#field { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-#labels { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-.field-label { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; font: 800 20px/1 var(--display); color: var(--ink); text-shadow: 0 0 3px #000, 0 1px 6px #000; transition: opacity 0.25s; }
+/* lvh stays put when a phone's address bar slides away, so the field never jumps. */
+#field { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; display: block; }
+#labels { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.field-label { position: absolute; left: 0; top: 0; contain: layout style; will-change: transform; transform-origin: 0 0; white-space: nowrap; font: 800 20px/1 var(--display); color: var(--ink); text-shadow: 0 0 3px #000, 0 1px 6px #000; transition: opacity 0.25s, visibility 0.25s; }
 .field-label b { margin-left: 0.35em; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
 .field-label.is-stacked { text-align: center; line-height: 0.98; }
 .field-label.is-stacked b { display: block; margin: 0; }
 .no-field #field { background: linear-gradient(#060907 45%, #1a5a2c); }
 
-nav { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: 26px; padding: 16px var(--gutter) 26px; background: linear-gradient(rgba(6, 9, 7, 0.92), transparent); font-size: 15.5px; }
+nav { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: 26px; padding: 16px var(--gutter) 26px; background: linear-gradient(var(--night) 45%, transparent); font-size: 15.5px; }
 a { color: inherit; }
 nav a { text-decoration: none; }
 .logo { font: 900 27px/1 var(--display); margin-right: auto; }
@@ -99,6 +100,8 @@ section { position: relative; padding: 120px var(--gutter) 90px; min-height: 100
 .is-open .front { clip-path: polygon(135% 0, 200% 0, 200% 100%, 105% 100%); }
 [data-motion="on"] .front { transition: clip-path 0.52s cubic-bezier(0.45, 0.05, 0.35, 1); }
 .face[aria-hidden="true"] { pointer-events: none; }
+/* The back isn't worth drawing until the card opens. */
+.back[aria-hidden="true"] { visibility: hidden; transition: visibility 0s 0.6s; }
 .sweep { position: absolute; z-index: 2; inset: 0; border-radius: 16px; overflow: hidden; pointer-events: none; }
 .sweep i { position: absolute; top: -2%; bottom: -2%; left: -20%; width: 40%; opacity: 0; mix-blend-mode: screen; background: linear-gradient(90deg, transparent, #ff4f8b 22%, #ffd21f 36%, #fff 50%, #6effa8 62%, #58c3ff 76%, transparent); }
 .card-art { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; border: 3px solid var(--ink); background: radial-gradient(120% 70% at 50% 18%, color-mix(in srgb, var(--c1) 82%, #fff), var(--c1) 52%, color-mix(in srgb, var(--c1) 40%, #050706)); }
@@ -212,6 +215,9 @@ section { position: relative; padding: 120px var(--gutter) 90px; min-height: 100
 .path { display: grid; grid-template-columns: 104px 230px 1fr 170px; align-items: center; gap: 26px; min-height: 104px; border-top: 1px solid var(--line); }
 .path-face { align-self: end; height: 96px; overflow: hidden; display: flex; justify-content: center; }
 .path-face img { width: 148px; max-width: none; height: max-content; }
+.path-head { display: contents; }
+.path-face, .path-who { cursor: default; }
+.path-who > span { display: block; }
 .path-who strong { display: block; font: 900 32px/0.95 var(--display); color: var(--ink); }
 .path-who span { font-size: 15px; color: var(--dim); }
 .ways { max-width: 68ch; padding: 16px 0; }
@@ -248,6 +254,7 @@ section { position: relative; padding: 120px var(--gutter) 90px; min-height: 100
 .quotes a { display: block; break-inside: avoid; text-decoration: none; padding: 0 0 38px; }
 .quotes p { font: 800 clamp(28px, 2.9vw, 40px) / 1.02 var(--display); margin: 4px 0 9px; text-wrap: pretty; }
 .quotes a:hover p { color: var(--flag); }
+.more { display: none; margin-bottom: 30px; }
 .quotes small { font-size: 15px; color: var(--dim); }
 
 /* Accuracy */
@@ -293,12 +300,6 @@ footer { position: relative; z-index: 2; background: var(--night); padding: 34px
   .links { display: none; }
   .hero { top: 92px; }
   h1 { font-size: 27vw; }
-  .cards { grid-template-columns: minmax(0, 350px); justify-content: center; gap: 34px; }
-  .plate strong, .back-title { font-size: 42px; }
-  .plate b { font-size: 68px; }
-  .card-place { font-size: 140px; }
-  .comp-year { font-size: 38px; }
-  .comp-who strong { font-size: 25px; }
   .pack { grid-template-columns: 1fr 1fr; }
   .pack img { width: 92px; }
   #sim { padding-top: 49vh; }
@@ -307,16 +308,67 @@ footer { position: relative; z-index: 2; background: var(--night); padding: 34px
   #how::before, #bias::before { display: none; }
   .board { display: none; }
   .sim { grid-template-columns: minmax(0, 1fr); }
-  .crowds { grid-template-columns: 1fr; margin-bottom: 60px; }
   #call { padding-top: 92px; }
-  .path { grid-template-columns: 84px 1fr; gap: 0 14px; padding: 16px 0; }
-  .path-face { align-self: start; height: 74px; }
   .path-face img { width: 116px; }
-  .ways { grid-column: 1 / -1; padding: 12px 0 10px; }
   .ways p { grid-template-columns: 1fr; gap: 2px; }
-  .path em { grid-column: 1 / -1; margin: 0; }
   .quotes { columns: 1; }
   .years { grid-template-columns: repeat(9, 1fr); }
   .weights li { grid-template-columns: 1fr; padding-bottom: 8px; }
 }
-@media (hover: none) { .card-slot { cursor: default; } }
+.for-touch { display: none; }
+@media (hover: none) { .for-touch { display: inline; } .for-mouse { display: none; } }
+
+/* Phones: shorter page, sideways swipes instead of long stacks, and far lighter effects. */
+@media (max-width: 760px) {
+  #race, #how, #bias { min-height: 100svh; }
+  /* Skip laying out the long sections until they are close. */
+  #paths, #buzz, #receipts { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+  nav { padding-bottom: 18px; }
+  .cards, .crowds { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) 30px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar, .crowds::-webkit-scrollbar { display: none; }
+  .cards { margin-top: 30px; }
+  .crowds { margin-block: 34px 40px; }
+  .card-slot { flex: 0 0 80%; max-width: 330px; scroll-snap-align: center; touch-action: auto; }
+  .crowd { flex: 0 0 84%; scroll-snap-align: center; }
+  .card-body { box-shadow: none; }
+  .face img { -webkit-mask: none; mask: none; }
+  .foil { inset: 0; transform: none; mix-blend-mode: normal; opacity: 0.2; }
+  .plate { padding: 50px 14px 13px; }
+  .plate strong { font-size: 32px; }
+  .plate small { font-size: 13.5px; }
+  .plate b { font-size: 50px; }
+  .card-place { font-size: 112px; }
+  .back-body { padding: 18px 16px 15px; }
+  .back-title { font-size: 34px; }
+  .comp { margin-top: 6px; padding: 6px 10px 9px; }
+  .comp:nth-of-type(5) { display: none; }
+  .comp-year { font-size: 32px; }
+  .comp-who strong { font-size: 21px; }
+  .award { font-size: 15px; padding: 4px 6px; }
+  .back-foot { margin-top: 9px; font-size: 14px; }
+  .back-foot b { font-size: 26px; }
+  .pack-title { margin-top: 36px; }
+  .path { display: block; min-height: 0; }
+  .path-head { display: grid; grid-template-columns: 66px 1fr 22px; align-items: center; gap: 12px; width: 100%; height: 78px; overflow: hidden; }
+  .path-head::after { content: "+"; font: 800 30px/1 var(--display); color: var(--dim); text-align: center; }
+  .path.is-open .path-head::after { content: "–"; }
+  .path-face { align-self: end; height: 68px; }
+  .path-who strong { font-size: 28px; }
+  .ways { padding: 4px 0 8px; }
+  .path em { display: block; text-align: left; margin: 0 0 18px; }
+  .path:not(.is-open) .ways, .path:not(.is-open) em { display: none; }
+  .quotes:not(.is-all) a:nth-child(n + 5) { display: none; }
+  .more { display: inline-flex; }
+  /* The player and his chance stay in view while the sliders move him. */
+  .sim-head { position: sticky; top: 52px; z-index: 3; margin: 12px -20px 4px; padding: 12px 20px 10px; background: var(--panel); border-bottom: 1px solid var(--line); }
+}
+/* Touch: only the knob grabs, so swiping past a slider scrolls the page. */
+@media (pointer: coarse) {
+  .track, .track input { height: 40px; }
+  .track::before { top: 17px; }
+  .pace { top: 11px; }
+  .track input { pointer-events: none; touch-action: pan-y; }
+  .track input::-webkit-slider-thumb { pointer-events: auto; width: 32px; height: 32px; }
+  .track input::-moz-range-thumb { pointer-events: auto; width: 32px; height: 32px; }
+  [data-motion="on"] .card-slot:not(.is-near) .card-body { animation: none; }
+}
