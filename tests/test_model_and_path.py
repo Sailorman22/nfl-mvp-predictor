@@ -14,6 +14,7 @@ from src.data_pipeline import build_candidates, compute_team_records, load_data,
 from src.model import (
     FEATURES, historical_comps, loso_backtest, score_candidates, train_models,
 )
+from src import simulator
 from src.simulator import (
     GAME_LIMITS, remaining_games, simulate_finish,
 )
@@ -160,6 +161,27 @@ def test_final_call(field, models, dashboard):
     call = dashboard["final_call"]
     assert call["winner"] == call["candidates"][0]["name"] == finish.name[0]
     assert call["candidates"][0]["lead_share"] == pytest.approx(finish.lead_share[0], abs=0.1)
+
+
+def test_batches_do_not_depend_on_cores(field, models, monkeypatch):
+    schedules, weeks = load_data()[1], load_weeks()
+    monkeypatch.setattr(simulator, "BATCH", 40)
+    split = simulate_finish(field, models[0], schedules, weeks, simulations=100)[1]
+    monkeypatch.setattr(simulator.os, "cpu_count", lambda: 1)
+    single = simulate_finish(field, models[0], schedules, weeks, simulations=100)[1]
+    assert len(split) == 100
+    np.testing.assert_allclose(split, single)
+
+
+def test_playback_is_real_and_includes_rare_winners(dashboard):
+    call = dashboard["final_call"]
+    listed = {p["name"] for p in dashboard["simulator"]["players"]}
+    assert sum(row["leads"] for row in call["candidates"]) <= call["simulations"] == 50_000
+    winners = {row["name"] for row in call["candidates"] if row["leads"] and row["name"] in listed}
+    assert {s["winner"] for s in call["samples"]} == winners
+    for sample in call["samples"]:
+        assert 1 <= sample["finish"] <= call["simulations"]
+        assert max(sample["chances"], key=sample["chances"].get) == sample["winner"]
 
 
 def test_buzz_is_sourced_and_balanced(dashboard):
