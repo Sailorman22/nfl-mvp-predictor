@@ -4,6 +4,8 @@ Who's winning the 2026 NFL MVP? A machine learning model trained on every AP MVP
 
 It started with one question: can Seahawks receiver Jaxon Smith-Njigba become the first wide receiver ever to win it?
 
+**Live site: [nflmvppredictor.vercel.app](https://nflmvppredictor.vercel.app)**
+
 ## What it does
 - **Ranks the race** from stats, team record and playoff seed. Betting odds are never used in a prediction.
 - **Shows the position bias.** Two models, one that knows who plays quarterback and one that doesn't.
