@@ -1,4 +1,4 @@
-// NFL team colors (primary, secondary) used for avatar fallbacks, rings and podium accents.
+// NFL team colors, plus a version of each that stays readable on a dark page.
 
 export interface TeamColors {
   primary: string;
@@ -62,19 +62,16 @@ function luminance(hex: string): number {
   return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
 }
 
-/** Legible text color on top of a team's primary color. */
-export function inkOn(hex: string): string {
-  return luminance(hex) > 0.35 ? "#0b1420" : "#ffffff";
-}
-
-/** "Jaxon Smith-Njigba" -> "JS", "Odell Beckham Jr." -> "OB". */
-export function initials(name: string): string {
-  const parts = name
-    .replace(/[.,]/g, "")
-    .split(/\s+/)
-    .filter((p) => p && !/^(jr|sr|ii|iii|iv|v)$/i.test(p));
-  if (parts.length === 0) return "?";
-  const first = parts[0][0] ?? "";
-  const last = parts.length > 1 ? parts[parts.length - 1][0] ?? "" : "";
-  return (first + last).toUpperCase();
+/** The team's more colorful side, lightened until it reads clearly on near-black. */
+export function teamInk(team: string): string {
+  const { primary, secondary } = teamColors(team);
+  const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const vivid = (hex: string) => {
+    const c = channels(hex);
+    return Math.max(...c) - Math.min(...c);
+  };
+  let c = channels(vivid(secondary) > vivid(primary) * 0.9 ? secondary : primary);
+  const hex = () => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+  while (luminance(hex()) < 0.27) c = c.map((v) => v + (255 - v) * 0.08);
+  return hex();
 }
