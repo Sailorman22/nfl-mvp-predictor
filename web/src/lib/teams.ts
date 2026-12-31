@@ -62,16 +62,18 @@ function luminance(hex: string): number {
   return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
 }
 
-/** The team's more colorful side, lightened until it reads clearly on near-black. */
+/** A bright version of the team's main color that reads clearly on near-black. */
 export function teamInk(team: string): string {
   const { primary, secondary } = teamColors(team);
-  const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  const vivid = (hex: string) => {
-    const c = channels(hex);
-    return Math.max(...c) - Math.min(...c);
-  };
-  let c = channels(vivid(secondary) > vivid(primary) * 0.9 ? secondary : primary);
-  const hex = () => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
-  while (luminance(hex()) < 0.27) c = c.map((v) => v + (255 - v) * 0.08);
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const chroma = (hex: string) => Math.max(...rgb(hex)) - Math.min(...rgb(hex));
+  // Navy and black sides disappear at night, so those teams use their other color.
+  const c = rgb(chroma(primary) >= 100 || chroma(primary) > chroma(secondary) ? primary : secondary);
+  const peak = Math.max(...c);
+  if (chroma(primary) < 30 && chroma(secondary) < 30) return "#d5dbe0";
+  // Stretch to full brightness first to keep the hue, then mix in white as needed.
+  let vivid = c.map((v) => (v * 255) / peak);
+  const hex = () => `#${vivid.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+  while (luminance(hex()) < 0.3) vivid = vivid.map((v) => v + (255 - v) * 0.06);
   return hex();
 }
