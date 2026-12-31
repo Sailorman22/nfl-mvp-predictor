@@ -7,12 +7,13 @@ import sys
 from unittest.mock import Mock
 
 import numpy as np
+import pandas as pd
 import pytest
 from scipy.special import softmax
 
 from src.data_pipeline import build_candidates, compute_team_records, load_data, load_weeks
 from src.model import (
-    FEATURES, historical_comps, loso_backtest, score_candidates, train_models,
+    _fit, FEATURES, historical_comps, loso_backtest, score_candidates, train_models,
 )
 from src import simulator
 from src.simulator import (
@@ -22,6 +23,7 @@ from src.simulator import (
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
 JSN = "Jaxon Smith-Njigba"
+RAW = ROOT / "data" / "raw"
 
 
 @pytest.fixture(scope="module")
@@ -45,7 +47,7 @@ def dashboard():
 
 
 def test_positional_production(candidates):
-    columns = ["total_epa_z", "epa_per_play_z", "total_tds_z", "volume_z"]
+    columns = ["total_epa_z", "epa_per_play_z", "total_tds_z", "volume_z", "turnovers_z"]
     groups = candidates.groupby([candidates.season, candidates.position.replace({"TE": "WR"})])
     np.testing.assert_allclose(groups[columns].mean(), 0, atol=1e-12)
     np.testing.assert_allclose(groups[columns].std(ddof=0), 1, atol=1e-12)
@@ -78,26 +80,60 @@ def test_historical_comps(field, candidates):
     assert (jsn[0]["player"], jsn[0]["season"], jsn[0]["awards"]) == ("Cooper Kupp", 2021, ["OPOY"])
 
 
+def test_votes_match_the_winners(candidates):
+    votes = pd.read_csv(RAW / "historical_mvp_votes.csv")
+    winners = pd.read_csv(RAW / "historical_mvp_winners.csv")
+    assert set(votes.season) == set(range(1999, 2026))
+    for winner in winners.itertuples():
+        season = votes.loc[votes.season == winner.season]
+        row = season.loc[season.player_name == winner.player_name].iloc[0]
+        assert row.points == season.points.max()
+        assert row.first_place_votes == winner.votes_won
+    # Most vote-getters are candidates here. The rest are mainly defenders.
+    assert (candidates.vote_points > 0).sum() >= 114
+
+
 def test_loso(candidates, dashboard):
     result = loso_backtest(candidates)
     assert result["seasons_tested"] == len(result["seasons"]) == 27
     assert {s["season"] for s in result["seasons"]} == set(range(1999, 2026))
-    assert result["top1_accuracy"] >= 0.55
-    assert result["top3_accuracy"] >= 0.80
+    assert result["top1_correct"] >= 21
+    assert result["top3_correct"] >= 25
     saved = json.loads((PROCESSED / "backtest.json").read_text(encoding="utf-8"))
     assert saved == dashboard["backtest"]
     for k in ("top1_correct", "top3_correct", "mean_winner_rank", "mean_winner_prob"):
         assert saved[k] == pytest.approx(result[k])
 
 
+def test_stats_point_the_right_way(models):
+    for model in models:
+        weights = dict(zip(model.features, model.coefficients))
+        assert weights["turnovers_z"] < 0
+        assert all(v >= 0 for k, v in weights.items() if k not in ("turnovers_z", "is_receiver"))
+
+
+def test_no_position_is_overrated(candidates):
+    """Held-out chances should add up to roughly the votes each position really got."""
+    past = candidates.loc[candidates.season < 2026]
+    expected = dict.fromkeys(("QB", "RB", "WR/TE"), 0.0)
+    for year in range(1999, 2026):
+        test = past.loc[past.season == year]
+        chances = softmax(_fit(past.loc[past.season != year], FEATURES).score(test))
+        for group, chance in zip(test.peer_group, chances):
+            expected[group] += chance
+    share = past.vote_points / past.groupby("season").vote_points.transform("sum")
+    for group, total in share.groupby(past.peer_group).sum().items():
+        assert expected[group] == pytest.approx(total, abs=0.75), group
+
+
 def test_position_bias(field, models, dashboard):
     aware, _ = models
-    cases = field.head(2)[FEATURES].copy()
-    cases.iloc[1] = cases.iloc[0]
-    cases["is_qb"] = [0, 1]
-    other, qb = aware.decision_function(cases)
+    cases = pd.concat([field.head(1)] * 3, ignore_index=True)
+    cases["is_qb"], cases["is_receiver"] = [1, 0, 0], [0, 0, 1]
+    qb, back, receiver = aware.score(cases)
     bias = dashboard["position_bias"]
-    assert bias["non_qb_odds_ratio"] == pytest.approx(np.exp(other - qb))
+    assert bias["rb_vs_qb_odds"] == pytest.approx(np.exp(back - qb))
+    assert bias["receiver_vs_qb_odds"] == pytest.approx(np.exp(receiver - qb))
     assert (bias["qb_mvps_since_1999"], bias["rb_mvps_since_1999"]) == (24, 4)
     assert [w["feature"] for w in dashboard["feature_weights"]] == FEATURES
 
@@ -109,11 +145,13 @@ def test_simulator_reproduces_the_model(dashboard, mode):
     listed = {row["name"]: row for row in sim["field"]}
     probabilities = softmax([row[mode] for row in sim["field"]])
     np.testing.assert_allclose(probabilities, [r[f"prob_{mode}"] for r in sim["field"]])
+    records = {t["team"]: t["wins"] / (t["wins"] + t["losses"] + t["ties"]) for t in sim["teams"]}
     for player in sim["players"]:
         base = np.array([player["base"][name] for name in params["feature_names"]])
         z = (base - params["feature_means"]) / params["feature_stds"]
-        score = params["intercept"] + np.dot(params["coefficients"], z)
-        assert score == pytest.approx(listed[player["name"]][mode])
+        assert np.dot(params["coefficients"], z) == pytest.approx(listed[player["name"]][mode])
+        wins = (records[player["team"]] - sim["win_pct"]["mean"]) / sim["win_pct"]["std"]
+        assert wins == pytest.approx(player["base"]["wins_z"])
 
 
 def test_only_reachable_seeds(dashboard):
@@ -124,7 +162,7 @@ def test_only_reachable_seeds(dashboard):
     assert reachable["SEA"] == set("5678")  # Three games behind the 49ers with two left.
     assert reachable["SF"] == set("12")
     for row in sim["seeds"]:
-        nfc = [row[teams.index(t)] for t in ("SF", "SEA", "CAR", "DET")]
+        nfc = [row[teams.index(t)] for t in ("SF", "SEA", "DET", "CHI")]
         made_it = [seed for seed in nfc if seed != "8"]
         assert len(made_it) == len(set(made_it))
 
@@ -221,7 +259,7 @@ def test_dashboard_schema_and_headshots(dashboard, field):
     _check_example(dashboard, json.loads(contract))
     meta = dashboard["meta"]
     assert (meta["season"], meta["completed_week"], meta["remaining_weeks"]) == (2026, 16, [17, 18])
-    assert len(meta["data_sources"]) == 5
+    assert len(meta["data_sources"]) == 6
     for source in meta["data_sources"]:
         datetime.fromisoformat(source["pulled_at"])
     rows = dashboard["candidates"]
