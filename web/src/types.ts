@@ -111,9 +111,9 @@ export interface Dashboard {
   final_call: {
     winner: string;
     simulations: number;
-    candidates: { name: string; lead_share: number; avg_prob: number; market_prob: number | null }[];
-    /** MVP chances from a few of the simulated finishes, picked at random. */
-    samples: Record<string, number>[];
+    candidates: { name: string; leads: number; lead_share: number; avg_prob: number; market_prob: number | null }[];
+    /** Real finishes to play back. `finish` is the simulation's own number. */
+    samples: { finish: number; winner: string; chances: Record<string, number> }[];
   };
   buzz: {
     updated: string;

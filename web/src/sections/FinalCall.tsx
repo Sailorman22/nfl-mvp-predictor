@@ -4,7 +4,7 @@ import { headshot, lastName, list, num, pct, plural } from "../lib/format";
 import { teamColors, teamInk } from "../lib/teams";
 import type { Dashboard, SimPlayer } from "../types";
 
-/** The reveal: real simulated finishes flash by on the field, then the winner runs it in. */
+/** The reveal: real simulated finishes play on the field while the full tally counts up, then the winner runs it in. */
 export function FinalCall({ data, motion, onSample, onWinner }: {
   data: Dashboard;
   motion: boolean;
@@ -19,10 +19,13 @@ export function FinalCall({ data, motion, onSample, onWinner }: {
 
   const winner = data.candidates.find((c) => c.name === call.winner)!;
   const top = call.candidates[0];
-  const second = call.candidates[1];
   const right = data.backtest;
-  const sample = call.samples[turn % call.samples.length];
-  const leading = Object.keys(sample).reduce((a, b) => (sample[b] > sample[a] ? b : a));
+  const steps = call.samples.length;
+  const sample = call.samples[Math.min(turn, steps - 1)];
+  const people = new Map(data.simulator.players.map((p) => [p.name, p]));
+  // Everybody who won at least one simulated finish, however rare.
+  const tally = call.candidates.filter((c) => c.leads > 0 && people.has(c.name)).slice(0, 6);
+  const progress = stage === "done" ? 1 : (turn + 1) / (steps + 1);
 
   function finish() {
     onSample(null);
@@ -35,10 +38,12 @@ export function FinalCall({ data, motion, onSample, onWinner }: {
     if (!motion) return finish();
     setStage("rolling");
     const step = (n: number) => {
-      if (n >= 16) return finish();
+      if (n >= steps) return finish();
       setTurn(n);
-      onSample(call.samples[n % call.samples.length]);
-      timer.current = window.setTimeout(() => step(n + 1), 110 + n * 14);
+      onSample(call.samples[n].chances);
+      // Linger when somebody other than the front-runners steals one.
+      const rare = !call.candidates.slice(0, 2).some((c) => c.name === call.samples[n].winner);
+      timer.current = window.setTimeout(() => step(n + 1), rare ? 620 : 170);
     };
     step(0);
   }
@@ -53,21 +58,35 @@ export function FinalCall({ data, motion, onSample, onWinner }: {
         </>
       )}
       {stage === "rolling" && (
-        <div className="reveal is-rolling" style={{ "--ink": teamInk(data.candidates.find((c) => c.name === leading)?.team ?? "") } as CSSProperties}>
-          <strong>{lastName(leading)}</strong>
-          <p>Leads this finish with {pct(sample[leading])}</p>
+        <div className="reveal is-rolling" style={{ "--ink": teamInk(people.get(sample.winner)!.team) } as CSSProperties}>
+          <strong>{lastName(sample.winner)}</strong>
+          <p>wins finish No. {num(sample.finish)}</p>
         </div>
       )}
       {stage === "done" && (
         <div className="reveal is-done" style={{ "--ink": teamInk(winner.team) } as CSSProperties} aria-live="polite">
           <strong>{winner.name}</strong>
-          <p>He came out on top in <b>{Math.round(top.lead_share * 100)}%</b> of {num(call.simulations)} simulated finishes. {second.name} took {Math.round(second.lead_share * 100)}%.</p>
+          <p>On top in <b>{Math.round(top.lead_share * 100)}%</b> of {num(call.simulations)} finishes. That's your MVP.</p>
+        </div>
+      )}
+      {stage !== "idle" && (
+        <ol className="tally" aria-label="Simulated finishes won">
+          {tally.map((c) => (
+            <li key={c.name} className={stage === "rolling" && c.name === sample.winner ? "is-up" : ""}
+              style={{ "--ink": teamInk(people.get(c.name)!.team), "--w": (c.leads * progress) / top.leads } as CSSProperties}>
+              <span>{lastName(c.name)}</span><i /><b>{num(c.leads * progress)}</b>
+            </li>
+          ))}
+        </ol>
+      )}
+      {stage === "done" && (
+        <>
           <p className="fine">
             {top.market_prob !== null && <>Betting markets give him {Math.round(top.market_prob * 100)}%, but the model never got to peek. </>}
             Its top pick has been right in {right.top1_correct} of the last {right.seasons_tested} seasons, so no parade just yet.
           </p>
           <button className="btn ghost" onClick={roll}>Run it back</button>
-        </div>
+        </>
       )}
     </div>
   );
