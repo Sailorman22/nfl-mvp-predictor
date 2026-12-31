@@ -1,6 +1,8 @@
 """Play out the rest of the regular season: who finishes on top, and what could change it."""
 
+from concurrent.futures import ProcessPoolExecutor
 from math import exp
+import os
 
 import numpy as np
 import pandas as pd
@@ -12,7 +14,8 @@ from .data_pipeline import FRANCHISES, RAW_DIR, season_records, season_results
 from .model import BLIND_FEATURES, FEATURES
 
 SEASON = 2026
-SIMULATIONS = 5000
+SIMULATIONS = 50_000
+BATCH = 5000
 MAX_PLAYERS = 8
 MAX_GAMES = 12  # Keeps the seed table at or below 4,096 possible finishes.
 BUZZ_WEIGHT = 0.15
@@ -129,20 +132,10 @@ def _game_lines(field: pd.DataFrame, weeks: pd.DataFrame) -> list[np.ndarray]:
     return [games[key] for key in field.player_id]
 
 
-def simulate_finish(
-    field: pd.DataFrame, aware: Pipeline, schedules: pd.DataFrame, weeks: pd.DataFrame,
-    simulations: int = SIMULATIONS, seed: int = 17,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Score thousands of possible finishes with the trained model alone.
-
-    Every remaining game is drawn from the teams' records, and every candidate
-    replays his own 2026 games at random. Standings use the real tie-breaks, so
-    only finishes that can still happen are counted. Returns the summary, then
-    every finish with one column of MVP chances per candidate.
-    """
+def _simulate_batch(job) -> np.ndarray:
+    """Play one batch of finishes and return each candidate's MVP chance in every one."""
+    field, aware, games, played, lines, simulations, seed = job
     rng = np.random.default_rng(seed)
-    games = remaining_games(schedules)
-    played = season_results(_regular_season(schedules))
     chances = np.array([g["home_win_prob"] for g in games])
     outcomes = rng.random((simulations, len(games))) < chances
     wins = np.empty((simulations, len(field)))
@@ -155,10 +148,10 @@ def simulate_finish(
     totals = np.empty((simulations, len(field), 4))
     plays = field.attempts + field.sacks_suffered + field.carries + field.targets
     current = np.column_stack([field.total_yards, field.total_tds, field.total_epa, plays])
-    for j, (team, lines) in enumerate(zip(field.team, _game_lines(field, weeks))):
+    for j, (team, own) in enumerate(zip(field.team, lines)):
         left = sum(team in (g["home"], g["away"]) for g in games)
-        draws = rng.integers(len(lines), size=(simulations, left))
-        totals[:, j] = current[j] + lines[draws].sum(axis=1)
+        draws = rng.integers(len(own), size=(simulations, left))
+        totals[:, j] = current[j] + own[draws].sum(axis=1)
 
     raw = {
         "total_epa_z": totals[..., 2], "epa_per_play_z": totals[..., 2] / totals[..., 3],
@@ -178,15 +171,66 @@ def simulate_finish(
             z[:, peers] = (sample - sample.mean(axis=1, keepdims=True)) / np.where(spread, spread, 1)
         features[name] = z
     table = pd.DataFrame({name: features[name].ravel() for name in FEATURES})
-    probabilities = softmax(aware.decision_function(table).reshape(wins.shape), axis=1)
-    leaders = np.bincount(probabilities.argmax(axis=1), minlength=len(field))
+    return softmax(aware.decision_function(table).reshape(wins.shape), axis=1)
+
+
+def simulate_finish(
+    field: pd.DataFrame, aware: Pipeline, schedules: pd.DataFrame, weeks: pd.DataFrame,
+    simulations: int = SIMULATIONS, seed: int = 17,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Score thousands of possible finishes with the trained model alone.
+
+    Every remaining game is drawn from the teams' records, and every candidate
+    replays his own 2026 games at random. Standings use the real tie-breaks, so
+    only finishes that can still happen are counted. Returns the summary, then
+    every finish with one column of MVP chances per candidate.
+
+    Batches run on separate cores. Results depend only on `seed`, not on how
+    many cores there are.
+    """
+    games = remaining_games(schedules)
+    played = season_results(_regular_season(schedules))
+    lines = _game_lines(field, weeks)
+    sizes = [BATCH] * (simulations // BATCH) + ([simulations % BATCH] if simulations % BATCH else [])
+    streams = np.random.SeedSequence(seed).spawn(len(sizes))
+    jobs = [(field, aware, games, played, lines, size, stream) for size, stream in zip(sizes, streams)]
+    if len(jobs) == 1:
+        batches = [_simulate_batch(jobs[0])]
+    else:
+        with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+            batches = list(pool.map(_simulate_batch, jobs))
+    probabilities = np.concatenate(batches)
+
     names = field.player_display_name.to_numpy()
+    leads = np.bincount(probabilities.argmax(axis=1), minlength=len(field))
     summary = pd.DataFrame({
         "name": names,
-        "lead_share": leaders / simulations,
+        "leads": leads,
+        "lead_share": leads / simulations,
         "avg_prob": probabilities.mean(axis=0),
-    }).sort_values("lead_share", ascending=False, kind="stable", ignore_index=True)
+    }).sort_values("leads", ascending=False, kind="stable", ignore_index=True)
     return summary, pd.DataFrame(probabilities, columns=names)
+
+
+def sample_finishes(chances: pd.DataFrame, players: list[str], count: int = 18, seed: int = 17) -> list[dict]:
+    """Pick real finishes to play back, with at least one for every listed player who ever won.
+
+    `finish` is the simulation's own number. The site shows the full tally beside
+    these, because rare winners are over-represented here on purpose.
+    """
+    leaders = chances.columns.to_numpy()[chances.to_numpy().argmax(axis=1)]
+    rng = np.random.default_rng(seed)
+    chosen = [int(rng.choice(np.flatnonzero(leaders == name))) for name in players if (leaders == name).any()]
+    listed = np.flatnonzero(np.isin(leaders, players))
+    for row in rng.permutation(listed):
+        if len(chosen) >= min(count, len(listed)):
+            break
+        if row not in chosen:
+            chosen.append(int(row))
+    return [
+        {"finish": row + 1, "winner": leaders[row], "chances": chances.iloc[row][players].round(4).to_dict()}
+        for row in rng.permutation(chosen).tolist()
+    ]
 
 
 def _select_players(field: pd.DataFrame, games: list[dict]) -> pd.DataFrame:

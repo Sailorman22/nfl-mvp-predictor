@@ -16,13 +16,12 @@ from src.data_pipeline import (
 )
 from src.model import historical_comps, loso_backtest, score_candidates, train_models
 from src.simulator import (
-    SIMULATIONS, build_simulator, feature_weights, position_bias, simulate_finish,
+    SIMULATIONS, build_simulator, feature_weights, position_bias, sample_finishes, simulate_finish,
 )
 
 PROCESSED = ROOT / "data" / "processed"
 SITE_DATA = ROOT / "web" / "public" / "data" / "dashboard_data.json"
 JSN = "Jaxon Smith-Njigba"
-SAMPLES = 24
 COVERED = 15
 STATS = [
     "passing_yards", "passing_tds", "interceptions", "rushing_yards", "rushing_tds",
@@ -133,8 +132,7 @@ def _final_call(field, finish, chances, simulations, players):
     rows = finish.head(10).to_dict("records")
     for row in rows:
         row["market_prob"] = odds[row["name"]]
-    # A few finishes, chosen at random by the simulation itself, for the site to play back.
-    samples = chances[players].head(SAMPLES).round(4).to_dict("records")
+    samples = sample_finishes(chances, players)
     return {"winner": rows[0]["name"], "simulations": simulations, "candidates": rows, "samples": samples}
 
 
