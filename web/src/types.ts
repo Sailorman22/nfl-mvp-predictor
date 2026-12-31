@@ -23,7 +23,8 @@ export interface Candidate {
   mvp_prob: number;
   mvp_prob_position_blind: number;
   market_implied_prob: number | null;
-  narrative_score: number | null;
+  buzz: number;
+  headlines: number;
   stats: { total_tds: number; passing_yards: number; rushing_yards: number; receiving_yards: number };
   historical_comps: Comp[];
 }
@@ -59,7 +60,7 @@ export interface SimPlayer {
   max_tds: number;
   best_yards: number;
   best_tds: number;
-  buzz: number | null;
+  buzz: number;
   base: Record<string, number>;
   per_yard: Record<string, number>;
   per_td: Record<string, number>;
@@ -111,9 +112,12 @@ export interface Dashboard {
     winner: string;
     simulations: number;
     candidates: { name: string; lead_share: number; avg_prob: number; market_prob: number | null }[];
+    /** MVP chances from a few of the simulated finishes, picked at random. */
+    samples: Record<string, number>[];
   };
   buzz: {
-    collected: string;
+    updated: string;
+    headlines: number;
     poll: { title: string; url: string; votes: Record<string, number> };
     items: BuzzItem[];
   };

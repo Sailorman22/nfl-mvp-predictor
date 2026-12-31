@@ -33,7 +33,7 @@ const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /** Where a player finishes if he keeps doing what he has done all year. */
 export function onPace(p: SimPlayer): Line {
-  return { yards: p.yards + p.pace_yards, tds: p.tds + p.pace_tds, buzz: p.buzz ?? 0 };
+  return { yards: p.yards + p.pace_yards, tds: p.tds + p.pace_tds, buzz: p.buzz };
 }
 
 export function winnerOf(sim: Simulator, season: Season, id: string): string {
@@ -169,7 +169,7 @@ export function pathToFirst(sim: Simulator, name: string, mode: Mode = "aware"):
       const tds = Math.round(player.pace_tds * effort);
       if (yards > yardCap && tds > tdCap) return null;
       const line = {
-        yards: player.yards + Math.min(yards, yardCap), tds: player.tds + Math.min(tds, tdCap), buzz: player.buzz ?? 0,
+        yards: player.yards + Math.min(yards, yardCap), tds: player.tds + Math.min(tds, tdCap), buzz: player.buzz,
       };
       const season = { picks, lines: { ...plan.lines, [name]: line } };
       const result = odds(sim, season, mode);
