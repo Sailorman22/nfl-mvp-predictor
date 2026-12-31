@@ -202,7 +202,8 @@ section { position: relative; padding: 120px var(--gutter) 90px; min-height: 100
 .reveal { margin-top: 24px; }
 .reveal strong { display: block; font: 900 clamp(64px, 8.4vw, 124px) / 0.84 var(--display); color: var(--ink); text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7); }
 .reveal p { margin-top: 12px; max-width: 42ch; font-size: 18px; text-shadow: 0 0 8px var(--night); }
-.call .fine { color: var(--soft); margin: 18px 0 20px; font-size: 15.5px; max-width: 54ch; text-shadow: 0 0 8px var(--night); }
+.call .fine { color: var(--soft); margin: 14px 0 12px; font-size: 15.5px; max-width: 54ch; text-shadow: 0 0 8px var(--night); }
+.call .fine + .fine { margin-top: 0; }
 .tally { margin-top: 22px; max-width: 500px; }
 .tally li { display: grid; grid-template-columns: 118px 1fr 76px; align-items: center; gap: 12px; height: 32px; font: 800 21px/1 var(--display); text-shadow: 0 0 6px var(--night); }
 .tally i { height: 12px; border-radius: 3px; background: var(--ink); transform: scaleX(max(0.004, var(--w))); transform-origin: 0 50%; transition: transform 0.2s linear; }
@@ -308,7 +309,10 @@ footer { position: relative; z-index: 2; background: var(--night); padding: 34px
   #how::before, #bias::before { display: none; }
   .board { display: none; }
   .sim { grid-template-columns: minmax(0, 1fr); }
-  #call { padding-top: 92px; }
+  #call { padding-top: 84px; }
+  .tally { margin-top: 14px; }
+  .tally li { height: 26px; }
+  .call .fine { margin: 10px 0 8px; font-size: 14.5px; line-height: 1.4; }
   .path-face img { width: 116px; }
   .ways p { grid-template-columns: 1fr; gap: 2px; }
   .quotes { columns: 1; }
