@@ -9,7 +9,7 @@
 ## The page
 1. **The race.** Everyone runs out to their real percentage.
 2. **The cards.** Holographic top three that tilt and flip to the past seasons each player resembles.
-3. **Position bias.** One switch. JSN's story lands here.
+3. **Position bias.** One switch. JSN's story lands here: 6th with position counted, 2nd without.
 4. **The simulator.** Edit several players at once and pick winners of the remaining games.
 5. **The final call.** Real simulated finishes play out on the field, the winner runs it into the end zone, and everyone else sees what they need.
 6. **The buzz.** Headlines, the model and team executives as three plain ranked lists, then linked quotes.
