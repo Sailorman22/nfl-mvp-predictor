@@ -23,12 +23,14 @@ It started with one question: can Seahawks receiver Jaxon Smith-Njigba become th
 ## The model
 `src/model.py` fits a multinomial choice model: each season, voters split their votes among that season's candidates. It learns from full vote counts instead of only the winners, so a close second teaches it more than last place.
 
-It uses eight inputs: playing quarterback, playing receiver, team wins compared with other candidates, yards, touchdowns, turnovers, points added per play and accuracy above expected. Production is measured against players at the same position that season. Good stats can only help and turnovers can only hurt.
+It uses eight inputs: playing quarterback, playing receiver, team wins compared with other candidates, yards, touchdowns, turnovers, points added per play and accuracy above expected. Production is measured against players at the same position that season. Good stats can only help and turnovers can only hurt. Voters change, so recent seasons count more: a season's weight halves every eight years.
 
 | Held-out seasons, 1999-2025 | First version | Now |
 |---|---|---|
 | Real MVP picked first | 15 of 27 | 21 of 27 |
 | Real MVP in the top three | 24 of 27 | 25 of 27 |
+
+The harder test predicts each season from earlier seasons only, the way 2026 has to be predicted. Since 2007 it gets 14 of 19 right on the first pick.
 
 Many setups were compared on the same 27 seasons, so expect new seasons to be a little harder than this table suggests.
 

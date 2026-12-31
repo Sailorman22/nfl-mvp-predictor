@@ -9,6 +9,7 @@
 - `simulator.win_pct` turns a final record into the model's `wins_z`.
 - `simulator.players[].per_yard`, `per_td` and `per_turnover` say how far each stat moves the model's inputs, relative to finishing on pace.
 - `final_call.lead_share` is how often a player finishes with the model's highest score. `avg_prob` is his average MVP chance across the same finishes. `leads` is the count behind it. `samples` holds a few real finishes for the site to play back, including at least one for every listed player who ever won.
+- `backtest` holds out one season at a time. `backtest.forecast` is harder: each season is predicted from earlier seasons only.
 
 ```json
 {
@@ -18,15 +19,15 @@
     "remaining_weeks": [
       17
     ],
-    "generated_at_utc": "2026-12-31T02:10:46Z",
+    "generated_at_utc": "2026-12-31T02:32:23Z",
     "model_name": "Vote-share choice model (multinomial logit)",
     "training_seasons": "1999-2025 (27 seasons)",
     "data_sources": [
       {
         "name": "nflverse (nflreadpy)",
-        "status": "live_snapshot",
-        "pulled_at": "2026-12-30",
-        "note": "1999-2026 regular season stats and schedules through Week 16 (cached parquet snapshot of live data)."
+        "status": "live",
+        "pulled_at": "2026-12-31T02:32:23Z",
+        "note": "1999-2026 regular season stats and schedules through Week 16 (live pull)."
       }
     ]
   },
@@ -41,11 +42,11 @@
       "team_record": "13-2",
       "team_win_pct": 0.867,
       "playoff_seed": 1,
-      "mvp_prob": 0.353,
-      "mvp_prob_position_blind": 0.468,
-      "model_score": 9.88,
-      "market_implied_prob": 0.622,
-      "buzz": 0.634,
+      "mvp_prob": 0.327,
+      "mvp_prob_position_blind": 0.334,
+      "model_score": 8.961,
+      "market_implied_prob": 0.632,
+      "buzz": 0.63,
       "headlines": 45,
       "name": "Brock Purdy",
       "stats": {
@@ -84,14 +85,14 @@
     "wr_mvps_since_1957": 0,
     "qb_mvps_since_1999": 24,
     "rb_mvps_since_1999": 4,
-    "receiver_vs_qb_odds": 0.008,
-    "rb_vs_qb_odds": 0.139
+    "receiver_vs_qb_odds": 0.02,
+    "rb_vs_qb_odds": 0.103
   },
   "feature_weights": [
     {
       "feature": "is_qb",
       "label": "Playing quarterback",
-      "coefficient": 0.96
+      "coefficient": 1.102
     }
   ],
   "simulator": {
@@ -113,7 +114,7 @@
       }
     ],
     "seeds": [
-      "217165"
+      "271614"
     ],
     "win_pct": {
       "mean": 0.526,
@@ -125,7 +126,7 @@
         "is_qb"
       ],
       "coefficients": [
-        0.96
+        1.102
       ],
       "feature_means": [
         0.38
@@ -139,7 +140,7 @@
         "wins_z"
       ],
       "coefficients": [
-        2.417
+        1.856
       ],
       "feature_means": [
         7.296649906884882e-17
@@ -167,7 +168,7 @@
         "max_turnovers": 10,
         "best_yards": 410,
         "best_tds": 4,
-        "buzz": 0.634,
+        "buzz": 0.63,
         "base": {
           "is_qb": 1.0,
           "is_receiver": 0.0,
@@ -193,11 +194,11 @@
     "field": [
       {
         "name": "Brock Purdy",
-        "aware": 9.88,
-        "blind": 9.492,
-        "prob_aware": 0.353,
-        "prob_blind": 0.468,
-        "buzz": 0.634
+        "aware": 8.961,
+        "blind": 8.259,
+        "prob_aware": 0.327,
+        "prob_blind": 0.334,
+        "buzz": 0.63
       }
     ]
   },
@@ -207,32 +208,32 @@
     "candidates": [
       {
         "name": "Brock Purdy",
-        "leads": 702070,
-        "lead_share": 0.702,
-        "avg_prob": 0.37,
-        "market_prob": 0.622
+        "leads": 656337,
+        "lead_share": 0.656,
+        "avg_prob": 0.343,
+        "market_prob": 0.632
       }
     ],
     "samples": [
       {
-        "finish": 550001,
-        "winner": "Josh Allen",
+        "finish": 980002,
+        "winner": "Brock Purdy",
         "chances": {
-          "Brock Purdy": 0.214,
-          "Josh Allen": 0.335,
-          "Joe Burrow": 0.141,
-          "Jahmyr Gibbs": 0.08,
-          "Jared Goff": 0.022,
-          "Jaxon Smith-Njigba": 0.12,
-          "Christian McCaffrey": 0.016,
-          "Caleb Williams": 0.03
+          "Brock Purdy": 0.503,
+          "Joe Burrow": 0.07,
+          "Josh Allen": 0.137,
+          "Jaxon Smith-Njigba": 0.081,
+          "Jared Goff": 0.061,
+          "Jahmyr Gibbs": 0.047,
+          "Christian McCaffrey": 0.018,
+          "Bryce Young": 0.03
         }
       }
     ]
   },
   "buzz": {
-    "updated": "2026-12-31T01:40:48+00:00",
-    "headlines": 93,
+    "updated": "2026-12-31T02:32:22+00:00",
+    "headlines": 94,
     "poll": {
       "title": "Tom Pelissero's survey of 25 team executives",
       "published": "2026-12-30",
@@ -264,8 +265,8 @@
     "top1_accuracy": 0.778,
     "top3_correct": 25,
     "top3_accuracy": 0.926,
-    "mean_winner_rank": 1.593,
-    "mean_winner_prob": 0.509,
+    "mean_winner_rank": 1.556,
+    "mean_winner_prob": 0.5,
     "seasons": [
       {
         "season": 2025,
@@ -273,11 +274,17 @@
         "actual_pos": "QB",
         "predicted_mvp": "Drake Maye",
         "actual_predicted_rank": 2,
-        "actual_predicted_prob": 0.091,
+        "actual_predicted_prob": 0.192,
         "hit_top1": false,
         "hit_top3": true
       }
-    ]
+    ],
+    "forecast": {
+      "first_season": 2007,
+      "seasons_tested": 19,
+      "top1_correct": 14,
+      "top3_correct": 16
+    }
   }
 }
 ```
