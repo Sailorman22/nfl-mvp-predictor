@@ -93,6 +93,7 @@ function Page({ data }: { data: Dashboard }) {
   const [mode, setMode] = useState<Mode>("aware");
   const [season, setSeason] = useState<Season>(UNTOUCHED);
   const [field, setField] = useState<Field | null>(null);
+  const [sample, setSample] = useState<Record<string, number> | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<HTMLDivElement>(null);
   const sim = data.simulator;
@@ -117,9 +118,9 @@ function Page({ data }: { data: Dashboard }) {
 
   useCamera(field);
   const chances = useMemo(() => odds(sim, season, mode), [sim, season, mode]);
-  useEffect(() => field?.setChances(chances), [field, chances]);
+  useEffect(() => field?.setChances(sample ?? chances), [field, sample, chances]);
   useEffect(() => field?.setMotion(motion.on), [field, motion.on]);
-  const celebrate = useCallback((colors: string[]) => field?.celebrate(colors), [field]);
+  const crown = useCallback((name: string | null, colors: string[]) => field?.score(name, colors), [field]);
 
   const leader = data.candidates[0];
   const focus = data.candidates.find((c) => c.name === FOCUS && c.position !== "QB")
@@ -197,7 +198,7 @@ function Page({ data }: { data: Dashboard }) {
         </section>
 
         <section id="call" data-shot="call">
-          <FinalCall data={data} motion={motion.on} onReveal={celebrate} />
+          <FinalCall data={data} motion={motion.on} onSample={setSample} onWinner={crown} />
         </section>
 
         <section id="paths" className="solid"><Paths data={data} /></section>
