@@ -1,4 +1,4 @@
-"""Refresh the 2026 dashboard after games. Use --offline for the cached NFL snapshot."""
+"""Refresh the 2026 dashboard. Runs every day. Use --offline to rebuild from stored data only."""
 
 import argparse
 from datetime import datetime, timezone
@@ -10,6 +10,7 @@ import warnings
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.buzz import pick_headlines, recent_takes, refresh_headlines, refresh_market, score
 from src.data_pipeline import (
     RAW_DIR, build_candidates, get_remaining_schedule_2026, load_data, load_weeks,
 )
@@ -21,6 +22,8 @@ from src.simulator import (
 PROCESSED = ROOT / "data" / "processed"
 SITE_DATA = ROOT / "web" / "public" / "data" / "dashboard_data.json"
 JSN = "Jaxon Smith-Njigba"
+SAMPLES = 24
+COVERED = 15
 STATS = [
     "passing_yards", "passing_tds", "interceptions", "rushing_yards", "rushing_tds",
     "receiving_yards", "receiving_tds", "receptions", "scrimmage_yards", "total_tds",
@@ -29,7 +32,7 @@ STATS = [
 CANDIDATE_FIELDS = [
     "rank", "player_id", "position", "team", "headshot_url", "games", "team_record",
     "team_win_pct", "playoff_seed", "mvp_prob", "mvp_prob_position_blind", "model_score",
-    "market_implied_prob", "market_odds_american", "narrative_score", "narrative_summary",
+    "market_implied_prob", "buzz", "headlines",
 ]
 
 
@@ -43,25 +46,6 @@ def _write_json(path, payload):
     temp = path.with_suffix(".tmp")
     temp.write_text(content + "\n", encoding="utf-8")
     temp.replace(path)
-
-
-def _narratives(headlines, posts=None):
-    path = PROCESSED / "narrative_scores.json"
-    try:
-        from src.narrative import build_output
-    except ImportError:
-        build_output = None
-    if build_output is not None:
-        try:
-            output = build_output(headlines, mode="heuristic", x_payload=posts)
-            _write_json(path, output)
-            return output["scores"], output["scoring_method"]
-        except Exception as exc:
-            warnings.warn(f"Narrative scoring unavailable, checking saved scores: {exc}")
-    if path.exists():
-        saved = json.loads(path.read_text(encoding="utf-8"))
-        return saved["scores"], f"saved scores ({saved.get('scoring_method', 'unknown method')})"
-    return {}, "neutral 0.5 (no scorer or saved scores)"
 
 
 def _load_field(offline):
@@ -79,7 +63,7 @@ def _load_field(offline):
     return candidates, schedules, source
 
 
-def _metadata(schedules, source, odds, headlines, posts, method):
+def _metadata(schedules, source, market, news):
     games = schedules.loc[schedules.season.eq(2026) & schedules.game_type.eq("REG")]
     played = games.home_score.notna() & games.away_score.notna()
     complete = played.groupby(games.week).all()
@@ -87,7 +71,6 @@ def _metadata(schedules, source, odds, headlines, posts, method):
     remaining = sorted(int(w) for w in complete[~complete].index)
     generated = _utc_now()
     live = source == "live"
-    post_count = sum(len(c["posts"]) for c in posts["candidates"].values())
     return {
         "season": 2026,
         "completed_week": week,
@@ -114,19 +97,15 @@ def _metadata(schedules, source, odds, headlines, posts, method):
                 "note": "Wikipedia AP OPOY table (1999-2025). Used to label similar seasons.",
             },
             {
-                "name": "Sportsbook & Market Odds", "status": "live_snapshot",
-                "pulled_at": odds["pulled_at_utc"],
-                "note": "Shown for comparison only, never used in a prediction. From " + " and ".join(s["name"] for s in odds["sources"]),
+                "name": "Media buzz", "status": "live" if live else "live_snapshot",
+                "pulled_at": news["pulled_at_utc"],
+                "note": f"{len(news['headlines'])} headlines from one Google News search for "
+                        "\"NFL MVP\" over seven days. Buzz is the share that name a player.",
             },
             {
-                "name": "Week 17 News Headlines", "status": "live_snapshot",
-                "pulled_at": headlines["pulled_at_utc"],
-                "note": f"{len(headlines['articles'])} MVP articles. Narrative scoring uses {method}.",
-            },
-            {
-                "name": "Week 17 X Posts", "status": "live_snapshot",
-                "pulled_at": posts["pulled_at_utc"],
-                "note": f"{post_count} posts from {posts['source']}.",
+                "name": "Prediction market", "status": "live" if live else "live_snapshot",
+                "pulled_at": market["pulled_at_utc"],
+                "note": "Polymarket prices, shown for comparison only and never used in a prediction.",
             },
         ],
     }
@@ -148,46 +127,50 @@ def _candidate_rows(field, history, schedule):
     return rows
 
 
-def _final_call(field, finish, simulations):
+def _final_call(field, finish, chances, simulations, players):
     """Name the model's winner from its own simulated finishes, with no betting odds."""
     odds = dict(zip(field.player_display_name, field.market_implied_prob))
     rows = finish.head(10).to_dict("records")
     for row in rows:
         row["market_prob"] = odds[row["name"]]
-    return {"winner": rows[0]["name"], "simulations": simulations, "candidates": rows}
+    # A few finishes, chosen at random by the simulation itself, for the site to play back.
+    samples = chances[players].head(SAMPLES).round(4).to_dict("records")
+    return {"winner": rows[0]["name"], "simulations": simulations, "candidates": rows, "samples": samples}
 
 
 def update(offline=False):
     candidates, schedules, source = _load_field(offline)
     weeks = load_weeks(live=not offline)
-    odds, headlines, posts, buzz = [
-        json.loads((RAW_DIR / f"{name}_2026_w17.json").read_text(encoding="utf-8"))
-        for name in ("odds", "headlines", "x_posts", "buzz")
-    ]
-    scores, method = _narratives(headlines, posts)
-    meta = _metadata(schedules, source, odds, headlines, posts, method)
+    news, market = refresh_headlines(live=not offline), refresh_market(live=not offline)
+    takes = json.loads((RAW_DIR / "takes.json").read_text(encoding="utf-8"))
+    meta = _metadata(schedules, source, market, news)
     remaining = get_remaining_schedule_2026(schedules)
     models = train_models(candidates)
     field = score_candidates(candidates.loc[candidates.season == 2026], *models)
     names = field.player_display_name
     # Keep unavailable prices as JSON null rather than inventing a quote.
-    for key, column in [("implied_prob", "market_implied_prob"), ("american_odds", "market_odds_american")]:
-        values = names.map(lambda name: odds["candidates"].get(name, {}).get(key))
-        field[column] = values.astype(object).where(values.notna(), None)
-    # Leave the score empty for players nobody collected coverage on.
-    buzz_scores = names.map(lambda name: scores.get(name, {}).get("score"))
-    field["narrative_score"] = buzz_scores.astype(object).where(buzz_scores.notna(), None)
-    field["narrative_summary"] = names.map(lambda name: scores.get(name, {}).get("summary", ""))
+    prices = names.map(market["prices"])
+    field["market_implied_prob"] = prices.astype(object).where(prices.notna(), None)
+    covered = names.head(COVERED).tolist()
+    talk = score(news, covered)
+    field["buzz"] = names.map(lambda name: talk.get(name, {}).get("share", 0.0))
+    field["headlines"] = names.map(lambda name: talk.get(name, {}).get("headlines", 0))
     simulator = build_simulator(field, *models, schedules, weeks)
-    finish = simulate_finish(field, models[0], schedules, weeks)
+    finish, chances = simulate_finish(field, models[0], schedules, weeks)
+    listed = [player["name"] for player in simulator["players"]]
+    today = meta["generated_at_utc"][:10]
+    items = [*recent_takes(takes["takes"], today), *pick_headlines(news, listed)]
     dashboard = {
         "meta": meta,
         "candidates": _candidate_rows(field, candidates, remaining),
         "position_bias": position_bias(simulator["aware"]),
         "feature_weights": feature_weights(simulator["aware"]),
         "simulator": simulator,
-        "final_call": _final_call(field, finish, SIMULATIONS),
-        "buzz": buzz,
+        "final_call": _final_call(field, finish, chances, SIMULATIONS, listed),
+        "buzz": {
+            "updated": news["pulled_at_utc"], "headlines": len(news["headlines"]),
+            "poll": takes["poll"], "items": sorted(items, key=lambda i: i["date"], reverse=True),
+        },
         "backtest": loso_backtest(candidates),
     }
     _write_json(PROCESSED / "backtest.json", dashboard["backtest"])
@@ -199,5 +182,5 @@ def update(offline=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--offline", action="store_true", help="Use the local NFL parquet files only")
+    parser.add_argument("--offline", action="store_true", help="Use stored files only, without any downloads")
     update(offline=parser.parse_args().offline)
