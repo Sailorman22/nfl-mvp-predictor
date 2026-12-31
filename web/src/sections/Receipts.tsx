@@ -5,8 +5,8 @@ export function Receipts({ data }: { data: Dashboard }) {
   const { seasons, seasons_tested, top1_correct, top3_correct } = data.backtest;
   const ordered = [...seasons].sort((a, b) => a.season - b.season);
   const [open, setOpen] = useState(ordered[ordered.length - 1]);
-  const weights = [...data.feature_weights].sort((a, b) => b.coefficient - a.coefficient);
-  const heaviest = weights[0].coefficient;
+  const weights = [...data.feature_weights].sort((a, b) => Math.abs(b.coefficient) - Math.abs(a.coefficient));
+  const heaviest = Math.abs(weights[0].coefficient);
   return (
     <div className="wrap">
       <h2>Does this thing <span className="sky">actually work?</span></h2>
@@ -31,10 +31,10 @@ export function Receipts({ data }: { data: Dashboard }) {
           <summary>What the model cares about</summary>
           <ul className="weights">
             {weights.map((w) => (
-              <li key={w.feature}><span>{w.label}</span><i style={{ width: `${Math.max(1, (w.coefficient / heaviest) * 100)}%` }} /></li>
+              <li key={w.feature}><span>{w.label}</span><i className={w.coefficient < 0 ? "hurts" : ""} style={{ width: `${Math.max(1, (Math.abs(w.coefficient) / heaviest) * 100)}%` }} /></li>
             ))}
           </ul>
-          <p>Longer bars move a player's chances more. Betting odds aren't on the list because the model never sees them.</p>
+          <p>Longer bars matter more. Blue helps a player's chances and orange hurts them. It learned all of this from who voters picked, and betting odds aren't on the list because it never sees them.</p>
         </details>
         <details>
           <summary>Where the numbers come from</summary>

@@ -265,6 +265,7 @@ details p, .sources { padding-bottom: 24px; color: var(--soft); }
 .weights { max-width: 720px; padding-bottom: 14px; }
 .weights li { display: grid; grid-template-columns: 220px 1fr; align-items: center; min-height: 32px; font-size: 16px; }
 .weights i { height: 12px; border-radius: 3px; background: var(--sky); }
+.weights .hurts { background: var(--hot); }
 .sources { display: grid; gap: 12px; font-size: 15.5px; }
 .sources b { display: block; color: var(--text); }
 
