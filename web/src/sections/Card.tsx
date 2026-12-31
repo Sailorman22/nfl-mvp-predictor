@@ -5,11 +5,11 @@ import type { Candidate } from "../types";
 
 const closeness = (similarity: number, best: number) => `${Math.round((similarity / best) * 100)}%`;
 
-/** A trading card that leans toward the pointer and spins over to show similar seasons. */
+/** A trading card that leans toward the pointer. A sweep of foil wipes the front away to show similar seasons. */
 export function Card({ c, place, motion }: { c: Candidate; place: number; motion: boolean }) {
   const tilt = useRef<HTMLDivElement>(null);
-  const spin = useRef<HTMLDivElement>(null);
-  const sparks = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const band = useRef<HTMLSpanElement>(null);
   const [flipped, setFlipped] = useState(false);
   const [near, setNear] = useState(false);
 
@@ -62,35 +62,15 @@ export function Card({ c, place, motion }: { c: Candidate; place: number; motion
   }, []);
 
   function flip() {
-    const start = flipped ? 180 : 0;
-    const el = spin.current!;
     setFlipped(!flipped);
-    el.getAnimations().forEach((a) => a.cancel());
-    if (!motion) {
-      el.animate([{ transform: `rotateY(${start}deg)` }, { transform: `rotateY(${start + 180}deg)` }], { duration: 380, easing: "ease-in-out" });
-      return;
-    }
-    el.animate(
-      [
-        { transform: `translate3d(0,0,0) rotateY(${start}deg)`, easing: "cubic-bezier(.4,0,.6,1)" },
-        { transform: `translate3d(0,-14px,70px) rotateZ(-2deg) rotateY(${start + 104}deg)`, offset: 0.42, easing: "cubic-bezier(.2,.6,.4,1)" },
-        { transform: `translate3d(0,0,0) rotateY(${start + 189}deg)`, offset: 0.8, easing: "ease-in-out" },
-        { transform: `translate3d(0,0,0) rotateY(${start + 180}deg)` },
-      ],
-      { duration: 520 },
+    if (!motion) return;
+    // The band rides the edge of the wipe, so both share one duration and easing with the CSS.
+    const path = [{ transform: "translateX(-60%) skewX(-12deg)", opacity: 1 }, { transform: "translateX(310%) skewX(-12deg)", opacity: 1 }];
+    band.current!.animate(flipped ? path.reverse() : path, { duration: 520, easing: "cubic-bezier(.45,.05,.35,1)" });
+    body.current!.animate(
+      [{ transform: "scale(1)" }, { transform: "scale(.965)", offset: 0.3 }, { transform: "scale(1.012)", offset: 0.75 }, { transform: "scale(1)" }],
+      { duration: 560, easing: "ease-out" },
     );
-    [...sparks.current!.children].forEach((spark, i, all) => {
-      const angle = (i / all.length) * Math.PI * 2 + 0.3;
-      const reach = 200 + (i % 3) * 34;
-      spark.animate(
-        [
-          { transform: "translate(0,0) scale(0)", opacity: 1 },
-          { transform: `translate(${Math.cos(angle) * reach * 0.75}px,${Math.sin(angle) * reach}px) scale(1) rotate(${angle}rad)`, opacity: 1, offset: 0.5 },
-          { transform: `translate(${Math.cos(angle) * reach * 0.95}px,${Math.sin(angle) * reach * 1.2 + 50}px) scale(0) rotate(${angle * 2}rad)`, opacity: 0 },
-        ],
-        { duration: 480, delay: 130, easing: "cubic-bezier(.1,.7,.3,1)" },
-      );
-    });
   }
 
   const { primary, secondary } = teamColors(c.team);
@@ -101,11 +81,8 @@ export function Card({ c, place, motion }: { c: Candidate; place: number; motion
 
   return (
     <div className={`card-slot ${near ? "is-near" : ""}`} style={{ "--c1": primary, "--c2": secondary, "--ink": teamInk(c.team) } as CSSProperties}>
-      <div className="sparks" ref={sparks} aria-hidden>
-        {Array.from({ length: 10 }, (_, i) => <i key={i} />)}
-      </div>
       <div className="card-tilt" ref={tilt}>
-        <div className="card-spin" ref={spin} style={{ transform: `rotateY(${flipped ? 180 : 0}deg)` }}>
+        <div className={`card-body ${flipped ? "is-open" : ""}`} ref={body}>
           <button className="face front" onClick={flip} tabIndex={flipped ? -1 : 0} aria-hidden={flipped}
             aria-label={`${c.name}, ${pct(c.mvp_prob)} chance. Flip to see similar seasons.`}>
             <span className="card-art"><span className="foil" /><span className="grid-lines" /><span className="glare" /></span>
@@ -137,6 +114,7 @@ export function Card({ c, place, motion }: { c: Candidate; place: number; motion
               <span className="back-foot"><b>{mvps}</b> of his 10 closest matches won MVP</span>
             </span>
           </button>
+          <span className="sweep" aria-hidden><i ref={band} /></span>
         </div>
       </div>
     </div>
