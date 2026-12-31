@@ -226,6 +226,11 @@ def _label_winners(candidates):
         raise ValueError("Each historical MVP must match exactly one candidate")
     labeled["won_mvp"] = labeled.vote_share.notna().astype(int)
     labeled["vote_share"] = labeled.vote_share.fillna(0.0)
+    # Everyone who received votes, so the model can learn from close seconds too.
+    votes = pd.read_csv(RAW_DIR / "historical_mvp_votes.csv")
+    votes["_name"] = normalize(votes.player_name)
+    labeled = labeled.merge(votes[keys + ["points"]], on=keys, how="left", validate="many_to_one")
+    labeled["vote_points"] = labeled.pop("points").fillna(0.0)
     return labeled.drop(columns="_name")
 
 
@@ -247,6 +252,7 @@ def build_candidates(players: pd.DataFrame, schedules: pd.DataFrame) -> pd.DataF
         raise ValueError("Missing regular-season team record for an MVP candidate")
 
     df["is_qb"] = df.position.eq("QB").astype(int)
+    df["is_receiver"] = df.position.isin(["WR", "TE"]).astype(int)
     df["playoff_seed_inv"] = (8 - df.playoff_seed) / 7
     df["scrimmage_yards"] = df.rushing_yards + df.receiving_yards
     df["total_yards"] = df.passing_yards + df.scrimmage_yards
@@ -262,10 +268,13 @@ def build_candidates(players: pd.DataFrame, schedules: pd.DataFrame) -> pd.DataF
     # Compare production with positional peers. Non-QBs have no CPOE signal,
     # and only the aware model gets an explicit QB indicator.
     df["peer_group"] = df.position.replace({"WR": "WR/TE", "TE": "WR/TE"})
-    features = ["total_epa", "epa_per_play", "total_tds", "total_yards", "cpoe"]
+    features = ["total_epa", "epa_per_play", "total_tds", "total_yards", "cpoe", "turnovers"]
     groups = df.groupby(["season", "peer_group"])[features]
     z = (df[features] - groups.transform("mean")) / groups.transform("std", ddof=0).replace(0, 1)
-    df[["total_epa_z", "epa_per_play_z", "total_tds_z", "volume_z", "cpoe_z"]] = z
+    df[["total_epa_z", "epa_per_play_z", "total_tds_z", "volume_z", "cpoe_z", "turnovers_z"]] = z
+    # Compare each team's record with the rest of that season's candidates.
+    records = df.groupby("season").team_win_pct
+    df["wins_z"] = (df.team_win_pct - records.transform("mean")) / records.transform("std", ddof=0)
     return df
 
 
