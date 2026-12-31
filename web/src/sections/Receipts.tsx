@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import type { Dashboard } from "../types";
 
-export function Receipts({ data }: { data: Dashboard }) {
+export const Receipts = memo(function Receipts({ data }: { data: Dashboard }) {
   const { seasons, seasons_tested, top1_correct, top3_correct, forecast } = data.backtest;
   const ordered = [...seasons].sort((a, b) => a.season - b.season);
   const [open, setOpen] = useState(ordered[ordered.length - 1]);
@@ -57,4 +57,4 @@ export function Receipts({ data }: { data: Dashboard }) {
       </div>
     </div>
   );
-}
+});
