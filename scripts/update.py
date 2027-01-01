@@ -10,7 +10,7 @@ import warnings
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.buzz import pick_headlines, recent_takes, refresh_headlines, refresh_market, score, with_buzz
+from src.buzz import pick_headlines, recent_takes, refresh_headlines, refresh_market, score, with_execs
 from src.data_pipeline import (
     RAW_DIR, build_candidates, get_remaining_schedule_2026, load_data, load_weeks,
 )
@@ -31,7 +31,7 @@ STATS = [
 CANDIDATE_FIELDS = [
     "rank", "player_id", "position", "team", "headshot_url", "games", "team_record",
     "team_win_pct", "playoff_seed", "mvp_prob", "mvp_prob_position_blind", "mvp_prob_today",
-    "mvp_prob_with_buzz", "model_score",
+    "mvp_prob_with_execs", "model_score",
     "market_implied_prob", "buzz", "headlines",
 ]
 
@@ -166,8 +166,7 @@ def update(offline=False):
     field["buzz"] = names.map(lambda name: talk.get(name, {}).get("share", 0.0))
     field["headlines"] = names.map(lambda name: talk.get(name, {}).get("headlines", 0))
     today = meta["generated_at_utc"][:10]
-    mixed = with_buzz(dict(zip(names, field.mvp_prob)), dict(zip(names, field.buzz)), takes["poll"], today)
-    field["mvp_prob_with_buzz"] = names.map(mixed)
+    field["mvp_prob_with_execs"] = names.map(with_execs(dict(zip(names, field.mvp_prob)), takes["poll"]["votes"]))
     simulator = build_simulator(field, *models, schedules, weeks)
     listed = [player["name"] for player in simulator["players"]]
     items = [*recent_takes(takes["takes"], today), *pick_headlines(news, listed)]
@@ -183,6 +182,7 @@ def update(offline=False):
             "poll": takes["poll"], "items": sorted(items, key=lambda i: i["date"], reverse=True),
         },
         "backtest": loso_backtest(candidates),
+        "poll_test": json.loads((PROCESSED / "poll_test.json").read_text(encoding="utf-8")),
     }
     _write_json(PROCESSED / "backtest.json", dashboard["backtest"])
     _write_json(PROCESSED / "dashboard_data.json", dashboard)

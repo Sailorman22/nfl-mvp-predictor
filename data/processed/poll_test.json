@@ -1,0 +1,80 @@
+{
+  "weeks_left": 2,
+  "seasons": [
+    {
+      "season": 2017,
+      "winner": "Tom Brady",
+      "model": "Carson Wentz",
+      "execs": "Tom Brady",
+      "mixed": "Tom Brady",
+      "winner_chance_model": 0.3263,
+      "winner_chance_mixed": 0.3417
+    },
+    {
+      "season": 2018,
+      "winner": "Patrick Mahomes",
+      "model": "Patrick Mahomes",
+      "execs": "Drew Brees",
+      "mixed": "Patrick Mahomes",
+      "winner_chance_model": 0.7137,
+      "winner_chance_mixed": 0.5068
+    },
+    {
+      "season": 2019,
+      "winner": "Lamar Jackson",
+      "model": "Lamar Jackson",
+      "execs": "Lamar Jackson",
+      "mixed": "Lamar Jackson",
+      "winner_chance_model": 0.8325,
+      "winner_chance_mixed": 0.8121
+    },
+    {
+      "season": 2020,
+      "winner": "Aaron Rodgers",
+      "model": "Patrick Mahomes",
+      "execs": "Patrick Mahomes",
+      "mixed": "Patrick Mahomes",
+      "winner_chance_model": 0.0855,
+      "winner_chance_mixed": 0.1791
+    },
+    {
+      "season": 2021,
+      "winner": "Aaron Rodgers",
+      "model": "Aaron Rodgers",
+      "execs": "Aaron Rodgers",
+      "mixed": "Aaron Rodgers",
+      "winner_chance_model": 0.5914,
+      "winner_chance_mixed": 0.5348
+    },
+    {
+      "season": 2022,
+      "winner": "Patrick Mahomes",
+      "model": "Patrick Mahomes",
+      "execs": "Patrick Mahomes",
+      "mixed": "Patrick Mahomes",
+      "winner_chance_model": 0.6061,
+      "winner_chance_mixed": 0.6107
+    },
+    {
+      "season": 2024,
+      "winner": "Josh Allen",
+      "model": "Jared Goff",
+      "execs": "Josh Allen",
+      "mixed": "Josh Allen",
+      "winner_chance_model": 0.1813,
+      "winner_chance_mixed": 0.498
+    },
+    {
+      "season": 2025,
+      "winner": "Matthew Stafford",
+      "model": "Matthew Stafford",
+      "execs": "Matthew Stafford",
+      "mixed": "Matthew Stafford",
+      "winner_chance_model": 0.4457,
+      "winner_chance_mixed": 0.5443
+    }
+  ],
+  "model_correct": 5,
+  "execs_correct": 6,
+  "mixed_correct": 7
+}

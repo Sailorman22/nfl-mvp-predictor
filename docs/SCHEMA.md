@@ -4,7 +4,8 @@
 
 - `mvp_prob` and `mvp_prob_position_blind` come only from the trained models. Each is a player's average chance over the simulated finishes, so everybody's remaining games count. Betting odds never affect them.
 - `mvp_prob_today` is the model's chance if the season ended today.
-- `mvp_prob_with_buzz` is half `mvp_prob` and half talk. Headlines and the executive poll split the talk, and a poll older than 10 days stops counting. It cannot be tested on past seasons.
+- `mvp_prob_with_execs` is half `mvp_prob` and half the share of votes in Tom Pelissero's yearly survey of team executives. The site leads with it.
+- `poll_test` is that mix on past seasons, each frozen with two weeks left and called from earlier seasons only. `scripts/test_exec_mix.py` writes it, and past surveys are in `data/raw/exec_polls.json`.
 - `historical_comps` are the 10 closest seasons since 1999 at the same position. `awards` lists `MVP` and `OPOY` wins.
 - `buzz` is the share of the last week's MVP headlines that name a player, from one search that names nobody. It never affects `mvp_prob`.
 - `simulator.seeds` has one row for every combination of the listed `games`. Bit *i* of the row number is set when the home team wins game *i*. Each digit is a team's playoff seed, in `teams` order, and 8 means it misses the playoffs. Unlisted games go to the likelier winner.
@@ -47,7 +48,7 @@
       "mvp_prob": 0.327,
       "mvp_prob_position_blind": 0.334,
       "mvp_prob_today": 0.325,
-      "mvp_prob_with_buzz": 0.344,
+      "mvp_prob_with_execs": 0.342,
       "model_score": 8.961,
       "market_implied_prob": 0.632,
       "buzz": 0.63,

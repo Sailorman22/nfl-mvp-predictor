@@ -87,13 +87,23 @@ def test_same_limit_for_every_player():
     assert [p["player"] for p in picks] == ["Brock Purdy", "Josh Allen"]
 
 
-def test_mix_with_buzz():
-    model = {"A": 0.6, "B": 0.4}
-    poll = {"published": "2027-01-01", "votes": {"B": 25}}
-    fresh = buzz.with_buzz(model, {"A": 0.5, "B": 0.5}, poll, "2027-01-05")
-    assert fresh["A"] == pytest.approx((0.6 + (0.5 + 0) / 2) / 2)
-    assert sum(fresh.values()) == pytest.approx(1)
-    # An old poll stops counting, and with no talk at all the model stands alone.
-    stale = buzz.with_buzz(model, {"A": 0.5, "B": 0.5}, poll, "2027-01-20")
-    assert stale["A"] == pytest.approx(0.55)
-    assert buzz.with_buzz(model, {}, poll, "2027-01-20") == model
+def test_mix_with_execs():
+    model = {"A": 0.6, "B": 0.3, "C": 0.1}
+    mixed = buzz.with_execs(model, {"B": 15, "C": 5, "A defender": 5})
+    assert mixed == pytest.approx({"A": 0.3, "B": 0.525, "C": 0.175})
+    assert sum(mixed.values()) == pytest.approx(1)
+    # Without a survey, or with votes only for outsiders, the model stands alone.
+    assert buzz.with_execs(model, {}) == buzz.with_execs(model, {"A defender": 5}) == model
+
+
+def test_past_surveys_and_their_results():
+    raw = json.loads((buzz.RAW_DIR / "exec_polls.json").read_text(encoding="utf-8"))["polls"]
+    saved = json.loads((buzz.RAW_DIR.parent / "processed" / "poll_test.json").read_text(encoding="utf-8"))
+    assert [str(row["season"]) for row in saved["seasons"]] == list(raw)
+    voters = {"2017": 14, "2018": 22, "2019": 24, "2020": 22, "2021": 23, "2022": 26, "2024": 27, "2025": 30}
+    assert {year: sum(poll["votes"].values()) for year, poll in raw.items()} == voters
+    for row in saved["seasons"]:
+        votes = raw[str(row["season"])]["votes"]
+        assert row["execs"] == max(votes, key=votes.get)
+    for who in ("model", "execs", "mixed"):
+        assert saved[f"{who}_correct"] == sum(row[who] == row["winner"] for row in saved["seasons"])

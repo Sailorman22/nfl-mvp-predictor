@@ -1,0 +1,13 @@
+{
+ "note": "Tom Pelissero's yearly survey of NFL executives, published with about two weeks left in the regular season. No 2023 edition was found. In 2016 Ezekiel Elliott won it, but the vote counts were not found.",
+ "polls": {
+  "2017": {"url": "https://nfl.com/news/nfl-execs-weigh-in-on-year-end-awards-plus-five-big-questions-0ap3000000896463", "votes": {"Tom Brady": 5, "Antonio Brown": 3, "Carson Wentz": 2, "Case Keenum": 1, "Le'Veon Bell": 1, "Todd Gurley": 1, "Russell Wilson": 1}},
+  "2018": {"url": "https://www.nfl.com/news/nfl-execs-pick-major-awards-who-s-mvp-rookies-of-the-year-0ap3000001001913", "votes": {"Drew Brees": 10, "Patrick Mahomes": 6, "Philip Rivers": 3, "Todd Gurley": 1, "Aaron Donald": 1, "Khalil Mack": 1}},
+  "2019": {"url": "https://nfl.com/news/nfl-execs-pick-awards-who-s-mvp-dpoy-coach-of-the-year-0ap3000001089417", "votes": {"Lamar Jackson": 19, "Russell Wilson": 5}},
+  "2020": {"url": "https://amp.nfl.com/news/nfl-execs-vote-on-awards-who-s-mvp-coach-of-the-year", "votes": {"Patrick Mahomes": 13, "Aaron Rodgers": 6, "Josh Allen": 2, "Derrick Henry": 1}},
+  "2021": {"url": "https://amp.nfl.com/news/nfl-execs-vote-on-awards-who-s-mvp-defensive-player-of-the-year-offensive-rookie", "votes": {"Aaron Rodgers": 11, "Jonathan Taylor": 8, "Tom Brady": 2, "Justin Herbert": 1, "Cooper Kupp": 1}},
+  "2022": {"url": "https://amp.nfl.com/news/nfl-execs-vote-on-awards-who-takes-home-mvp-defensive-player-of-the-year-coach-o", "votes": {"Patrick Mahomes": 16, "Jalen Hurts": 6.5, "Josh Allen": 2, "Joe Burrow": 1, "Justin Jefferson": 0.5}},
+  "2024": {"url": "https://amp.nfl.com/news/nfl-executives-vote-on-2024-nfl-season-awards", "votes": {"Josh Allen": 22, "Lamar Jackson": 2, "Saquon Barkley": 2, "Joe Burrow": 1}},
+  "2025": {"url": "https://bleacherreport.com/articles/25338283-nfl-mvp-top-rookies-and-more-2025-award-votes-revealed-insiders-poll-execs", "votes": {"Matthew Stafford": 18, "Drake Maye": 5, "Josh Allen": 4, "Myles Garrett": 2, "Justin Herbert": 1}}
+ }
+}

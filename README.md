@@ -8,7 +8,7 @@ It started with one question: can Seahawks receiver Jaxon Smith-Njigba become th
 
 ## What it does
 - **Ranks the race** from stats and team record. Each chance is an average over 1,000,000 simulated finishes, so games still to play count for everybody. Betting odds are never used in a prediction.
-- **Mixes in the buzz** if you ask it to: half model, half headlines and team executives. Nobody kept old headlines, so this version is untested and always shown separately.
+- **Leads with a mix** of half model and half team executives, from a survey published every December. The model alone is one tap away.
 - **Shows the position bias.** Two models, one that knows who plays quarterback and one that doesn't.
 - **Finds similar seasons** among 2,471 since 1999, matched by position, with MVP and OPOY winners labelled.
 - **Lets you finish the season.** Change stats for several players and pick the remaining games. Playoff seeds follow the NFL's tie-break rules, so impossible finishes never appear.
@@ -21,7 +21,7 @@ It started with one question: can Seahawks receiver Jaxon Smith-Njigba become th
 - **MVP votes (1999-2025):** every player who received votes, in `data/raw/historical_mvp_votes.csv`. The numbers originate from Pro-Football-Reference and were collected by [jjrawci/NFL-mvp-model](https://github.com/jjrawci/NFL-mvp-model). They match the winners on Wikipedia and two other vote lists.
 - **Media buzz (daily):** the share of the past week's MVP headlines that name each player. One Google News search for "NFL MVP" covers everybody, and wording makes no difference (`src/buzz.py`).
 - **Prediction market (daily):** Polymarket prices, shown for comparison only.
-- **Quotes and executive poll:** picked by hand in `data/raw/takes.json`, each linked to its source.
+- **Quotes and executive poll:** picked by hand in `data/raw/takes.json`, each linked to its source. Past executive polls are in `data/raw/exec_polls.json`.
 
 ## The model
 `src/model.py` fits a multinomial choice model: each season, voters split their votes among that season's candidates. It learns from full vote counts instead of only the winners, so a close second teaches it more than last place.
@@ -39,7 +39,19 @@ The model was locked on December 30, 2026, before Week 17. A last idea, a penalt
 
 Those tests use finished seasons. Replaying each season with two weeks to go is harder. Scoring the stats as they stood found the eventual MVP first in 16 of 27 seasons, and averaging over the games left found him in 20. Using only earlier seasons, both got 12 of 19. That is why the site publishes the average.
 
-It has missed the last three MVPs. In 2025 it took Drake Maye over Matthew Stafford, who won by about half a point of the vote. In 2024 it took Jared Goff, whose team won 15 games, over Josh Allen. In 2023 it took Christian McCaffrey, though no running back has won since 2012.
+### Adding the executives
+Stats can't show who voters have settled on. Tom Pelissero surveys NFL executives every December, so `scripts/test_exec_mix.py` froze eight past seasons with two weeks left and called each one from earlier seasons only. The mix was fixed at half and half before the test.
+
+| Two weeks left, 2017-2022, 2024 and 2025 | First pick right |
+|---|---|
+| Model alone | 5 of 8 |
+| Executives alone | 6 of 8 |
+| Half and half | 7 of 8 |
+
+The mix got 2024 (Josh Allen) and 2025 (Matthew Stafford). It missed 2020, when both sides liked Patrick Mahomes over Aaron Rodgers. Eight seasons is a small sample. No 2023 survey was found. The 2016 survey, whose vote counts were not found, was won by Ezekiel Elliott, and Matt Ryan won MVP.
+
+### Where the model falls short
+On finished seasons it has missed the last three MVPs. In 2025 it took Drake Maye over Matthew Stafford, who won by about half a point of the vote. In 2024 it took Jared Goff, whose team won 15 games, over Josh Allen. In 2023 it took Christian McCaffrey, though no running back has won since 2012.
 
 Counting recent seasons even more (a half-life of four years) was tested in January 2027. It was slightly better on finished seasons but worse with two weeks to go, so it was left out.
 
