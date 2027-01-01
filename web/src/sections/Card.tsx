@@ -1,124 +1,83 @@
 import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
+import { animate, cross, wobble } from "../board/ink";
 import { headshot, num, pct } from "../lib/format";
-import { teamColors, teamInk } from "../lib/teams";
+import { teamColors } from "../lib/teams";
 import type { Candidate } from "../types";
 
-const closeness = (similarity: number, best: number) => `${Math.round((similarity / best) * 100)}%`;
+// A different play is sketched behind each player.
+const PLAYS = [
+  "M40 430C40 330 60 300 120 260L230 120M330 440L330 330L180 240M200 450L200 300",
+  "M60 440L60 250L210 110M190 450C190 350 300 330 330 200M340 440L300 360",
+  "M50 440L50 330L200 300M200 450L200 230L330 90M350 440C350 330 290 300 250 300",
+];
+const DEFENSE = [[90, 190], [200, 150], [300, 250], [150, 330], [350, 130]];
 
-/** A trading card that leans toward the pointer. A sweep of foil wipes the front away to show similar seasons. */
+/** A card pinned to the board. An eraser wipes the front away to show similar seasons. */
 export const Card = memo(function Card({ c, place, motion }: { c: Candidate; place: number; motion: boolean }) {
-  const tilt = useRef<HTMLDivElement>(null);
-  const body = useRef<HTMLDivElement>(null);
-  const band = useRef<HTMLSpanElement>(null);
-  const [flipped, setFlipped] = useState(false);
-  const [near, setNear] = useState(false);
+  const [open, setOpen] = useState(false);
+  const front = useRef<HTMLSpanElement>(null);
+  const eraser = useRef<HTMLSpanElement>(null);
+  const stop = useRef(() => {});
+  useEffect(() => () => stop.current(), []);
 
-  // A small spring keeps the lean smooth, and stops running once the card settles.
-  useEffect(() => {
-    const el = tilt.current!;
-    let frame = 0;
-    const now = { x: 0, y: 0, on: 0 };
-    const goal = { x: 0, y: 0, on: 0 };
-    const speed = { x: 0, y: 0 };
-    const step = () => {
-      for (const k of ["x", "y"] as const) {
-        speed[k] = (speed[k] + (goal[k] - now[k]) * 0.14) * 0.74;
-        now[k] += speed[k];
-      }
-      now.on += (goal.on - now.on) * 0.14;
-      el.style.transform = `rotateX(${(-now.y * 17).toFixed(2)}deg) rotateY(${(now.x * 21).toFixed(2)}deg) scale(${(1 + now.on * 0.035).toFixed(4)})`;
-      el.style.setProperty("--x", now.x.toFixed(3));
-      el.style.setProperty("--y", now.y.toFixed(3));
-      el.style.setProperty("--on", now.on.toFixed(3));
-      const settled = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) + Math.abs(speed.x) + Math.abs(speed.y) + Math.abs(goal.on - now.on) < 0.004;
-      frame = settled ? 0 : requestAnimationFrame(step);
+  function wipe() {
+    const next = !open;
+    setOpen(next);
+    stop.current();
+    const face = front.current!;
+    const rub = eraser.current!;
+    const { clientWidth: w, clientHeight: h } = face;
+    const at = (t: number) => {
+      const q = next ? t : 1 - t;
+      // A ragged edge follows the eraser as it scrubs across.
+      const edge = Array.from({ length: 13 }, (_, j) => `${q * 118 - 9 + Math.sin(j * 2.1 + q * 9) * 4}% ${(j / 12) * 100}%`);
+      face.style.clipPath = q <= 0 ? "none" : `polygon(${edge.join(",")},110% 100%,110% 0)`;
+      face.style.visibility = q >= 1 ? "hidden" : "visible";
+      rub.style.opacity = String(t > 0.9 ? (1 - t) * 10 : 1);
+      rub.style.transform = `translate(${q * w * 1.1 - w * 0.05}px,${h * (0.5 + 0.4 * Math.sin(t * 21))}px)`;
     };
-    const wake = () => {
-      if (!frame) frame = requestAnimationFrame(step);
-    };
-    const hit = el.parentElement!;
-    const move = (e: PointerEvent) => {
-      // A finger on the card is usually just scrolling past it.
-      if (e.pointerType === "touch") return;
-      const box = hit.getBoundingClientRect();
-      goal.x = Math.max(-1, Math.min(1, ((e.clientX - box.left) / box.width) * 2 - 1));
-      goal.y = Math.max(-1, Math.min(1, ((e.clientY - box.top) / box.height) * 2 - 1));
-      goal.on = 1;
-      setNear(true);
-      wake();
-    };
-    const leave = () => {
-      goal.x = goal.y = goal.on = 0;
-      setNear(false);
-      wake();
-    };
-    hit.addEventListener("pointermove", move);
-    hit.addEventListener("pointerleave", leave);
-    hit.addEventListener("pointercancel", leave);
-    return () => {
-      cancelAnimationFrame(frame);
-      hit.removeEventListener("pointermove", move);
-      hit.removeEventListener("pointerleave", leave);
-      hit.removeEventListener("pointercancel", leave);
-    };
-  }, []);
-
-  function flip() {
-    setFlipped(!flipped);
-    if (!motion) return;
-    // The band rides the edge of the wipe, so both share one duration and easing with the CSS.
-    const path = [{ transform: "translateX(-60%) skewX(-12deg)", opacity: 1 }, { transform: "translateX(310%) skewX(-12deg)", opacity: 1 }];
-    band.current!.animate(flipped ? path.reverse() : path, { duration: 520, easing: "cubic-bezier(.45,.05,.35,1)" });
-    body.current!.animate(
-      [{ transform: "scale(1)" }, { transform: "scale(.965)", offset: 0.3 }, { transform: "scale(1.012)", offset: 0.75 }, { transform: "scale(1)" }],
-      { duration: 560, easing: "ease-out" },
-    );
+    if (motion) stop.current = animate(680, at);
+    else at(1);
   }
 
-  const { primary, secondary } = teamColors(c.team);
   const comps = c.historical_comps;
   const mvps = comps.filter((s) => s.awards.includes("MVP")).length;
   const yards = c.position === "WR" || c.position === "TE" ? c.stats.receiving_yards
     : c.stats.passing_yards + c.stats.rushing_yards + c.stats.receiving_yards;
-
+  const defense = DEFENSE.map(([x, y], k) => cross(x + place * 9, y - place * 14, 11, k + place)).join("");
   return (
-    <div className={`card-slot ${near ? "is-near" : ""}`} style={{ "--c1": primary, "--c2": secondary, "--ink": teamInk(c.team) } as CSSProperties}>
-      <div className="card-tilt" ref={tilt}>
-        <div className={`card-body ${flipped ? "is-open" : ""}`} ref={body}>
-          <button className="face front" onClick={flip} tabIndex={flipped ? -1 : 0} aria-hidden={flipped}
-            aria-label={`${c.name}, ${pct(c.mvp_prob)} chance. Flip to see similar seasons.`}>
-            <span className="card-art"><span className="foil" /><span className="grid-lines" /><span className="glare" /></span>
-            <span className="card-place" aria-hidden>{place}</span>
-            <img src={headshot(c.headshot_url, 640)} alt="" loading="lazy" decoding="async" />
-            <span className="plate">
-              <span>
-                <strong>{c.name}</strong>
-                <small>{c.position}, {c.team} ({c.team_record})</small>
-                <small>{num(yards)} yards, {c.stats.total_tds} TDs</small>
-              </span>
-              <b>{pct(c.mvp_prob)}</b>
+    <button className="card" aria-pressed={open} onClick={wipe} style={{ "--c": teamColors(c.team).primary } as CSSProperties}
+      aria-label={open ? `Seasons like ${c.name}'s: ${comps.slice(0, 5).map((s) => `${s.player} ${s.season}`).join(", ")}. Show his card again.`
+        : `${c.name}, ${pct(c.mvp_prob)} chance. Show similar seasons.`}>
+      <span className="face back">
+        <strong className="h3">Seasons like his</strong>
+        <span className="comps">
+          {comps.slice(0, 5).map((s, k) => (
+            <span className="comp" key={`${s.player}${s.season}`}>
+              <b>{s.season}</b>
+              <span>{s.player}<small>{num(s.yards)} yards, {s.tds} TDs</small></span>
+              {s.awards.includes("MVP") && <em>MVP!</em>}
+              <svg viewBox="0 0 300 7" preserveAspectRatio="none" aria-hidden>
+                <path d={`M1 4Q${(s.similarity / comps[0].similarity) * 130} ${3 + wobble(k, 1)} ${(s.similarity / comps[0].similarity) * 298} 4`} />
+              </svg>
             </span>
-          </button>
-          <button className="face back" onClick={flip} tabIndex={flipped ? 0 : -1} aria-hidden={!flipped} aria-label={`Flip ${c.name} back over`}>
-            <span className="card-art"><span className="foil" /></span>
-            <span className="back-body">
-              <strong className="back-title">He's playing like…</strong>
-              {comps.slice(0, 5).map((s, i) => (
-                <span className="comp" key={`${s.player}${s.season}`} style={{ "--w": closeness(s.similarity, comps[0].similarity), "--i": i } as CSSProperties}>
-                  <span className="comp-year">’{String(s.season).slice(2)}</span>
-                  <span className="comp-who">
-                    <strong>{s.player}</strong>
-                    <small>{num(s.yards)} yards, {s.tds} TDs</small>
-                  </span>
-                  {s.awards.length > 0 && <em className={s.awards.includes("MVP") ? "award mvp" : "award"}>{s.awards.join(" + ")}</em>}
-                </span>
-              ))}
-              <span className="back-foot"><b>{mvps}</b> of his 10 closest matches won MVP</span>
-            </span>
-          </button>
-          <span className="sweep" aria-hidden><i ref={band} /></span>
-        </div>
-      </div>
-    </div>
+          ))}
+        </span>
+        <span className="foot"><b>{mvps}</b> of his 10 closest matches won MVP</span>
+      </span>
+      <span className="face front" ref={front}>
+        <svg viewBox="0 0 400 540" preserveAspectRatio="xMidYMid slice" aria-hidden><path d={PLAYS[place % PLAYS.length]} /><path d={defense} /></svg>
+        <img src={headshot(c.headshot_url, 640)} alt="" loading="lazy" decoding="async" />
+        <span className="plate">
+          <span>
+            <strong>{c.name}</strong>
+            <small>{c.position}, {c.team} ({c.team_record})</small>
+            <small>{num(yards)} yards, {c.stats.total_tds} TDs</small>
+          </span>
+          <b>{pct(c.mvp_prob)}</b>
+        </span>
+      </span>
+      <span className="eraser" ref={eraser} />
+    </button>
   );
 });

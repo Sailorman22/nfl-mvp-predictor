@@ -1,4 +1,4 @@
-// NFL team colors, plus a version of each that stays readable on a dark page.
+// NFL team colors. They appear only on magnets, cards and the buzz lines.
 
 export interface TeamColors {
   primary: string;
@@ -48,32 +48,4 @@ const FALLBACK: TeamColors = { primary: "#27405f", secondary: "#a3b3c8" };
 export function teamColors(team: string | null | undefined): TeamColors {
   const key = (team ?? "").toUpperCase();
   return TEAM_COLORS[ALIASES[key] ?? key] ?? FALLBACK;
-}
-
-/** Relative luminance (WCAG) of a #rrggbb color. */
-function luminance(hex: string): number {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
-  if (!m) return 0;
-  const n = parseInt(m[1], 16);
-  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
-}
-
-/** A bright version of the team's main color that reads clearly on near-black. */
-export function teamInk(team: string): string {
-  const { primary, secondary } = teamColors(team);
-  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  const chroma = (hex: string) => Math.max(...rgb(hex)) - Math.min(...rgb(hex));
-  // Navy and black sides disappear at night, so those teams use their other color.
-  const c = rgb(chroma(primary) >= 100 || chroma(primary) > chroma(secondary) ? primary : secondary);
-  const peak = Math.max(...c);
-  if (chroma(primary) < 30 && chroma(secondary) < 30) return "#d5dbe0";
-  // Stretch to full brightness first to keep the hue, then mix in white as needed.
-  let vivid = c.map((v) => (v * 255) / peak);
-  const hex = () => `#${vivid.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
-  while (luminance(hex()) < 0.3) vivid = vivid.map((v) => v + (255 - v) * 0.06);
-  return hex();
 }

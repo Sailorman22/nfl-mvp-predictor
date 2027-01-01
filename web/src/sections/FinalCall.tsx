@@ -1,98 +1,68 @@
-import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Board, BoardOptions } from "../board/board";
+import type { Runner } from "../board/formation";
+import { animate, ease } from "../board/ink";
+import { PlayBoard } from "../board/PlayBoard";
+import { Disc } from "../components";
 import { collapsePath, pathToFirst, type Collapse, type Path } from "../lib/engine";
-import { headshot, lastName, list, num, pct, plural } from "../lib/format";
+import { lastName, list, num, pct, plural } from "../lib/format";
 import { whenIdle } from "../lib/motion";
-import { teamColors, teamInk } from "../lib/teams";
 import type { Dashboard, SimPlayer } from "../types";
 
-/** The reveal: real simulated finishes play on the field while the full tally counts up, then the winner runs it in. */
-export const FinalCall = memo(function FinalCall({ data, motion, onSample, onWinner }: {
-  data: Dashboard;
-  motion: boolean;
-  onSample: (chances: Record<string, number> | null) => void;
-  onWinner: (name: string | null, colors: string[]) => void;
-}) {
+/** Every simulated finish is drawn along its winner's route, so the favorites' routes fill with ink. */
+export const FinalCall = memo(function FinalCall({ data, runners, motion }: { data: Dashboard; runners: Runner[]; motion: boolean }) {
   const call = data.final_call;
   const [stage, setStage] = useState<"idle" | "rolling" | "done">("idle");
-  const [turn, setTurn] = useState(0);
-  const timer = useRef(0);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const board = useRef<Board | null>(null);
+  const ready = useCallback((b: Board | null) => void (board.current = b), []);
+  const stop = useRef(() => {});
+  useEffect(() => () => stop.current(), []);
 
-  const winner = data.candidates.find((c) => c.name === call.winner)!;
-  const top = call.candidates[0];
+  const shares = useMemo(() => {
+    const leads = new Map(call.candidates.map((c) => [c.name, c.lead_share * 100]));
+    return Object.fromEntries(runners.map((r) => [r.name, leads.get(r.name) ?? 0]));
+  }, [call, runners]);
+  const nothing = useMemo(() => Object.fromEntries(runners.map((r) => [r.name, 0])), [runners]);
+  const options = useMemo<BoardOptions>(() => ({
+    top: 0.2, foot: 0.12, strokes: 420, yards: Math.max(30, Math.max(...Object.values(shares)) * 1.05),
+    label: (share) => num((share / 100) * call.simulations),
+  }), [call, shares]);
+
+  const [top, next] = call.candidates;
+  const close = top.lead_share - next.lead_share < 0.05;
   const right = data.backtest;
-  const steps = call.samples.length;
-  const sample = call.samples[Math.min(turn, steps - 1)];
-  const people = new Map(data.simulator.players.map((p) => [p.name, p]));
-  // Everybody who ended up as the favorite at least once, however rarely.
-  const tally = call.candidates.filter((c) => c.leads > 0 && people.has(c.name)).slice(0, 6);
-  const progress = stage === "done" ? 1 : (turn + 1) / (steps + 1);
 
   function finish() {
-    onSample(null);
     setStage("done");
-    const { primary, secondary } = teamColors(winner.team);
-    onWinner(winner.name, [primary, secondary, "#ffd21f", "#ffffff"]);
+    board.current?.move(shares, 0);
+    board.current?.circle(top.name, motion ? 700 : 0);
   }
-  function roll() {
-    onWinner(null, []);
+  function play() {
+    stop.current();
+    board.current?.circle(null, 0);
     if (!motion) return finish();
     setStage("rolling");
-    const step = (n: number) => {
-      if (n >= steps) return finish();
-      setTurn(n);
-      onSample(call.samples[n].chances);
-      // Linger when somebody other than the front-runners steals one.
-      const rare = !call.candidates.slice(0, 2).some((c) => c.name === call.samples[n].winner);
-      timer.current = window.setTimeout(() => step(n + 1), rare ? 620 : 170);
-    };
-    step(0);
+    stop.current = animate(3400, (t) => {
+      // A few finishes trickle in first, then they pour.
+      const e = 0.5 * t * t + 0.5 * ease(t);
+      board.current?.move(Object.fromEntries(Object.entries(shares).map(([name, s]) => [name, s * e])), 0);
+    }, finish);
   }
 
   return (
-    <div className="call">
-      <h2>OK, so who <span className="hot">actually</span> wins?</h2>
-      {stage === "idle" && (
-        <>
-          <p className="sub">Enough hedging. The model played out the rest of the season {num(call.simulations)} times, and it's ready to name a name.</p>
-          <button className="btn big" onClick={roll}>Make the call</button>
-        </>
-      )}
-      {stage === "rolling" && (
-        <div className="reveal is-rolling" style={{ "--ink": teamInk(people.get(sample.winner)!.team) } as CSSProperties}>
-          <strong>{lastName(sample.winner)}</strong>
-          <p>is the favorite in finish No. {num(sample.finish)}</p>
+    <section id="call">
+      <div className="copy">
+        <div aria-live="polite">
+          <h2>{stage === "idle" ? "So who actually wins?" : stage === "rolling" ? "Playing it out" : close ? `${top.name}, by a nose` : `${top.name} wins it`}</h2>
+          {stage === "done" ? (
+            <p>He ends up the model's favorite in <b>{num(top.leads)}</b> of {num(call.simulations)} finishes. {next.name} does in {num(next.leads)}.</p>
+          ) : <p>The model played out the rest of the season {num(call.simulations)} times. Every finish is a stroke along its winner's route.</p>}
+          {stage === "done" && <p className="fine">That counts how often he ends up the favorite. It isn't his chance of winning MVP, which is {pct(top.avg_prob)}.{top.market_prob !== null && ` Betting markets give him ${Math.round(top.market_prob * 100)}%, but the model never got to peek.`} Its top pick has been right in {right.top1_correct} of the last {right.seasons_tested} seasons, so no parade just yet.</p>}
         </div>
-      )}
-      {stage === "done" && (
-        <div className="reveal is-done" style={{ "--ink": teamInk(winner.team) } as CSSProperties} aria-live="polite">
-          <strong>{winner.name}</strong>
-          <p>The favorite in <b>{Math.round(top.lead_share * 100)}%</b> of {num(call.simulations)} finishes. That's our pick.</p>
-        </div>
-      )}
-      {stage !== "idle" && (
-        <ol className="tally" aria-label="How often each player ends up as the favorite">
-          {tally.map((c) => (
-            <li key={c.name} className={stage === "rolling" && c.name === sample.winner ? "is-up" : ""}
-              style={{ "--ink": teamInk(people.get(c.name)!.team), "--w": (c.leads * progress) / top.leads } as CSSProperties}>
-              <span>{lastName(c.name)}</span><i /><b>{num(c.leads * progress)}</b>
-            </li>
-          ))}
-        </ol>
-      )}
-      {stage === "done" && (
-        <>
-          <p className="fine">
-            This counts how often each player ends up as the favorite. It isn't his chance of winning MVP.
-          </p>
-          <p className="fine">
-            {top.market_prob !== null && <>Betting markets give him {Math.round(top.market_prob * 100)}%, but the model never got to peek. </>}
-            Its top pick has been right in {right.top1_correct} of the last {right.seasons_tested} seasons, so no parade just yet.
-          </p>
-          <button className="btn ghost" onClick={roll}>Run it back</button>
-        </>
-      )}
-    </div>
+        <button className="go" onClick={play} disabled={stage === "rolling"}>{stage === "done" ? "Play them again" : "Play the finishes"}</button>
+      </div>
+      <PlayBoard runners={runners} start={nothing} options={options} onReady={ready} />
+    </section>
   );
 });
 
@@ -130,7 +100,7 @@ function disaster(p: SimPlayer, fall: Collapse, above: number) {
     : <>{who}{mate} He'd still need <b>{yards} yards a game</b>, {tds}, no turnovers and {p.team} winning out.</>;
 }
 
-const VERDICT = { reach: "Could happen", long: "Long shot", miracle: "Needs a miracle", none: "Not this year", chaos: "Total chaos only", ahead: "" };
+const VERDICT = { reach: "could happen", long: "long shot", miracle: "needs a miracle", none: "not this year", chaos: "total chaos only", ahead: "" };
 /** Needing rivals to collapse is a long shot, even when his own numbers are realistic. */
 const verdict = (path: Path, fall: Collapse | null) =>
   path.level === "reach" && path.loseOut.length + path.goQuiet.length > 0 ? "long"
@@ -151,27 +121,32 @@ export const Paths = memo(function Paths({ data }: { data: Dashboard }) {
   const [open, setOpen] = useState(rows[0]?.name ?? "");
   const teams = new Map(sim.players.map((p) => [p.name, p.team]));
   return (
-    <div className="wrap">
-      <h2>So you're telling me there's a <span className="grass">chance</span></h2>
-      <p className="sub">Two ways everyone else can still steal it: take it, or have the guys above them collapse. A collapse means losing out with less than half the usual yards, no touchdowns and a pile of turnovers.</p>
-      <ul className="paths">
-        {rows.map((p, i) => {
-          const { path, fall } = found[p.name] ?? { path: null, fall: null };
-          return (
-          <li key={p.name} className={`path is-${path ? verdict(path, fall) : "none"} ${open === p.name ? "is-open" : ""}`} style={{ "--ink": teamInk(p.team), "--c1": teamColors(p.team).primary } as CSSProperties}>
-            <button className="path-head" aria-expanded={open === p.name} onClick={() => setOpen(open === p.name ? "" : p.name)}>
-            <span className="path-face"><img src={headshot(p.headshot_url, 320)} alt="" loading="lazy" /></span>
-            <span className="path-who"><strong>{p.name}</strong><span>{pct(chance.get(p.name)!)} today</span></span>
-            </button>
-            {path && <div className="ways">
-              <p><strong>{path.loseOut.length + path.goQuiet.length > 0 ? "Best shot" : "Take it"}</strong><span>{path.level === "none" ? "Not happening. We tried record games and rivals losing out, and he still came up short." : story(p, path, teams)}</span></p>
-              {fall && <p><strong>Collapse</strong><span>{disaster(p, fall, i + 1)}</span></p>}
-            </div>}
-            {path && <em>{VERDICT[verdict(path, fall)]}</em>}
-          </li>
-          );
-        })}
-      </ul>
-    </div>
+    <section id="paths" className="pane">
+      <div className="wrap">
+        <h2>What everyone else needs</h2>
+        <p>Two ways to steal it: take it, or have the men ahead collapse. A collapse means losing out with less than half the usual yards, no touchdowns and a pile of turnovers.</p>
+        <ul className="paths">
+          {rows.map((p, i) => {
+            const { path, fall } = found[p.name] ?? { path: null, fall: null };
+            const level = path ? verdict(path, fall) : "ahead";
+            return (
+              <li key={p.name} className={open === p.name ? "is-open" : ""}>
+                <button className="path-head" aria-expanded={open === p.name} onClick={() => setOpen(open === p.name ? "" : p.name)}>
+                  <Disc player={p} />
+                  <span><strong className="h3">{p.name}</strong><small>{pct(chance.get(p.name)!)} today</small></span>
+                  <em className={level === "reach" || level === "long" ? "" : "no"}>{VERDICT[level]}</em>
+                </button>
+                {path && (
+                  <div className="ways">
+                    <p>{path.level === "none" ? "Not happening on his own. We tried record games and rivals losing out, and he still came up short." : story(p, path, teams)}</p>
+                    {fall && <p>{disaster(p, fall, i + 1)}</p>}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
   );
 });

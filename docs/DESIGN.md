@@ -1,32 +1,34 @@
-# The Field: dashboard redesign
+# The Whiteboard
 
-**Why.** The old page asked "Can JSN win MVP?" before anyone knew there was a race, and buried its best ideas in a grid of cards. The new one opens on the whole race and lets JSN's case reveal itself.
+**Why.** The first version, a 3D night field, was loud. This one should feel elegant and premium while keeping the motion and the football.
 
 **For.** Anyone curious about sports, tech, or both. They should be impressed in five seconds and never need a glossary.
 
-**The idea.** A 3D night field where a 1% MVP chance is one yard. Scrolling flies the camera, and changing a stat moves the player.
+**The idea.** A coach's whiteboard where every chart is a play. Players are photo magnets, and each route runs one yard per 1% MVP chance.
 
 ## The page
-1. **The race.** Everyone runs out to their real percentage.
-2. **The cards.** Holographic top three that tilt and flip to the past seasons each player resembles.
-3. **Position bias.** One switch. JSN's story lands here: 6th with position counted, 2nd without.
-4. **The simulator.** Edit several players at once and pick winners of the remaining games.
-5. **The final call.** Real simulated finishes play out on the field, the winner runs it into the end zone, and everyone else sees what they need.
-6. **The buzz.** Headlines, the model and team executives as three plain ranked lists, then linked quotes.
-7. **The receipts.** How often the model has been right, and where the data comes from.
+1. **The race.** Routes draw themselves upfield. A switch mixes in the buzz.
+2. **The cards.** Pinned up with magnets. An eraser wipes one clean to show similar seasons.
+3. **Position bias.** A defender sits on Jaxon Smith-Njigba's slant. Turn the bias off and he runs a sluggo past him.
+4. **The simulator.** Change stats and results, and the routes redraw.
+5. **The final call.** Every simulated finish is a stroke along its winner's route. The winner gets circled.
+6. **What everyone else needs.** Each player's way to first, by his own play or a collapse ahead of him.
+7. **The buzz.** One marker line per player runs through headlines, the model and team executives.
+8. **The receipts.** A check or an X for every season since 1999.
 
 ## Rules
-- **No betting odds in any prediction.** Odds appear once, as a comparison with the final call.
-- **Only possible futures.** People pick real remaining games, both teams cannot win the same game, and playoff seeds come from the league's tie-break rules. Seattle cannot reach the No. 1 seed, so the site never offers it.
-- **Player numbers stop at NFL single-game records.**
-- **Comps cover every qualifying season since 1999**, matched within position, with MVP and OPOY winners labelled.
-- **Light enough for a laptop without a graphics card.** The scene draws only while something moves and lowers its own resolution if it falls behind.
-- **Motion is a choice.** The site follows the device setting and has its own switch. Card tilt and flip stay on, since the visitor triggers them.
+- **One formation.** `web/src/board/formation.ts` gives each player a spot and a route once, so he runs the same route in every section.
+- **Color.** Black ink, one blue marker for whoever leads, one red marker for defenders, misses and circles. Team colors stay on magnets, cards and the buzz lines.
+- **Type.** Mona Sans, slightly wide. Handwriting is only for short coach's notes and yard numbers.
+- **No betting odds in any prediction.** They appear once, as a comparison with the final call.
+- **Say what is untested.** The buzz mix is always labelled.
+- **Only possible futures.** Both teams cannot win the same game, seeds follow the league's tie-break rules, and stats stop at NFL single-game records.
+- **Motion is a choice.** The site follows the device setting and has its own switch. Everything works with motion off.
 
 ## Approaches considered
-- **The Field** (chosen): one idea explains the whole site. Most work.
-- **Broadcast graphics:** lighter, but less surprising, and there are no licensed action photos.
-- **Simulator first:** simplest to use, weakest first impression.
+- **The whiteboard** (chosen): playful and clean, and every chart gets a football reason to move.
+- **The playbook:** the same plays as fine print on deep blue. Elegant, less playful.
+- **The film room:** glowing pen on a dark room. Too close to the old site.
 
 ## Not doing
 Social feeds, accounts, or betting advice.

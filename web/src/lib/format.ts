@@ -12,3 +12,5 @@ export const list = (names: string[]) =>
 /** Ask the NFL's image host for a display-size copy. The originals are about 3,400 pixels wide. */
 export const headshot = (url: string, width: number) =>
   url.replace(/\/image\/upload\/[^/]*\//, `/image/upload/f_auto,q_auto,w_${width}/`);
+
+export const ordinal = (n: number) => `${n}${["th", "st", "nd", "rd"][n] ?? "th"}`;

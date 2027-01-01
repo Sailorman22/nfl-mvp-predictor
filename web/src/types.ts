@@ -22,6 +22,9 @@ export interface Candidate {
   team_record: string;
   mvp_prob: number;
   mvp_prob_position_blind: number;
+  /** If the season ended today, and mixed with headlines and executives. */
+  mvp_prob_today: number;
+  mvp_prob_with_buzz: number;
   market_implied_prob: number | null;
   buzz: number;
   headlines: number;

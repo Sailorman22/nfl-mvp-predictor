@@ -1,6 +1,6 @@
 # The site
 
-Vite, React, TypeScript and three.js. It builds to static files in `web/dist` and deploys to Vercel with `web/` as the project root.
+Vite, React and TypeScript. It builds to static files in `web/dist` and deploys to Vercel with `web/` as the project root.
 
 ```bash
 cd web
@@ -10,7 +10,8 @@ npm test         # simulator engine tests
 npm run build    # type check and production build
 ```
 
-- `src/field/scene.ts` draws the 3D field. Lighting is painted into textures, drawing stops when no field section is on screen, and resolution drops if frames run long.
+- `src/board/formation.ts` lines the players up and gives each one route for the whole page.
+- `src/board/board.ts` draws a play: routes, magnets, yard lines and the defender. It only redraws while something moves.
 - `src/lib/engine.ts` re-scores the race when someone changes the season, and finds each player's path to first.
 - `src/sections/` holds one file per part of the page.
 
