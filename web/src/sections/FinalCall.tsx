@@ -30,7 +30,8 @@ export const FinalCall = memo(function FinalCall({ data, runners, motion }: { da
 
   const [top, next] = call.candidates;
   const close = top.lead_share - next.lead_share < 0.05;
-  const right = data.backtest;
+  const right = data.poll_test;
+  const chance = new Map(data.candidates.map((c) => [c.name, c.mvp_prob_with_execs]));
 
   function finish() {
     setStage("done");
@@ -55,9 +56,9 @@ export const FinalCall = memo(function FinalCall({ data, runners, motion }: { da
         <div aria-live="polite">
           <h2>{stage === "idle" ? "So who actually wins?" : stage === "rolling" ? "Playing it out" : close ? `${top.name}, by a nose` : `${top.name} wins it`}</h2>
           {stage === "done" ? (
-            <p>He ends up the model's favorite in <b>{num(top.leads)}</b> of {num(call.simulations)} finishes. {next.name} does in {num(next.leads)}.</p>
-          ) : <p>On stats alone, the model played out the rest of the season {num(call.simulations)} times. Every finish is a stroke along its winner's route.</p>}
-          {stage === "done" && <p className="fine">That counts how often he ends up the favorite. It isn't his chance of winning MVP, which is {pct(top.avg_prob)}.{top.market_prob !== null && ` Betting markets give him ${Math.round(top.market_prob * 100)}%, but the model never got to peek.`} Its top pick has been right in {right.top1_correct} of the last {right.seasons_tested} seasons, so no parade just yet.</p>}
+            <p>He ends up the favorite in <b>{num(top.leads)}</b> of {num(call.simulations)} finishes. {next.name} does in {num(next.leads)}.</p>
+          ) : <p>We played out the rest of the season {num(call.simulations)} times. Each finish mixes its stats with the league's consensus, and leaves a stroke along its winner's route.</p>}
+          {stage === "done" && <p className="fine">That counts how often he ends up the favorite. It isn't his chance of winning MVP, which is {pct(chance.get(top.name)!)}.{top.market_prob !== null && ` Betting markets give him ${Math.round(top.market_prob * 100)}%, but we never let those in.`} This mix has been right in {right.mixed_correct} of the {right.seasons.length} past seasons we could check, so no parade just yet.</p>}
         </div>
         <button className="go" onClick={play} disabled={stage === "rolling"}>{stage === "done" ? "Play them again" : "Play the finishes"}</button>
       </div>
@@ -108,8 +109,9 @@ const verdict = (path: Path, fall: Collapse | null) =>
 
 export const Paths = memo(function Paths({ data }: { data: Dashboard }) {
   const sim = data.simulator;
-  const chance = new Map(data.candidates.map((c) => [c.name, c.mvp_prob]));
-  const rows = sim.players.filter((p) => p.name !== data.candidates[0].name);
+  const chance = new Map(data.candidates.map((c) => [c.name, c.mvp_prob_with_execs]));
+  const order = [...sim.players].sort((a, b) => chance.get(b.name)! - chance.get(a.name)!);
+  const rows = order.slice(1);
   // Each player takes some working out, so do them one at a time in spare moments.
   const [found, setFound] = useState<Record<string, { path: Path; fall: Collapse | null }>>({});
   useEffect(() => {

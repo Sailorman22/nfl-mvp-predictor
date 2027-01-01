@@ -100,7 +100,7 @@ export function Simulator({ sim, runners, mode, focus, motion }: { sim: Sim; run
           {touched && <button className="go quiet" onClick={() => jump(UNTOUCHED)}>Start over</button>}
         </div>
         {path.level === "none" && !fall && <p className="seed">We tried everything the rules allow. {lastName(p.name)} can't get to first.</p>}
-        <p className="fine">{mode === "blind" && <b>Position bias is still off. </b>}Small marks on the sliders show his current pace. They stop at the NFL single-game record: {num(p.max_yards / Math.max(1, p.games_left))} yards a week.</p>
+        <p className="fine">{mode === "blind" && <b>Position bias is still off. </b>}Small marks on the sliders show his current pace. They stop at the NFL single-game record: {num(p.max_yards / Math.max(1, p.games_left))} yards a week. Your changes move the stats half of his chance. The executives' half stays put.</p>
       </div>
       <PlayBoard runners={runners} start={values} options={OPTIONS} onReady={ready} />
       <ol className="sr" aria-label="Live standings">{[...sim.players].sort((a, b) => all[b.name] - all[a.name]).map((q) => <li key={q.name}>{q.name}, {pct(all[q.name])}</li>)}</ol>

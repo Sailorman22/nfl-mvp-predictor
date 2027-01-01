@@ -41,7 +41,7 @@ export const Receipts = memo(function Receipts({ data, motion }: { data: Dashboa
     <section id="receipts" className="pane">
       <div className="wrap">
         <h2>Does it actually work?</h2>
-        <p>We made it call every season since 1999 without showing it the answer.</p>
+        <p>First the stats half. We made it call every season since 1999 without showing it the answer.</p>
         <div className="score">
           <p><b>{top1_correct}</b>of {seasons_tested} winners picked first</p>
           <p><b>{top3_correct}</b>of {seasons_tested} winners in its top three</p>
@@ -63,10 +63,10 @@ export const Receipts = memo(function Receipts({ data, motion }: { data: Dashboa
           Then we made it harder: call each season since {forecast.first_season} knowing only the years before it, the way it has to call this one. It got {forecast.top1_correct} of {forecast.seasons_tested} right.
         </p>
         <div className="proof">
-          <h3>What the executives add</h3>
-          <p>A survey of team executives comes out every year with two weeks left. We froze {data.poll_test.seasons.length} past seasons at that point and made the call both ways. We couldn't find a 2023 survey.</p>
+          <h3>Then we added the league's consensus</h3>
+          <p>Executives don't vote for MVP, but a survey of them comes out every year with two weeks left. We froze {data.poll_test.seasons.length} past seasons at that point and made the call both ways. We couldn't find a December survey for 2023.</p>
           <ol>
-            <li className="head"><span>Season</span><span>Winner</span><span>Stats only</span><span>Stats + execs</span></li>
+            <li className="head"><span>Season</span><span>Winner</span><span>Stats only</span><span>With consensus</span></li>
             {data.poll_test.seasons.map((s) => (
               <li key={s.season}><b>{s.season}</b><span>{lastName(s.winner)}</span>
                 <i className={s.model === s.winner ? "" : "no"}>{s.model === s.winner ? "right" : lastName(s.model)}</i>

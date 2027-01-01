@@ -6,13 +6,14 @@ import type { Dashboard } from "../src/types.ts";
 
 const data: Dashboard = JSON.parse(readFileSync(new URL("../public/data/dashboard_data.json", import.meta.url), "utf8"));
 const sim = data.simulator;
+const leader = data.candidates.reduce((a, b) => (b.mvp_prob_with_execs > a.mvp_prob_with_execs ? b : a)).name;
 const total = (all: Record<string, number>) => Object.values(all).reduce((a, b) => a + b, 0);
 
-test("an untouched season shows the model's published chances", () => {
+test("an untouched season shows the published chances", () => {
   for (const mode of ["aware", "blind"] as const) {
     const all = odds(sim, UNTOUCHED, mode);
     for (const c of data.candidates) {
-      const published = mode === "aware" ? c.mvp_prob : c.mvp_prob_position_blind;
+      const published = mode === "aware" ? c.mvp_prob_with_execs : c.mvp_prob_position_blind_with_execs;
       assert.ok(Math.abs(all[c.name] - published) < 1e-5);
     }
   }
@@ -21,7 +22,7 @@ test("an untouched season shows the model's published chances", () => {
 test("setting a player to his pace changes nothing", () => {
   const p = sim.players[0];
   const all = odds(sim, { lines: { [p.name]: onPace(p) }, picks: {} }, "aware");
-  assert.ok(Math.abs(all[p.name] - data.candidates[0].mvp_prob) < 1e-5);
+  assert.ok(Math.abs(all[p.name] - data.candidates.find((c) => c.name === p.name)!.mvp_prob_with_execs) < 1e-5);
 });
 
 test("better numbers help, and chances always add to 100%", () => {
@@ -63,7 +64,7 @@ test("every path really does put the player first, within the rules", () => {
       assert.ok(gamesFor(sim, p.team).every((g) => winnerOf(sim, path.season, g.id) === p.team));
     }
   }
-  assert.equal(pathToFirst(sim, data.candidates[0].name).level, "ahead");
+  assert.equal(pathToFirst(sim, leader).level, "ahead");
 });
 
 test("a teammate is never asked to lose games the player has to win", () => {
@@ -101,5 +102,5 @@ test("a collapse puts the player first without breaking any rules", () => {
     const alone = pathToFirst(sim, p.name);
     if (alone.level === "reach" && alone.loseOut.length === 0) assert.ok(fall.line.yards <= alone.line.yards, p.name);
   }
-  assert.equal(collapsePath(sim, data.candidates[0].name), null);
+  assert.equal(collapsePath(sim, leader), null);
 });

@@ -130,7 +130,7 @@ function shares(sim: Simulator, season: Season, mode: Mode): number[] {
 
 /**
  * Everyone's MVP chance in this season. An untouched season returns the model's
- * published numbers, and each change moves them by the model's own reaction.
+ * published numbers, and each change moves the stats half by the model's own reaction.
  */
 export function odds(sim: Simulator, season: Season, mode: Mode): Odds {
   const before = startingShares(sim, mode);
@@ -138,7 +138,9 @@ export function odds(sim: Simulator, season: Season, mode: Mode): Odds {
   const published = sim.field.map((c) => (mode === "aware" ? c.prob_aware : c.prob_blind));
   const moved = published.map((p, i) => sigmoid(logit(p) + logit(after[i]) - logit(before[i])));
   const scale = sum(moved);
-  return Object.fromEntries(sim.field.map((c, i) => [c.name, moved[i] / scale]));
+  // Half of every chance is the executives' survey, which nobody's stats can change.
+  const polled = sim.field.some((c) => c.execs > 0);
+  return Object.fromEntries(sim.field.map((c, i) => [c.name, polled ? (moved[i] / scale + c.execs) / 2 : moved[i] / scale]));
 }
 
 export function rankOf(all: Odds, name: string): number {

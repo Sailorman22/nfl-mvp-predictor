@@ -83,7 +83,7 @@ export const Buzz = memo(function Buzz({ data, motion }: { data: Dashboard; moti
   const players = useMemo(() => [...data.candidates].sort((a, b) => talk(b) - talk(a)).slice(0, LINES), [data]);
   const crowds = useMemo(() => [
     { title: "Headlines", score: (c: Candidate) => c.buzz, show: (v: number) => `${Math.round(v * 100)}%` },
-    { title: "The model", score: (c: Candidate) => c.mvp_prob, show: pct },
+    { title: "The stats", score: (c: Candidate) => c.mvp_prob, show: pct },
     { title: "Team execs", score: (c: Candidate) => poll.votes[c.name] ?? 0, show: (v: number) => (v ? `${v} votes` : "no votes") },
   ], [poll]);
   const tops = crowds.map((c) => players.reduce((a, b) => (c.score(b) > c.score(a) ? b : a)));
@@ -95,7 +95,7 @@ export const Buzz = memo(function Buzz({ data, motion }: { data: Dashboard; moti
         <header>
           <h2>Three crowds, {different === 1 ? "one favorite" : different === 2 ? "two favorites" : "three favorites"}</h2>
           <p>
-            Headlines lean to {press}, the model to {model} and team executives to {execs}.
+            Headlines lean to {press}, the stats to {model} and team executives to {execs}.
             {!poll.votes[tops[1].name] && ` Not one executive polled voted for ${model}.`}
           </p>
         </header>
@@ -109,7 +109,7 @@ export const Buzz = memo(function Buzz({ data, motion }: { data: Dashboard; moti
           {!all && items.length > SHOWN && <button className="go quiet" onClick={() => setAll(true)}>Show all {items.length}</button>}
         </div>
         <p className="fine">
-          Headlines refresh every day: {headlines} MVP stories from the week before {day(updated)}, found with one search that names nobody. One story can name several players. Quotes and <a href={poll.url} target="_blank" rel="noopener noreferrer">{poll.title}</a> are picked by hand. None of this touches the model. The survey makes up half of "Stats + execs" at the top of the page, and headlines count for 15% in the simulator.
+          Headlines refresh every day: {headlines} MVP stories from the week before {day(updated)}, found with one search that names nobody. One story can name several players. Quotes and <a href={poll.url} target="_blank" rel="noopener noreferrer">{poll.title}</a> are picked by hand. The survey is half of every chance on this page. Headlines aren't, apart from a small say in the simulator.
         </p>
       </div>
     </section>

@@ -11,7 +11,7 @@ const OPTIONS: BoardOptions = { top: 0.2, foot: 0.12, yards: 34, guard: true };
 export function Bias({ data, runners, focus, mode, motion, onMode }: {
   data: Dashboard; runners: Runner[]; focus: Candidate; mode: Mode; motion: boolean; onMode: (mode: Mode) => void;
 }) {
-  const key = mode === "aware" ? "mvp_prob" : "mvp_prob_position_blind";
+  const key = mode === "aware" ? "mvp_prob_with_execs" : "mvp_prob_position_blind_with_execs";
   const values = useMemo(() => percents(Object.fromEntries(data.candidates.map((c) => [c.name, c[key]]))), [data, key]);
   const board = useRef<Board | null>(null);
   const ready = useCallback((b: Board | null) => void (board.current = b), []);
@@ -29,10 +29,10 @@ export function Bias({ data, runners, focus, mode, motion, onMode }: {
     <section id="bias">
       <div className="copy">
         <h2>{focus.position === "RB" ? "Running backs don't win anymore" : "No receiver has ever won MVP"}</h2>
-        <p>The model learned that from the voters, so it keeps a defender on <b>{name}</b>. Turn the bias off and watch him shake it: he sells the slant, then goes.</p>
+        <p>The stats model learned that from the voters, so it keeps a defender on <b>{name}</b>. Turn the bias off and watch him shake it: he sells the slant, then goes.</p>
         <button className="switch" role="switch" aria-checked={on} onClick={() => onMode(on ? "blind" : "aware")}><i />Position bias is {on ? "on" : "off"}</button>
         <p aria-live="polite">{on ? "Covered, he sits" : "Wide open, he's"} {ordinal(place)} at <b>{pct(focus[key])}</b>.</p>
-        <p className="fine">Off is a second model that never learned positions. It all adds up to 100%, so one player's jump costs somebody else.</p>
+        <p className="fine">Off is a second model that never learned positions. The executives' half doesn't change, and it all adds up to 100%, so one player's jump costs somebody else.</p>
       </div>
       <PlayBoard runners={runners} start={values} options={OPTIONS} onReady={ready} />
     </section>

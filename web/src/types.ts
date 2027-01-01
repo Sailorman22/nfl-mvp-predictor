@@ -1,8 +1,6 @@
 // The data published by scripts/update.py. See docs/SCHEMA.md.
 
 export type Mode = "aware" | "blind";
-/** Which number the top of the page shows. */
-export type Basis = "mvp_prob_with_execs" | "mvp_prob";
 
 export interface Comp {
   season: number;
@@ -27,6 +25,8 @@ export interface Candidate {
   /** If the season ended today, and mixed half and half with the executives' survey. */
   mvp_prob_today: number;
   mvp_prob_with_execs: number;
+  mvp_prob_position_blind_with_execs: number;
+  exec_share: number;
   market_implied_prob: number | null;
   buzz: number;
   headlines: number;
@@ -83,7 +83,7 @@ export interface Simulator {
   aware: ModelParams;
   blind: ModelParams;
   players: SimPlayer[];
-  field: { name: string; aware: number; blind: number; prob_aware: number; prob_blind: number; buzz: number }[];
+  field: { name: string; aware: number; blind: number; prob_aware: number; prob_blind: number; buzz: number; execs: number }[];
 }
 
 export interface BuzzItem {

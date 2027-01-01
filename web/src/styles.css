@@ -75,10 +75,7 @@ section { position: relative; border-bottom: 9px solid; border-image: linear-gra
 #race .copy { padding: 92px var(--gutter) 0; pointer-events: none; }
 #race .copy button { pointer-events: auto; }
 #race p { max-width: 32ch; }
-#race .fine { margin-top: 12px; max-width: 34ch; }
-.pick { display: inline-flex; margin-top: 24px; padding: 4px; border-radius: 99px; background: #e9edef; }
-.pick button { padding: 0 18px; border-radius: 99px; color: var(--soft); transition: background 0.2s, color 0.2s; }
-.pick button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+#race .fine { margin-top: 16px; max-width: 36ch; }
 
 #bias { display: grid; grid-template-columns: minmax(300px, 0.62fr) 1fr; min-height: max(700px, 94svh); }
 #bias .copy { padding: 110px 0 80px var(--gutter); align-self: center; }
@@ -239,7 +236,6 @@ footer { padding: 26px var(--gutter); font-size: 14.5px; color: var(--soft); }
   #race .copy { padding-top: 76px; }
   #race p { margin-top: 12px; font-size: 16px; }
   #race .fine { max-width: 46ch; margin-top: 8px; font-size: 13.5px; line-height: 1.4; }
-  .pick { margin-top: 14px; }
   #bias .copy { padding: 64px var(--gutter) 0; }
   #bias .play { height: 520px; }
   #sim .play { position: relative; height: 480px; }

@@ -13,7 +13,7 @@ const PLAYS = [
 const DEFENSE = [[90, 190], [200, 150], [300, 250], [150, 330], [350, 130]];
 
 /** A card held up by a magnet. Pick it and it flips around the magnet to show similar seasons. */
-export const Card = memo(function Card({ c, chance, place }: { c: Candidate; chance: number; place: number }) {
+export const Card = memo(function Card({ c, place }: { c: Candidate; place: number }) {
   const [open, setOpen] = useState(false);
   const comps = c.historical_comps;
   const mvps = comps.filter((s) => s.awards.includes("MVP")).length;
@@ -23,7 +23,7 @@ export const Card = memo(function Card({ c, chance, place }: { c: Candidate; cha
   return (
     <button className={`card ${open ? "is-open" : ""}`} aria-pressed={open} onClick={() => setOpen(!open)} style={{ "--c": teamColors(c.team).primary } as CSSProperties}
       aria-label={open ? `Seasons like ${c.name}'s: ${comps.slice(0, 5).map((s) => `${s.player} ${s.season}`).join(", ")}. Show his card again.`
-        : `${c.name}, ${pct(chance)} chance. Show similar seasons.`}>
+        : `${c.name}, ${pct(c.mvp_prob_with_execs)} chance. Show similar seasons.`}>
       <span className="leaf">
       <span className="face back">
         <strong className="h3">Seasons like his</strong>
@@ -50,7 +50,7 @@ export const Card = memo(function Card({ c, chance, place }: { c: Candidate; cha
             <small>{c.position}, {c.team} ({c.team_record})</small>
             <small>{num(yards)} yards, {c.stats.total_tds} TDs</small>
           </span>
-          <b>{pct(chance)}</b>
+          <b>{pct(c.mvp_prob_with_execs)}</b>
         </span>
       </span>
       </span>
