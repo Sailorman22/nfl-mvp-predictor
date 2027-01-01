@@ -56,7 +56,7 @@ export const FinalCall = memo(function FinalCall({ data, runners, motion }: { da
           <h2>{stage === "idle" ? "So who actually wins?" : stage === "rolling" ? "Playing it out" : close ? `${top.name}, by a nose` : `${top.name} wins it`}</h2>
           {stage === "done" ? (
             <p>He ends up the model's favorite in <b>{num(top.leads)}</b> of {num(call.simulations)} finishes. {next.name} does in {num(next.leads)}.</p>
-          ) : <p>The model played out the rest of the season {num(call.simulations)} times. Every finish is a stroke along its winner's route.</p>}
+          ) : <p>On stats alone, the model played out the rest of the season {num(call.simulations)} times. Every finish is a stroke along its winner's route.</p>}
           {stage === "done" && <p className="fine">That counts how often he ends up the favorite. It isn't his chance of winning MVP, which is {pct(top.avg_prob)}.{top.market_prob !== null && ` Betting markets give him ${Math.round(top.market_prob * 100)}%, but the model never got to peek.`} Its top pick has been right in {right.top1_correct} of the last {right.seasons_tested} seasons, so no parade just yet.</p>}
         </div>
         <button className="go" onClick={play} disabled={stage === "rolling"}>{stage === "done" ? "Play them again" : "Play the finishes"}</button>

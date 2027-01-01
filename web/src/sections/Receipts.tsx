@@ -62,6 +62,19 @@ export const Receipts = memo(function Receipts({ data, motion }: { data: Dashboa
           {last >= 2 && `It has missed the last ${COUNT[last] ?? last} in a row. `}
           Then we made it harder: call each season since {forecast.first_season} knowing only the years before it, the way it has to call this one. It got {forecast.top1_correct} of {forecast.seasons_tested} right.
         </p>
+        <div className="proof">
+          <h3>What the executives add</h3>
+          <p>A survey of team executives comes out every year with two weeks left. We froze {data.poll_test.seasons.length} past seasons at that point and made the call both ways. We couldn't find a 2023 survey.</p>
+          <ol>
+            <li className="head"><span>Season</span><span>Winner</span><span>Stats only</span><span>Stats + execs</span></li>
+            {data.poll_test.seasons.map((s) => (
+              <li key={s.season}><b>{s.season}</b><span>{lastName(s.winner)}</span>
+                <i className={s.model === s.winner ? "" : "no"}>{s.model === s.winner ? "right" : lastName(s.model)}</i>
+                <i className={s.mixed === s.winner ? "" : "no"}>{s.mixed === s.winner ? "right" : lastName(s.mixed)}</i></li>
+            ))}
+            <li className="sum"><b>Total</b><span /><i>{data.poll_test.model_correct} of {data.poll_test.seasons.length}</i><i>{data.poll_test.mixed_correct} of {data.poll_test.seasons.length}</i></li>
+          </ol>
+        </div>
         <div className="under">
           <details>
             <summary>What the model cares about</summary>

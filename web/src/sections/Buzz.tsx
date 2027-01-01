@@ -78,8 +78,9 @@ function Bump({ players, crowds, motion }: {
 export const Buzz = memo(function Buzz({ data, motion }: { data: Dashboard; motion: boolean }) {
   const { items, poll, updated, headlines } = data.buzz;
   const [all, setAll] = useState(false);
-  // The five players anybody is talking about.
-  const players = useMemo(() => [...data.candidates].sort((a, b) => b.mvp_prob_with_buzz - a.mvp_prob_with_buzz).slice(0, LINES), [data]);
+  // The five players with the most support across all three crowds.
+  const talk = (c: Candidate) => c.mvp_prob_with_execs + c.buzz / 2;
+  const players = useMemo(() => [...data.candidates].sort((a, b) => talk(b) - talk(a)).slice(0, LINES), [data]);
   const crowds = useMemo(() => [
     { title: "Headlines", score: (c: Candidate) => c.buzz, show: (v: number) => `${Math.round(v * 100)}%` },
     { title: "The model", score: (c: Candidate) => c.mvp_prob, show: pct },
@@ -108,7 +109,7 @@ export const Buzz = memo(function Buzz({ data, motion }: { data: Dashboard; moti
           {!all && items.length > SHOWN && <button className="go quiet" onClick={() => setAll(true)}>Show all {items.length}</button>}
         </div>
         <p className="fine">
-          Headlines refresh every day: {headlines} MVP stories from the week before {day(updated)}, found with one search that names nobody. One story can name several players. Quotes and <a href={poll.url} target="_blank" rel="noopener noreferrer">{poll.title}</a> are picked by hand. None of this touches the model. "With the buzz" at the top of the page mixes it in, half and half, and headlines count for 15% in the simulator.
+          Headlines refresh every day: {headlines} MVP stories from the week before {day(updated)}, found with one search that names nobody. One story can name several players. Quotes and <a href={poll.url} target="_blank" rel="noopener noreferrer">{poll.title}</a> are picked by hand. None of this touches the model. The survey makes up half of "Stats + execs" at the top of the page, and headlines count for 15% in the simulator.
         </p>
       </div>
     </section>

@@ -11,7 +11,7 @@ import { FinalCall, Paths } from "./sections/FinalCall";
 import { Race } from "./sections/Race";
 import { Receipts } from "./sections/Receipts";
 import { Simulator } from "./sections/Simulator";
-import type { Dashboard, Mode } from "./types";
+import type { Basis, Dashboard, Mode } from "./types";
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/dashboard_data.json`;
 const FOCUS = "Jaxon Smith-Njigba";
@@ -45,14 +45,16 @@ export default function App() {
 function Page({ data }: { data: Dashboard }) {
   const motion = useMotion();
   const [mode, setMode] = useState<Mode>("aware");
+  const [basis, setBasis] = useState<Basis>("mvp_prob_with_execs");
   const [replay, setReplay] = useState(0);
   const sim = data.simulator;
   const focus = data.candidates.find((c) => c.name === FOCUS) ?? data.candidates.find((c) => c.position !== "QB")!;
   const runners = useMemo(() => {
-    const chances = percents(Object.fromEntries(data.candidates.map((c) => [c.name, c.mvp_prob])));
-    return lineUp(sim.players.filter((p) => p.name in chances), chances, focus.name);
+    const chances = percents(Object.fromEntries(data.candidates.map((c) => [c.name, c.mvp_prob_with_execs])));
+    // The defender breaks up his route where the model alone leaves him.
+    return lineUp(sim.players.filter((p) => p.name in chances), chances, focus.name, focus.mvp_prob * 100);
   }, [data, sim, focus]);
-  const pack = data.candidates.slice(3, 8);
+  const ranked = useMemo(() => [...data.candidates].sort((a, b) => b[basis] - a[basis]), [data, basis]);
 
   function draw() {
     motion.set(true);
@@ -69,15 +71,15 @@ function Page({ data }: { data: Dashboard }) {
         <button role="switch" aria-checked={motion.on} onClick={() => (motion.on ? motion.set(false) : draw())}>Motion {motion.on ? "on" : "off"}</button>
       </nav>
       <main>
-        <Race data={data} runners={runners} motion={motion.on} replay={replay} />
+        <Race data={data} runners={runners} basis={basis} onBasis={setBasis} motion={motion.on} replay={replay} />
         <section id="cards" className="pane">
           <div className="wrap">
             <h2>The three to beat</h2>
-            <p>Pick a card to wipe it clean and see whose season he's replaying.</p>
-            <div className="cards">{data.candidates.slice(0, 3).map((c, i) => <Card key={c.name} c={c} place={i} motion={motion.on} />)}</div>
+            <p>Pick a card to flip it and see whose season he's replaying.</p>
+            <div className="cards">{ranked.slice(0, 3).map((c, i) => <Card key={c.name} c={c} chance={c[basis]} place={i} />)}</div>
             <ol className="chase" start={4} aria-label="Still in the chase">
-              {pack.map((c) => (
-                <li key={c.name}><Disc player={c} /><span><b>{pct(c.mvp_prob)}</b>{lastName(c.name)}<small>Playing like {c.historical_comps[0].player}, {c.historical_comps[0].season}</small></span></li>
+              {ranked.slice(3, 8).map((c) => (
+                <li key={c.name}><Disc player={c} /><span><b>{pct(c[basis])}</b>{lastName(c.name)}<small>Playing like {c.historical_comps[0].player}, {c.historical_comps[0].season}</small></span></li>
               ))}
             </ol>
           </div>

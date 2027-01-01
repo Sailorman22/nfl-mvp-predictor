@@ -7,8 +7,8 @@
 **The idea.** A coach's whiteboard where every chart is a play. Players are photo magnets, and each route runs one yard per 1% MVP chance.
 
 ## The page
-1. **The race.** Routes draw themselves upfield. A switch mixes in the buzz.
-2. **The cards.** Pinned up with magnets. An eraser wipes one clean to show similar seasons.
+1. **The race.** Routes draw themselves upfield. It opens on the model mixed with the executives' survey, and a switch shows the stats alone. Anyone who loses ground runs a comeback.
+2. **The cards.** Pinned up with magnets. Each flips around its magnet to show similar seasons.
 3. **Position bias.** A defender sits on Jaxon Smith-Njigba's slant. Turn the bias off and he runs a sluggo past him.
 4. **The simulator.** Change stats and results, and the routes redraw.
 5. **The final call.** Every simulated finish is a stroke along its winner's route. The winner gets circled.
@@ -21,7 +21,7 @@
 - **Color.** Black ink, one blue marker for whoever leads, one red marker for defenders, misses and circles. Team colors stay on magnets, cards and the buzz lines.
 - **Type.** Mona Sans, slightly wide. Handwriting is only for short coach's notes and yard numbers.
 - **No betting odds in any prediction.** They appear once, as a comparison with the final call.
-- **Say what is untested.** The buzz mix is always labelled.
+- **Show the record.** Each headline number says how often it has been right at this point in past seasons.
 - **Only possible futures.** Both teams cannot win the same game, seeds follow the league's tie-break rules, and stats stop at NFL single-game records.
 - **Motion is a choice.** The site follows the device setting and has its own switch. Everything works with motion off.
 

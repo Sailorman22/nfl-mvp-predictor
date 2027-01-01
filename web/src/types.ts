@@ -1,6 +1,8 @@
 // The data published by scripts/update.py. See docs/SCHEMA.md.
 
 export type Mode = "aware" | "blind";
+/** Which number the top of the page shows. */
+export type Basis = "mvp_prob_with_execs" | "mvp_prob";
 
 export interface Comp {
   season: number;
@@ -22,9 +24,9 @@ export interface Candidate {
   team_record: string;
   mvp_prob: number;
   mvp_prob_position_blind: number;
-  /** If the season ended today, and mixed with headlines and executives. */
+  /** If the season ended today, and mixed half and half with the executives' survey. */
   mvp_prob_today: number;
-  mvp_prob_with_buzz: number;
+  mvp_prob_with_execs: number;
   market_implied_prob: number | null;
   buzz: number;
   headlines: number;
@@ -127,6 +129,11 @@ export interface Dashboard {
     headlines: number;
     poll: { title: string; url: string; votes: Record<string, number> };
     items: BuzzItem[];
+  };
+  /** The executive mix on past seasons, each frozen with two weeks left. */
+  poll_test: {
+    weeks_left: number; model_correct: number; execs_correct: number; mixed_correct: number;
+    seasons: { season: number; winner: string; model: string; execs: string; mixed: string }[];
   };
   backtest: { seasons_tested: number; top1_correct: number; top3_correct: number; seasons: SeasonResult[];
     forecast: { first_season: number; seasons_tested: number; top1_correct: number; top3_correct: number };
