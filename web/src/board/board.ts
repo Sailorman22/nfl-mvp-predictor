@@ -1,9 +1,9 @@
 // A play drawn on the whiteboard. Each player is a magnet at the end of his route, and
-// one yard is one percentage point. Losing ground turns a route into a comeback.
+// one yard is one percentage point. Losing ground turns a route into a curl.
 
 import { headshot, lastName } from "../lib/format";
 import { teamColors } from "../lib/teams";
-import { across, comeback, SELL, sluggoAcross, type Runner } from "./formation";
+import { across, curl, SELL, sluggoAcross, type Runner } from "./formation";
 import { animate, clamp, cross, draw, ease, isPhone, loop, wobble } from "./ink";
 
 const INK = "#15181b";
@@ -37,7 +37,7 @@ interface Piece {
   value: number;
   shown: number;
   x: number;
-  /** Where he stood when the board was drawn. Dropping below it turns his route into a comeback. */
+  /** Where he stood when the board was drawn. Dropping below it turns his route into a curl. */
   peak: number;
   back: boolean;
   line: SVGPathElement;
@@ -121,7 +121,7 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     if (back) {
       const [x, top] = points[points.length - 1];
       // Come back on the side he didn't start from, so the lines never cross.
-      for (const [over, yard] of comeback(p.peak, end, from < 0 ? 1 : -1, phone ? 0.34 : 0.3, phone ? 1.6 : 1.2)) {
+      for (const [over, yard] of curl(p.peak, end, from < 0 ? 1 : -1, phone ? 0.22 : 0.17, 0.9)) {
         points.push([x + over * step, top + y(yard) - y(p.peak)]);
       }
     }
@@ -211,7 +211,7 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
       const [mx, my] = points[points.length - 1];
       p.magnet.style.transform = `translate(${mx}px,${my}px)`;
       p.magnet.classList.toggle("lead", first);
-      // The line comes in from above on a comeback, so his name goes underneath if there's room.
+      // The line comes in from above on a curl, so his name goes underneath if there's room.
       p.magnet.classList.toggle("label-below", p.back && p.peak - p.value > 2 && p.value > yards * 0.26);
       p.number.textContent = label(p.value * p.shown, p.runner.name);
       if (p.runner.name === circled) ring.setAttribute("d", loop(mx, my, size * 0.69, 7, -2, 7));

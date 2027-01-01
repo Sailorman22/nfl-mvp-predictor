@@ -26,8 +26,8 @@ const SPREAD = 7;
 
 type Player = { name: string; team: string; headshot_url: string };
 
-/** Line up the leaders on the right. `chances` are percentages. `breakAt` is the yard where the focus player turns upfield. */
-export function lineUp(players: Player[], chances: Record<string, number>, focus: string, breakAt = chances[focus]): Runner[] {
+/** Line up the leaders on the right. `chances` are percentages. */
+export function lineUp(players: Player[], chances: Record<string, number>, focus: string): Runner[] {
   const ranked = [...players].sort((a, b) => chances[b.name] - chances[a.name]);
   const picked = ranked.slice(0, SPREAD);
   const star = ranked.find((p) => p.name === focus);
@@ -36,7 +36,7 @@ export function lineUp(players: Player[], chances: Record<string, number>, focus
     const [route, from] = PLAYBOOK[i + SPREAD - picked.length];
     const runner = { name: p.name, team: p.team, headshot_url: p.headshot_url, route, from };
     // He lines up outside and slants in toward the middle.
-    return p.name === focus ? { ...runner, from: -0.38, sluggo: breakAt } : runner;
+    return p.name === focus ? { ...runner, from: -0.38, sluggo: chances[p.name] } : runner;
   });
 }
 
@@ -55,20 +55,18 @@ export function across(route: Runner["route"], at: number): number {
 }
 
 /**
- * A comeback: he ran to `peak` and gave some back, so the route hooks at the top and
- * returns to `yard`. `side` is 1 to come back on his right. Points are [columns, yards].
- * `width` is how far over he lands, and `lift` is how far the hook rises above the peak.
+ * A curl: he ran to `peak`, turned tight and came straight back to `yard`. `side` is 1 to
+ * come back on his right. Points are [columns, yards]. `width` is how far over he lands,
+ * and `lift` is how far the turn rises above the peak.
  */
-export function comeback(peak: number, yard: number, side: 1 | -1, width: number, lift: number): [number, number][] {
-  const hook = clamp((peak - yard) / 4);
-  const out = side * width * hook;
-  return Array.from({ length: 20 }, (_, i) => {
-    const t = (i + 1) / 20;
-    const s = 1 - t;
-    const over = (3 * s * t * t + t ** 3) * out;
-    const up = s ** 3 * peak + 3 * s * t * (peak + lift * hook) + t ** 3 * yard;
-    return [over, up];
+export function curl(peak: number, yard: number, side: 1 | -1, width: number, lift: number): [number, number][] {
+  const size = clamp((peak - yard) / 2);
+  const over = side * width * size;
+  const turn = Array.from({ length: 12 }, (_, i): [number, number] => {
+    const angle = (Math.PI * (i + 1)) / 12;
+    return [(over * (1 - Math.cos(angle))) / 2, peak + lift * size * Math.sin(angle)];
   });
+  return [...turn, [over, (peak + yard) / 2], [over, yard]];
 }
 
 /** How far past the break he sells the slant before turning upfield, in yards. */

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { across, comeback, lineUp, SELL, sluggoAcross } from "../src/board/formation.ts";
+import { across, curl, lineUp, SELL, sluggoAcross } from "../src/board/formation.ts";
 import type { Dashboard } from "../src/types.ts";
 
 const data: Dashboard = JSON.parse(readFileSync(new URL("../public/data/dashboard_data.json", import.meta.url), "utf8"));
@@ -40,11 +40,11 @@ test("a sluggo goes straight, slants in, then turns upfield", () => {
   assert.ok(Math.abs(at(20) - at(30)) < 1e-9);
 });
 
-test("a comeback hooks at the top and ends where he landed", () => {
-  const route = comeback(30, 18, 1, 0.3, 1.2);
+test("a curl turns at the top and ends where he landed", () => {
+  const route = curl(30, 18, 1, 0.3, 1.2);
   const [over, yard] = route.at(-1)!;
   assert.ok(Math.abs(over - 0.3) < 1e-9 && Math.abs(yard - 18) < 1e-9);
   assert.ok(Math.max(...route.map((p) => p[1])) > 30);
   // Giving nothing back leaves the route alone.
-  assert.ok(comeback(30, 30, -1, 0.3, 1.2).every(([a, b]) => Math.abs(a) < 1e-9 && Math.abs(b - 30) < 1e-9));
+  assert.ok(curl(30, 30, -1, 0.3, 1.2).every(([a, b]) => Math.abs(a) < 1e-9 && Math.abs(b - 30) < 1e-9));
 });
