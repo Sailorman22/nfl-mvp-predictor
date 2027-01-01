@@ -20,14 +20,14 @@ const WHEEL: Runner["route"] = [[0, 0], [0.1, 0.75], [0.35, 1], [1, 1]];
 const SLANT: Runner["route"] = [[0, 0], [0.25, 0], [0.8, 1], [1, 1]];
 /** Column by column from the left. Starts are spread out so the circles never touch. */
 const PLAYBOOK: [Runner["route"], number][] = [
-  [WHEEL, 0.35], [SLANT, -0.25], [POST, -0.22], [SLANT, -0.3], [POST, 0.26], [POST, 0.31], [WHEEL, -0.25],
+  [WHEEL, 0.35], [SLANT, -0.25], [POST, -0.22], [SLANT, -0.3], [POST, -0.24], [SLANT, -0.28], [WHEEL, -0.25],
 ];
 const SPREAD = 7;
 
 type Player = { name: string; team: string; headshot_url: string };
 
-/** Line up the leaders on the right. `chances` are percentages. */
-export function lineUp(players: Player[], chances: Record<string, number>, focus: string): Runner[] {
+/** Line up the leaders on the right. `chances` are percentages. `breakAt` is the yard where the focus player turns upfield. */
+export function lineUp(players: Player[], chances: Record<string, number>, focus: string, breakAt = chances[focus]): Runner[] {
   const ranked = [...players].sort((a, b) => chances[b.name] - chances[a.name]);
   const picked = ranked.slice(0, SPREAD);
   const star = ranked.find((p) => p.name === focus);
@@ -36,7 +36,7 @@ export function lineUp(players: Player[], chances: Record<string, number>, focus
     const [route, from] = PLAYBOOK[i + SPREAD - picked.length];
     const runner = { name: p.name, team: p.team, headshot_url: p.headshot_url, route, from };
     // He lines up outside and slants in toward the middle.
-    return p.name === focus ? { ...runner, from: -0.38, sluggo: chances[p.name] } : runner;
+    return p.name === focus ? { ...runner, from: -0.38, sluggo: breakAt } : runner;
   });
 }
 
@@ -52,6 +52,23 @@ export function across(route: Runner["route"], at: number): number {
     total += x + ((y - x) * (u - a)) / (b - a);
   }
   return total / 5;
+}
+
+/**
+ * A comeback: he ran to `peak` and gave some back, so the route hooks at the top and
+ * returns to `yard`. `side` is 1 to come back on his right. Points are [columns, yards].
+ * `width` is how far over he lands, and `lift` is how far the hook rises above the peak.
+ */
+export function comeback(peak: number, yard: number, side: 1 | -1, width: number, lift: number): [number, number][] {
+  const hook = clamp((peak - yard) / 4);
+  const out = side * width * hook;
+  return Array.from({ length: 20 }, (_, i) => {
+    const t = (i + 1) / 20;
+    const s = 1 - t;
+    const over = (3 * s * t * t + t ** 3) * out;
+    const up = s ** 3 * peak + 3 * s * t * (peak + lift * hook) + t ** 3 * yard;
+    return [over, up];
+  });
 }
 
 /** How far past the break he sells the slant before turning upfield, in yards. */

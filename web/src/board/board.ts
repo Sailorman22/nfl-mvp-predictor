@@ -1,9 +1,9 @@
 // A play drawn on the whiteboard. Each player is a magnet at the end of his route, and
-// one yard is one percentage point.
+// one yard is one percentage point. Losing ground turns a route into a comeback.
 
 import { headshot, lastName } from "../lib/format";
 import { teamColors } from "../lib/teams";
-import { across, SELL, sluggoAcross, type Runner } from "./formation";
+import { across, comeback, SELL, sluggoAcross, type Runner } from "./formation";
 import { animate, clamp, cross, draw, ease, isPhone, loop, wobble } from "./ink";
 
 const INK = "#15181b";
@@ -37,6 +37,9 @@ interface Piece {
   value: number;
   shown: number;
   x: number;
+  /** Where he stood when the board was drawn. Dropping below it turns his route into a comeback. */
+  peak: number;
+  back: boolean;
   line: SVGPathElement;
   grain: SVGPathElement;
   start: SVGPathElement;
@@ -85,7 +88,7 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     magnet.append(disc, words);
     el.append(magnet);
     return {
-      runner, seed, value: start[runner.name], shown: 1, x: 0, magnet, tag, number,
+      runner, seed, value: start[runner.name], peak: start[runner.name], back: false, shown: 1, x: 0, magnet, tag, number,
       line: draw("path", ROUND, ink), grain: draw("path", { ...ROUND, opacity: 0.45 }, ink),
       start: draw("path", { ...ROUND, stroke: INK }, ink),
     };
@@ -101,6 +104,9 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
   /** Points from his start to `tip` yards upfield. */
   function path(p: Piece, tip: number): [number, number][] {
     const { from, route, sluggo } = p.runner;
+    const end = tip;
+    const back = p.back && p.peak > end;
+    if (back) tip = p.peak;
     const x0 = Math.max(size / 2 + 2, p.x + from * step);
     const points: [number, number][] = [];
     // With almost no yards gained, he's still standing where he started.
@@ -111,6 +117,13 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
       const yard = tip * u;
       const side = sluggo === undefined ? across(route, u) : sluggoAcross(yard, sluggo);
       points.push([x0 + (p.x - x0) * side * off + wobble(p.seed, u * 1.4), y(yard)]);
+    }
+    if (back) {
+      const [x, top] = points[points.length - 1];
+      // Come back on the side he didn't start from, so the lines never cross.
+      for (const [over, yard] of comeback(p.peak, end, from < 0 ? 1 : -1, phone ? 0.34 : 0.3, phone ? 1.6 : 1.2)) {
+        points.push([x + over * step, top + y(yard) - y(p.peak)]);
+      }
     }
     return points;
   }
@@ -138,7 +151,8 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     const burned = beaten > 0.6;
     call.textContent = burned ? "burned" : "covered";
     call.style.color = burned ? "#8b959a" : RED;
-    call.style.left = `${x - (phone ? 24 : 32)}px`;
+    // Clear of the next man's route and starting spot.
+    call.style.left = `${burned ? star.x + step * 0.2 - (phone ? 22 : 28) : x - (phone ? 30 : 44)}px`;
     call.style.top = `${burned ? y(0) + 12 : at + r + 8}px`;
   }
 
@@ -197,6 +211,8 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
       const [mx, my] = points[points.length - 1];
       p.magnet.style.transform = `translate(${mx}px,${my}px)`;
       p.magnet.classList.toggle("lead", first);
+      // The line comes in from above on a comeback, so his name goes underneath if there's room.
+      p.magnet.classList.toggle("label-below", p.back && p.peak - p.value > 2 && p.value > yards * 0.26);
       p.number.textContent = label(p.value * p.shown, p.runner.name);
       if (p.runner.name === circled) ring.setAttribute("d", loop(mx, my, size * 0.69, 7, -2, 7));
     }
@@ -259,12 +275,15 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     render();
   }
 
-  const reach = (to: Values) => Math.max(options.yards, ...cast.map((p) => to[p.runner.name] * 1.05));
+  const reach = (to: Values) => Math.max(options.yards, ...cast.map((p) => Math.max(to[p.runner.name], options.strokes ? 0 : p.peak) * 1.05));
 
   function move(to: Values, ms: number, timing: (t: number) => number = (t) => 1 - (1 - t) ** 3, each?: (t: number) => void) {
     stop();
     const before = pieces.map((p) => p.value);
     const zoom = [yards, reach(to)];
+    // A yard or two is just a shorter route. More than that, he ran it and came back.
+    const comingBack = pieces.map((p) => !options.strokes && p.peak - to[p.runner.name] > 3);
+    pieces.forEach((p, i) => (p.back ||= comingBack[i]));
     const at = (t: number) => {
       const e = timing(t);
       pieces.forEach((p, i) => {
@@ -272,6 +291,7 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
         p.shown = 1;
       });
       each?.(t);
+      if (t === 1) pieces.forEach((p, i) => (p.back = comingBack[i]));
       if (zoom[0] !== zoom[1]) {
         yards = zoom[0] + (zoom[1] - zoom[0]) * e;
         lines();
