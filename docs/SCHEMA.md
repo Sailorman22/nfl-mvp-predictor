@@ -4,14 +4,15 @@
 
 - `mvp_prob` and `mvp_prob_position_blind` come only from the trained models. Each is a player's average chance over the simulated finishes, so everybody's remaining games count. Betting odds never affect them.
 - `mvp_prob_today` is the model's chance if the season ended today.
-- `mvp_prob_with_execs` is half `mvp_prob` and half the share of votes in Tom Pelissero's yearly survey of team executives. The site leads with it.
+- `mvp_prob_with_execs` is half `mvp_prob` and half the share of votes in Tom Pelissero's yearly survey of team executives, who don't vote for MVP. It is the one chance the site shows. `mvp_prob_position_blind_with_execs` is the same mix without position, and `exec_share` is the survey half.
+- `simulator.field[].execs` repeats that share, so the site can re-mix when someone changes the season.
 - `poll_test` is that mix on past seasons, each frozen with two weeks left and called from earlier seasons only. `scripts/test_exec_mix.py` writes it, and past surveys are in `data/raw/exec_polls.json`.
 - `historical_comps` are the 10 closest seasons since 1999 at the same position. `awards` lists `MVP` and `OPOY` wins.
 - `buzz` is the share of the last week's MVP headlines that name a player, from one search that names nobody. It never affects `mvp_prob`.
 - `simulator.seeds` has one row for every combination of the listed `games`. Bit *i* of the row number is set when the home team wins game *i*. Each digit is a team's playoff seed, in `teams` order, and 8 means it misses the playoffs. Unlisted games go to the likelier winner.
 - `simulator.win_pct` turns a final record into the model's `wins_z`.
 - `simulator.players[].per_yard`, `per_td` and `per_turnover` say how far each stat moves the model's inputs, relative to finishing on pace.
-- `final_call.lead_share` is how often a player finishes with the model's highest score. `avg_prob` is his average MVP chance across the same finishes. `leads` is the count behind it. `samples` holds a few real finishes for the site to play back, including at least one for every listed player who ever won.
+- `final_call.lead_share` is how often a player finishes with the highest mixed chance. `avg_prob` is his average chance from stats alone across the same finishes. `leads` is the count behind it. `samples` holds a few real finishes for the site to play back, including at least one for every listed player who ever won.
 - `backtest` holds out one season at a time. `backtest.forecast` is harder: each season is predicted from earlier seasons only.
 
 ```json
@@ -49,6 +50,8 @@
       "mvp_prob_position_blind": 0.334,
       "mvp_prob_today": 0.325,
       "mvp_prob_with_execs": 0.342,
+      "mvp_prob_position_blind_with_execs": 0.349,
+      "exec_share": 0.34,
       "model_score": 8.961,
       "market_implied_prob": 0.632,
       "buzz": 0.63,

@@ -227,7 +227,8 @@ def test_player_limits(dashboard):
 
 def test_final_call(field, models, dashboard):
     schedules, weeks = load_data()[1], load_weeks()
-    finish, _ = simulate_finish(field, *models, schedules, weeks, simulations=3000, seed=3)
+    votes = {row["name"]: row["execs"] for row in dashboard["simulator"]["field"]}
+    finish, _ = simulate_finish(field, *models, schedules, weeks, votes, simulations=3000, seed=3)
     assert finish.leads.sum() == 3000
     assert finish.lead_share.sum() == pytest.approx(1)
     assert finish.avg_prob.sum() == pytest.approx(1)
@@ -245,6 +246,9 @@ def test_published_chances_play_out_the_season(field, models, dashboard):
             assert row["mvp_prob"] == pytest.approx(averages[row["name"]])
     chances = [row["mvp_prob"] for row in rows]
     assert chances == sorted(chances, reverse=True)
+    for row in rows:
+        for column in ("mvp_prob", "mvp_prob_position_blind"):
+            assert row[f"{column}_with_execs"] == pytest.approx((row[column] + row["exec_share"]) / 2)
     assert [r["rank"] for r in rows] == list(range(1, len(rows) + 1))
     # With no games left, playing out the season changes nothing.
     schedules, weeks = load_data()[1], load_weeks()

@@ -73,7 +73,7 @@ def main():
         ]
         past = history.loc[history.season < year]
         job = (field, _fit(past, FEATURES, year), _fit(past, BLIND_FEATURES, year), games,
-               _game_lines(field, played), FINISHES, np.random.SeedSequence(year))
+               _game_lines(field, played), np.zeros(len(field)), FINISHES, np.random.SeedSequence(year))
         model = dict(zip(field.player_display_name, _simulate_batch(job)[0] / FINISHES))
         votes = polls[str(year)]["votes"]
         mixed = with_execs(model, votes)

@@ -10,7 +10,7 @@ import warnings
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.buzz import pick_headlines, recent_takes, refresh_headlines, refresh_market, score, with_execs
+from src.buzz import exec_shares, pick_headlines, recent_takes, refresh_headlines, refresh_market, score, with_execs
 from src.data_pipeline import (
     RAW_DIR, build_candidates, get_remaining_schedule_2026, load_data, load_weeks,
 )
@@ -31,7 +31,7 @@ STATS = [
 CANDIDATE_FIELDS = [
     "rank", "player_id", "position", "team", "headshot_url", "games", "team_record",
     "team_win_pct", "playoff_seed", "mvp_prob", "mvp_prob_position_blind", "mvp_prob_today",
-    "mvp_prob_with_execs", "model_score",
+    "mvp_prob_with_execs", "mvp_prob_position_blind_with_execs", "exec_share", "model_score",
     "market_implied_prob", "buzz", "headlines",
 ]
 
@@ -155,7 +155,9 @@ def update(offline=False):
     remaining = get_remaining_schedule_2026(schedules)
     models = train_models(candidates)
     field = score_candidates(candidates.loc[candidates.season == 2026], *models)
-    finish, playback = simulate_finish(field, *models, schedules, weeks)
+    votes = takes["poll"]["votes"]
+    execs = exec_shares(field.player_display_name.tolist(), votes)
+    finish, playback = simulate_finish(field, *models, schedules, weeks, execs)
     field = play_out(field, finish)
     names = field.player_display_name
     # Keep unavailable prices as JSON null rather than inventing a quote.
@@ -166,7 +168,9 @@ def update(offline=False):
     field["buzz"] = names.map(lambda name: talk.get(name, {}).get("share", 0.0))
     field["headlines"] = names.map(lambda name: talk.get(name, {}).get("headlines", 0))
     today = meta["generated_at_utc"][:10]
-    field["mvp_prob_with_execs"] = names.map(with_execs(dict(zip(names, field.mvp_prob)), takes["poll"]["votes"]))
+    field["exec_share"] = names.map(execs)
+    for column in ("mvp_prob", "mvp_prob_position_blind"):
+        field[f"{column}_with_execs"] = names.map(with_execs(dict(zip(names, field[column])), votes))
     simulator = build_simulator(field, *models, schedules, weeks)
     listed = [player["name"] for player in simulator["players"]]
     items = [*recent_takes(takes["takes"], today), *pick_headlines(news, listed)]

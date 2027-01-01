@@ -148,17 +148,23 @@ def score(payload: dict, names: list[str]) -> dict[str, dict]:
     return {n: {"share": weight[n] / total if total else 0.0, "headlines": count[n]} for n in names}
 
 
+def exec_shares(names: list[str], votes: dict[str, float]) -> dict[str, float]:
+    """Each candidate's share of the executives' survey. Votes for anyone else don't count."""
+    total = sum(votes.get(name, 0) for name in names)
+    return {name: votes.get(name, 0) / total if total else 0.0 for name in names}
+
+
 def with_execs(model: dict[str, float], votes: dict[str, float]) -> dict[str, float]:
     """Mix the model half and half with the executives' survey.
 
-    The survey comes out every year with about two weeks left. `scripts/test_exec_mix.py`
-    checks this mix on past seasons. Votes for players outside the field don't count, and
-    without a survey the model stands alone.
+    Executives don't vote for MVP, but their picks show where opinion is heading. The survey
+    comes out every year with about two weeks left, and `scripts/test_exec_mix.py` checks
+    this mix on past seasons. Without a survey the model stands alone.
     """
-    total = sum(votes.get(name, 0) for name in model)
-    if not total:
+    shares = exec_shares(list(model), votes)
+    if not any(shares.values()):
         return dict(model)
-    return {name: (chance + votes.get(name, 0) / total) / 2 for name, chance in model.items()}
+    return {name: (chance + shares[name]) / 2 for name, chance in model.items()}
 
 
 def pick_headlines(payload: dict, names: list[str], per_player: int = 1) -> list[dict]:

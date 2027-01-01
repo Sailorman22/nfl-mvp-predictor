@@ -137,9 +137,9 @@ def _simulate_batch(job) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[int, 
 
     Return each candidate's total MVP chance with and without position counted, the
     winner of every finish, and the chances in a few finishes: some at random, plus
-    the first each player won.
+    the first each player won. Winners count the executives' survey as half.
     """
-    field, aware, blind, games, lines, finishes, seed = job
+    field, aware, blind, games, lines, execs, finishes, seed = job
     rng = np.random.default_rng(seed)
     likely = np.array([g["home_win_prob"] for g in games])
     home_wins = rng.random((finishes, len(games))) < likely
@@ -184,16 +184,17 @@ def _simulate_batch(job) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[int, 
         ), axis=1)
 
     chances = chance(aware)
-    winners = chances.argmax(axis=1)
+    mixed = (chances + execs) / 2 if execs.any() else chances
+    winners = mixed.argmax(axis=1)
     keep = {*rng.integers(finishes, size=5).tolist(), *np.unique(winners, return_index=True)[1].tolist()}
-    return chances.sum(axis=0), chance(blind).sum(axis=0), winners.astype(np.uint8), {row: chances[row] for row in sorted(keep)}
+    return chances.sum(axis=0), chance(blind).sum(axis=0), winners.astype(np.uint8), {row: mixed[row] for row in sorted(keep)}
 
 
 def simulate_finish(
     field: pd.DataFrame, aware: VoteModel, blind: VoteModel, schedules: pd.DataFrame, weeks: pd.DataFrame,
-    simulations: int = SIMULATIONS, seed: int = 17,
+    execs: dict[str, float] | None = None, simulations: int = SIMULATIONS, seed: int = 17,
 ) -> tuple[pd.DataFrame, list[dict]]:
-    """Score a million possible finishes with the trained models alone.
+    """Score a million possible finishes. `execs` holds shares of the executives' survey.
 
     Every remaining game is drawn from the teams' records, and every candidate
     replays his own 2026 games at random. Returns the summary, then a few real
@@ -204,9 +205,10 @@ def simulate_finish(
     """
     games = remaining_games(schedules)
     lines = _game_lines(field, weeks)
+    shares = field.player_display_name.map(execs or {}).fillna(0.0).to_numpy(dtype=float)
     sizes = [min(BATCH, simulations - start) for start in range(0, simulations, BATCH)]
     streams = np.random.SeedSequence(seed).spawn(len(sizes))
-    jobs = [(field, aware, blind, games, lines, size, stream) for size, stream in zip(sizes, streams)]
+    jobs = [(field, aware, blind, games, lines, shares, size, stream) for size, stream in zip(sizes, streams)]
     if len(jobs) == 1:
         batches = [_simulate_batch(jobs[0])]
     else:
@@ -367,7 +369,7 @@ def build_simulator(
             {"name": p.player_display_name, "aware": float(p.model_score),
              "blind": float(p.model_score_position_blind), "prob_aware": float(p.mvp_prob),
              "prob_blind": float(p.mvp_prob_position_blind),
-             "buzz": float(p.buzz)}
+             "buzz": float(p.buzz), "execs": float(p.exec_share)}
             for p in field.itertuples(index=False)
         ],
     }

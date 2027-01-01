@@ -7,8 +7,8 @@ It started with one question: can Seahawks receiver Jaxon Smith-Njigba become th
 **Live site: [nflmvppredictor.vercel.app](https://nflmvppredictor.vercel.app)**
 
 ## What it does
-- **Ranks the race** from stats and team record. Each chance is an average over 1,000,000 simulated finishes, so games still to play count for everybody. Betting odds are never used in a prediction.
-- **Leads with a mix** of half model and half team executives, from a survey published every December. The model alone is one tap away.
+- **Ranks the race** from stats and team record. The stats half of each chance is an average over 1,000,000 simulated finishes, so games still to play count for everybody. Betting odds are never used in a prediction.
+- **Adds the league's consensus.** Every chance on the site is half stats model and half a yearly survey of team executives. They don't vote for MVP (a panel of 50 media members does), but their picks show where opinion is heading.
 - **Shows the position bias.** Two models, one that knows who plays quarterback and one that doesn't.
 - **Finds similar seasons** among 2,471 since 1999, matched by position, with MVP and OPOY winners labelled.
 - **Lets you finish the season.** Change stats for several players and pick the remaining games. Playoff seeds follow the NFL's tie-break rules, so impossible finishes never appear.
@@ -48,7 +48,7 @@ Stats can't show who voters have settled on. Tom Pelissero surveys NFL executive
 | Executives alone | 6 of 8 |
 | Half and half | 7 of 8 |
 
-The mix got 2024 (Josh Allen) and 2025 (Matthew Stafford). It missed 2020, when both sides liked Patrick Mahomes over Aaron Rodgers. Eight seasons is a small sample. No 2023 survey was found. The 2016 survey, whose vote counts were not found, was won by Ezekiel Elliott, and Matt Ryan won MVP.
+The mix got 2024 (Josh Allen) and 2025 (Matthew Stafford). It missed 2020, when both sides liked Patrick Mahomes over Aaron Rodgers. Eight seasons is a small sample. No December 2023 survey was found. Sports Illustrated's midseason survey that year (23 of 39 votes for Lamar Jackson) would have put Jackson first, 32% to Christian McCaffrey's 30%, but it is a different survey from a different point in the season, so it isn't counted. Its postseason survey came out after the award, so it can't be used. The 2016 survey, whose vote counts were not found, was won by Ezekiel Elliott, and Matt Ryan won MVP.
 
 ### Where the model falls short
 On finished seasons it has missed the last three MVPs. In 2025 it took Drake Maye over Matthew Stafford, who won by about half a point of the vote. In 2024 it took Jared Goff, whose team won 15 games, over Josh Allen. In 2023 it took Christian McCaffrey, though no running back has won since 2012.
