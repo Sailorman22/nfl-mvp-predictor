@@ -169,8 +169,11 @@ def test_simulator_reproduces_the_model(dashboard, mode):
     sim = dashboard["simulator"]
     params = sim[mode]
     listed = {row["name"]: row for row in sim["field"]}
-    probabilities = softmax([row[mode] for row in sim["field"]])
-    np.testing.assert_allclose(probabilities, [r[f"prob_{mode}"] for r in sim["field"]])
+    if mode == "aware":
+        today = dict(zip(listed, softmax([row[mode] for row in sim["field"]])))
+        for row in dashboard["candidates"]:
+            assert today[row["name"]] == pytest.approx(row["mvp_prob_today"])
+    assert sum(r[f"prob_{mode}"] for r in sim["field"]) == pytest.approx(1)
     records = {t["team"]: t["wins"] / (t["wins"] + t["losses"] + t["ties"]) for t in sim["teams"]}
     for player in sim["players"]:
         base = np.array([player["base"][name] for name in params["feature_names"]])
@@ -219,7 +222,7 @@ def test_player_limits(dashboard):
 
 def test_final_call(field, models, dashboard):
     schedules, weeks = load_data()[1], load_weeks()
-    finish, _ = simulate_finish(field, models[0], schedules, weeks, simulations=3000, seed=3)
+    finish, _ = simulate_finish(field, *models, schedules, weeks, simulations=3000, seed=3)
     assert finish.leads.sum() == 3000
     assert finish.lead_share.sum() == pytest.approx(1)
     assert finish.avg_prob.sum() == pytest.approx(1)
@@ -228,12 +231,30 @@ def test_final_call(field, models, dashboard):
     assert call["candidates"][0]["lead_share"] == pytest.approx(finish.lead_share[0], abs=0.1)
 
 
+def test_published_chances_play_out_the_season(field, models, dashboard):
+    """The headline number averages every finish, and the ranking follows it."""
+    rows = dashboard["candidates"]
+    averages = {row["name"]: row["avg_prob"] for row in dashboard["final_call"]["candidates"]}
+    for row in rows:
+        if row["name"] in averages:
+            assert row["mvp_prob"] == pytest.approx(averages[row["name"]])
+    chances = [row["mvp_prob"] for row in rows]
+    assert chances == sorted(chances, reverse=True)
+    assert [r["rank"] for r in rows] == list(range(1, len(rows) + 1))
+    # With no games left, playing out the season changes nothing.
+    schedules, weeks = load_data()[1], load_weeks()
+    schedules = schedules.assign(home_score=schedules.home_score.fillna(20), away_score=schedules.away_score.fillna(17))
+    done, _ = simulate_finish(field, *models, schedules, weeks, simulations=10)
+    after = simulator.play_out(field, done)
+    np.testing.assert_allclose(after.mvp_prob, after.mvp_prob_today, rtol=1e-6)
+
+
 def test_batches_do_not_depend_on_cores(field, models, monkeypatch):
     schedules, weeks = load_data()[1], load_weeks()
     monkeypatch.setattr(simulator, "BATCH", 40)
-    split = simulate_finish(field, models[0], schedules, weeks, simulations=100)
+    split = simulate_finish(field, *models, schedules, weeks, simulations=100)
     monkeypatch.setattr(simulator.os, "cpu_count", lambda: 1)
-    single = simulate_finish(field, models[0], schedules, weeks, simulations=100)
+    single = simulate_finish(field, *models, schedules, weeks, simulations=100)
     assert split[0].equals(single[0]) and split[1] == single[1]
     assert split[0].leads.sum() == 100
 
@@ -291,12 +312,12 @@ def test_dashboard_schema_and_headshots(dashboard, field):
         datetime.fromisoformat(source["pulled_at"])
     rows = dashboard["candidates"]
     assert len(rows) == 15
-    for row, player in zip(rows, field.to_dict("records")):
-        assert row["player_id"] == player["player_id"]
+    players = {player["player_id"]: player for player in field.to_dict("records")}
+    for row in rows:
+        player = players[row["player_id"]]
         assert row["headshot_url"] == player["headshot_url"]
         assert row["headshot_url"].startswith("https://")
-        assert row["mvp_prob"] == pytest.approx(player["mvp_prob"])
-        assert row["mvp_prob_position_blind"] == pytest.approx(player["mvp_prob_position_blind"])
+        assert row["mvp_prob_today"] == pytest.approx(player["mvp_prob"])
         assert row["historical_comps"]
 
 

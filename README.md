@@ -1,13 +1,14 @@
 # NFL MVP Predictor
 
-Who's winning the 2026 NFL MVP? A machine learning model trained on every AP MVP vote since 1999, and a site that puts the race on a football field where every 1% chance is one yard.
+Who's winning the 2026 NFL MVP? A machine learning model trained on every AP MVP vote since 1999, and a site that draws the race on a coach's whiteboard, where every 1% chance is one yard.
 
 It started with one question: can Seahawks receiver Jaxon Smith-Njigba become the first wide receiver ever to win it?
 
 **Live site: [nflmvppredictor.vercel.app](https://nflmvppredictor.vercel.app)**
 
 ## What it does
-- **Ranks the race** from stats, team record and playoff seed. Betting odds are never used in a prediction.
+- **Ranks the race** from stats and team record. Each chance is an average over 1,000,000 simulated finishes, so games still to play count for everybody. Betting odds are never used in a prediction.
+- **Mixes in the buzz** if you ask it to: half model, half headlines and team executives. Nobody kept old headlines, so this version is untested and always shown separately.
 - **Shows the position bias.** Two models, one that knows who plays quarterback and one that doesn't.
 - **Finds similar seasons** among 2,471 since 1999, matched by position, with MVP and OPOY winners labelled.
 - **Lets you finish the season.** Change stats for several players and pick the remaining games. Playoff seeds follow the NFL's tie-break rules, so impossible finishes never appear.
@@ -35,6 +36,12 @@ It uses eight inputs: playing quarterback, playing receiver, team wins compared 
 The harder test predicts each season from earlier seasons only, the way 2026 has to be predicted. Since 2007 it gets 14 of 19 right on the first pick.
 
 The model was locked on December 30, 2026, before Week 17. A last idea, a penalty for teams winning under 70% of their games, was tested first and left out because it did not improve the forecast test. Learning from the Offensive Player of the Year race as well was tested afterward and also left out: the more it counted, the fewer MVPs the model got right.
+
+Those tests use finished seasons. Replaying each season with two weeks to go is harder. Scoring the stats as they stood found the eventual MVP first in 16 of 27 seasons, and averaging over the games left found him in 20. Using only earlier seasons, both got 12 of 19. That is why the site publishes the average.
+
+It has missed the last three MVPs. In 2025 it took Drake Maye over Matthew Stafford, who won by about half a point of the vote. In 2024 it took Jared Goff, whose team won 15 games, over Josh Allen. In 2023 it took Christian McCaffrey, though no running back has won since 2012.
+
+Counting recent seasons even more (a half-life of four years) was tested in January 2027. It was slightly better on finished seasons but worse with two weeks to go, so it was left out.
 
 Many setups were compared on the same 27 seasons, so expect new seasons to be a little harder than this table suggests.
 

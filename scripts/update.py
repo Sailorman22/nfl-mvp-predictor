@@ -10,13 +10,13 @@ import warnings
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.buzz import pick_headlines, recent_takes, refresh_headlines, refresh_market, score
+from src.buzz import pick_headlines, recent_takes, refresh_headlines, refresh_market, score, with_buzz
 from src.data_pipeline import (
     RAW_DIR, build_candidates, get_remaining_schedule_2026, load_data, load_weeks,
 )
 from src.model import historical_comps, loso_backtest, score_candidates, train_models
 from src.simulator import (
-    SIMULATIONS, build_simulator, feature_weights, position_bias, simulate_finish,
+    SIMULATIONS, build_simulator, feature_weights, play_out, position_bias, simulate_finish,
 )
 
 PROCESSED = ROOT / "data" / "processed"
@@ -30,7 +30,8 @@ STATS = [
 ]
 CANDIDATE_FIELDS = [
     "rank", "player_id", "position", "team", "headshot_url", "games", "team_record",
-    "team_win_pct", "playoff_seed", "mvp_prob", "mvp_prob_position_blind", "model_score",
+    "team_win_pct", "playoff_seed", "mvp_prob", "mvp_prob_position_blind", "mvp_prob_today",
+    "mvp_prob_with_buzz", "model_score",
     "market_implied_prob", "buzz", "headlines",
 ]
 
@@ -154,6 +155,8 @@ def update(offline=False):
     remaining = get_remaining_schedule_2026(schedules)
     models = train_models(candidates)
     field = score_candidates(candidates.loc[candidates.season == 2026], *models)
+    finish, playback = simulate_finish(field, *models, schedules, weeks)
+    field = play_out(field, finish)
     names = field.player_display_name
     # Keep unavailable prices as JSON null rather than inventing a quote.
     prices = names.map(market["prices"])
@@ -162,10 +165,11 @@ def update(offline=False):
     talk = score(news, covered)
     field["buzz"] = names.map(lambda name: talk.get(name, {}).get("share", 0.0))
     field["headlines"] = names.map(lambda name: talk.get(name, {}).get("headlines", 0))
-    simulator = build_simulator(field, *models, schedules, weeks)
-    finish, playback = simulate_finish(field, models[0], schedules, weeks)
-    listed = [player["name"] for player in simulator["players"]]
     today = meta["generated_at_utc"][:10]
+    mixed = with_buzz(dict(zip(names, field.mvp_prob)), dict(zip(names, field.buzz)), takes["poll"], today)
+    field["mvp_prob_with_buzz"] = names.map(mixed)
+    simulator = build_simulator(field, *models, schedules, weeks)
+    listed = [player["name"] for player in simulator["players"]]
     items = [*recent_takes(takes["takes"], today), *pick_headlines(news, listed)]
     dashboard = {
         "meta": meta,

@@ -85,3 +85,15 @@ def test_same_limit_for_every_player():
     assert [t["player"] for t in kept] == ["Jaxon Smith-Njigba"] * 2 + ["Josh Allen"]
     picks = buzz.pick_headlines(_payload("Purdy MVP", "Purdy again MVP", "Allen over Purdy for MVP"), NAMES)
     assert [p["player"] for p in picks] == ["Brock Purdy", "Josh Allen"]
+
+
+def test_mix_with_buzz():
+    model = {"A": 0.6, "B": 0.4}
+    poll = {"published": "2027-01-01", "votes": {"B": 25}}
+    fresh = buzz.with_buzz(model, {"A": 0.5, "B": 0.5}, poll, "2027-01-05")
+    assert fresh["A"] == pytest.approx((0.6 + (0.5 + 0) / 2) / 2)
+    assert sum(fresh.values()) == pytest.approx(1)
+    # An old poll stops counting, and with no talk at all the model stands alone.
+    stale = buzz.with_buzz(model, {"A": 0.5, "B": 0.5}, poll, "2027-01-20")
+    assert stale["A"] == pytest.approx(0.55)
+    assert buzz.with_buzz(model, {}, poll, "2027-01-20") == model

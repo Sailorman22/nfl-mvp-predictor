@@ -132,13 +132,14 @@ def _game_lines(field: pd.DataFrame, weeks: pd.DataFrame) -> list[np.ndarray]:
     return [games[key] for key in field.player_id]
 
 
-def _simulate_batch(job) -> tuple[np.ndarray, np.ndarray, dict[int, np.ndarray]]:
+def _simulate_batch(job) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[int, np.ndarray]]:
     """Play one batch of finishes.
 
-    Return each candidate's total MVP chance, the winner of every finish, and the
-    chances in a few finishes: some at random, plus the first each player won.
+    Return each candidate's total MVP chance with and without position counted, the
+    winner of every finish, and the chances in a few finishes: some at random, plus
+    the first each player won.
     """
-    field, aware, games, lines, finishes, seed = job
+    field, aware, blind, games, lines, finishes, seed = job
     rng = np.random.default_rng(seed)
     likely = np.array([g["home_win_prob"] for g in games])
     home_wins = rng.random((finishes, len(games))) < likely
@@ -174,21 +175,23 @@ def _simulate_batch(job) -> tuple[np.ndarray, np.ndarray, dict[int, np.ndarray]]
             spread = sample.std(axis=1, keepdims=True)
             z[:, peers] = (sample - sample.mean(axis=1, keepdims=True)) / np.where(spread, spread, 1)
         features[name] = z
-    scores = sum(
-        (features[name] - mean) / std * weight
-        for name, mean, std, weight in zip(aware.features, aware.means, aware.stds, aware.coefficients)
-    )
-    chances = softmax(scores, axis=1)
+    def chance(model):
+        return softmax(sum(
+            (features[name] - mean) / std * weight
+            for name, mean, std, weight in zip(model.features, model.means, model.stds, model.coefficients)
+        ), axis=1)
+
+    chances = chance(aware)
     winners = chances.argmax(axis=1)
     keep = {*rng.integers(finishes, size=5).tolist(), *np.unique(winners, return_index=True)[1].tolist()}
-    return chances.sum(axis=0), winners.astype(np.uint8), {row: chances[row] for row in sorted(keep)}
+    return chances.sum(axis=0), chance(blind).sum(axis=0), winners.astype(np.uint8), {row: chances[row] for row in sorted(keep)}
 
 
 def simulate_finish(
-    field: pd.DataFrame, aware: VoteModel, schedules: pd.DataFrame, weeks: pd.DataFrame,
+    field: pd.DataFrame, aware: VoteModel, blind: VoteModel, schedules: pd.DataFrame, weeks: pd.DataFrame,
     simulations: int = SIMULATIONS, seed: int = 17,
 ) -> tuple[pd.DataFrame, list[dict]]:
-    """Score a million possible finishes with the trained model alone.
+    """Score a million possible finishes with the trained models alone.
 
     Every remaining game is drawn from the teams' records, and every candidate
     replays his own 2026 games at random. Returns the summary, then a few real
@@ -201,7 +204,7 @@ def simulate_finish(
     lines = _game_lines(field, weeks)
     sizes = [min(BATCH, simulations - start) for start in range(0, simulations, BATCH)]
     streams = np.random.SeedSequence(seed).spawn(len(sizes))
-    jobs = [(field, aware, games, lines, size, stream) for size, stream in zip(sizes, streams)]
+    jobs = [(field, aware, blind, games, lines, size, stream) for size, stream in zip(sizes, streams)]
     if len(jobs) == 1:
         batches = [_simulate_batch(jobs[0])]
     else:
@@ -209,17 +212,33 @@ def simulate_finish(
             batches = list(pool.map(_simulate_batch, jobs))
 
     names = field.player_display_name.to_numpy()
-    winners = np.concatenate([batch[1] for batch in batches])
+    winners = np.concatenate([batch[2] for batch in batches])
     leads = np.bincount(winners, minlength=len(field))
     summary = pd.DataFrame({
         "name": names,
         "leads": leads,
         "lead_share": leads / simulations,
         "avg_prob": sum(batch[0] for batch in batches) / simulations,
+        "avg_prob_blind": sum(batch[1] for batch in batches) / simulations,
     }).sort_values("leads", ascending=False, kind="stable", ignore_index=True)
 
-    kept = {i * BATCH + row: chances for i, batch in enumerate(batches) for row, chances in batch[2].items()}
+    kept = {i * BATCH + row: chances for i, batch in enumerate(batches) for row, chances in batch[3].items()}
     return summary, _playback(kept, winners, names, seed)
+
+
+def play_out(field: pd.DataFrame, finish: pd.DataFrame) -> pd.DataFrame:
+    """Publish each player's average chance over the simulated finishes, and rank by it.
+
+    Players have different numbers of games left. Averaging over everyone's remaining
+    games counts the big days still to come, which today's stats alone cannot.
+    """
+    averages = finish.set_index("name")
+    played = field.rename(columns={"mvp_prob": "mvp_prob_today"}).drop(columns="mvp_prob_position_blind")
+    played["mvp_prob"] = played.player_display_name.map(averages.avg_prob)
+    played["mvp_prob_position_blind"] = played.player_display_name.map(averages.avg_prob_blind)
+    played = played.sort_values("mvp_prob", ascending=False, kind="stable", ignore_index=True)
+    played["rank"] = played.index + 1
+    return played
 
 
 def _playback(kept: dict[int, np.ndarray], winners, names, seed: int) -> list[dict]:

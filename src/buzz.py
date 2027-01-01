@@ -27,6 +27,7 @@ MARKET_SLUG = "pro-football-2026-mvp-winner"
 CLIENT = {"User-Agent": "nfl-mvp-predictor/1.0 (feed reader)"}
 DAYS = 7
 HALF_LIFE_DAYS = 3.0
+POLL_DAYS = 10
 # These surnames are ordinary words, so a headline has to use the full name.
 WORDS = {"cook", "love", "young"}
 NICKNAMES = {"Jaxon Smith-Njigba": ["JSN"], "Christian McCaffrey": ["CMC"]}
@@ -146,6 +147,21 @@ def score(payload: dict, names: list[str]) -> dict[str, dict]:
             weight[name] += w
             count[name] += 1
     return {n: {"share": weight[n] / total if total else 0.0, "headlines": count[n]} for n in names}
+
+
+def with_buzz(model: dict[str, float], headlines: dict[str, float], poll: dict, today: str) -> dict[str, float]:
+    """Mix the model with what people are saying: half model, half talk.
+
+    Headlines and the executive poll split the talk. A poll older than POLL_DAYS no
+    longer counts. Nobody kept old headlines, so this mix cannot be checked against
+    past seasons the way the model can. It is shown beside the model, never inside it.
+    """
+    age = (datetime.fromisoformat(today) - datetime.fromisoformat(poll["published"])).days
+    crowds = [headlines, poll["votes"] if age <= POLL_DAYS else {}]
+    crowds = [{n: c.get(n, 0) / total for n in model} for c in crowds if (total := sum(c.get(n, 0) for n in model))]
+    if not crowds:
+        return dict(model)
+    return {n: (p + sum(c[n] for c in crowds) / len(crowds)) / 2 for n, p in model.items()}
 
 
 def pick_headlines(payload: dict, names: list[str], per_player: int = 1) -> list[dict]:
