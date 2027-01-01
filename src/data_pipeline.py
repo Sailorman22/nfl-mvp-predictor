@@ -269,8 +269,14 @@ def build_candidates(players: pd.DataFrame, schedules: pd.DataFrame) -> pd.DataF
     # and only the aware model gets an explicit QB indicator.
     df["peer_group"] = df.position.replace({"WR": "WR/TE", "TE": "WR/TE"})
     features = ["total_epa", "epa_per_play", "total_tds", "total_yards", "cpoe", "turnovers"]
-    groups = df.groupby(["season", "peer_group"])[features]
-    z = (df[features] - groups.transform("mean")) / groups.transform("std", ddof=0).replace(0, 1)
+    # Teams play on different days, so midweek some have an extra game. Use totals per team
+    # game, or whoever plays on Thursday gains on everybody until Sunday.
+    rates = df[features].copy()
+    team_games = df.team_wins + df.team_losses + df.team_ties
+    totals = ["total_epa", "total_tds", "total_yards", "turnovers"]
+    rates[totals] = rates[totals].div(team_games, axis=0)
+    groups = rates.groupby([df.season, df.peer_group])
+    z = (rates - groups.transform("mean")) / groups.transform("std", ddof=0).replace(0, 1)
     df[["total_epa_z", "epa_per_play_z", "total_tds_z", "volume_z", "cpoe_z", "turnovers_z"]] = z
     # Compare each team's record with the rest of that season's candidates.
     records = df.groupby("season").team_win_pct

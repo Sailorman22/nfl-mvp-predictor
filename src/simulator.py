@@ -259,18 +259,22 @@ def _select_players(field: pd.DataFrame, games: list[dict]) -> pd.DataFrame:
 def _player(player, peers: pd.DataFrame, left: int, best) -> dict:
     """Describe one player's pace, limits and the model's response to his stats.
 
-    Peers are assumed to keep their pace. Extra yards add EPA at the player's
-    current rate. Touchdowns and turnovers enter separately.
+    The model reads yards, touchdowns and turnovers per team game. Peers are assumed
+    to keep their pace. Extra yards add EPA at the player's current rate.
+    Touchdowns and turnovers enter separately.
     """
     games = int(player.team_wins + player.team_losses + player.team_ties)
-    growth = (games + left) / games
+    final = games + left
     receiving = player.position in ("WR", "TE")
     yards = int(player.receiving_yards if receiving else player.total_yards)
     tds = int(player.total_tds)
     epa_per_yard = float((player.receiving_epa if receiving else player.total_epa) / max(1, yards))
     plays = player.attempts + player.sacks_suffered + player.carries + player.targets
-    spread = peers[["epa_per_play", "total_tds", "total_yards", "turnovers"]].std(ddof=0)
-    spread = spread.replace(0, 1) * growth
+    peer_games = peers.team_wins + peers.team_losses + peers.team_ties
+    rates = peers[["total_tds", "total_yards", "turnovers"]].div(peer_games, axis=0)
+    # How far apart season totals end up if everyone keeps his pace.
+    spread = rates.std(ddof=0).replace(0, 1) * final
+    epa_spread = (peers.epa_per_play.std(ddof=0) or 1) * final / games
     most_yards, most_tds = GAME_LIMITS[player.position]
     return {
         "name": player.player_display_name, "position": player.position, "team": player.team,
@@ -287,7 +291,7 @@ def _player(player, peers: pd.DataFrame, left: int, best) -> dict:
         "buzz": float(player.buzz),
         "base": {name: float(player[name]) for name in FEATURES},
         "per_yard": {
-            "epa_per_play_z": epa_per_yard / (max(1, plays) * spread.epa_per_play),
+            "epa_per_play_z": epa_per_yard / (max(1, plays) * epa_spread),
             "volume_z": 1 / spread.total_yards,
         },
         "per_td": {"total_tds_z": 1 / spread.total_tds},

@@ -56,6 +56,28 @@ def test_positional_production(candidates):
     assert candidates.loc[candidates.position != "QB", "cpoe_z"].eq(0).all()
 
 
+def test_extra_game_at_the_same_pace_changes_nothing():
+    """A Thursday game must not move a player who only kept up his usual pace."""
+    players, schedules = load_data()
+    before = build_candidates(players, schedules)
+    burrow = before.loc[(before.season == 2026) & (before.player_display_name == "Joe Burrow")].iloc[0]
+    games = burrow.team_wins + burrow.team_losses + burrow.team_ties
+    totals = ["passing_yards", "rushing_yards", "receiving_yards", "passing_tds", "rushing_tds",
+              "receiving_tds", "passing_interceptions", "fumbles_lost_total"]
+    todo = (schedules.season == 2026) & schedules.home_score.isna() & (
+        (schedules.home_team == "CIN") | (schedules.away_team == "CIN"))
+    game = schedules.loc[schedules.index[todo][0]]
+    schedules.loc[game.name, ["home_score", "away_score"]] = (20, 20)
+    both = (players.season == 2026) & players.recent_team.isin([game.home_team, game.away_team])
+    players[totals] = players[totals].astype(float)
+    players.loc[both, totals] *= (games + 1) / games
+    after = build_candidates(players, schedules)
+    row = after.loc[(after.season == 2026) & (after.player_display_name == "Joe Burrow")].iloc[0]
+    assert row.team_wins + row.team_losses + row.team_ties == games + 1
+    for name in ("total_tds_z", "volume_z", "turnovers_z"):
+        assert row[name] == pytest.approx(burrow[name])
+
+
 def test_full_field_probabilities(field):
     for column in ("mvp_prob", "mvp_prob_position_blind"):
         assert field[column].between(0, 1).all()

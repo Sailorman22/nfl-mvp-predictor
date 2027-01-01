@@ -25,7 +25,7 @@ It started with one question: can Seahawks receiver Jaxon Smith-Njigba become th
 ## The model
 `src/model.py` fits a multinomial choice model: each season, voters split their votes among that season's candidates. It learns from full vote counts instead of only the winners, so a close second teaches it more than last place.
 
-It uses eight inputs: playing quarterback, playing receiver, team wins compared with other candidates, yards, touchdowns, turnovers, points added per play and accuracy above expected. Production is measured against players at the same position that season. Good stats can only help and turnovers can only hurt. Voters change, so recent seasons count more: a season's weight halves every eight years.
+It uses eight inputs: playing quarterback, playing receiver, team wins compared with other candidates, yards, touchdowns, turnovers, points added per play and accuracy above expected. Production is measured per team game against players at the same position that season, so a Thursday game gives nobody a head start. Good stats can only help and turnovers can only hurt. Voters change, so recent seasons count more: a season's weight halves every eight years.
 
 | Held-out seasons, 1999-2025 | First version | Now |
 |---|---|---|
