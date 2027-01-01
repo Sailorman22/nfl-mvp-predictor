@@ -7,7 +7,7 @@
   "top3_correct": 25,
   "top3_accuracy": 0.9259259259259259,
   "mean_winner_rank": 1.5555555555555556,
-  "mean_winner_prob": 0.5004093662243069,
+  "mean_winner_prob": 0.5003697830859417,
   "seasons": [
     {
       "season": 2025,
@@ -15,7 +15,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Drake Maye",
       "actual_predicted_rank": 2,
-      "actual_predicted_prob": 0.18892430897699122,
+      "actual_predicted_prob": 0.18872961193963336,
       "hit_top1": false,
       "hit_top3": true
     },
@@ -25,7 +25,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Jared Goff",
       "actual_predicted_rank": 3,
-      "actual_predicted_prob": 0.1181192544833033,
+      "actual_predicted_prob": 0.11807296166623,
       "hit_top1": false,
       "hit_top3": true
     },
@@ -35,7 +35,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Christian McCaffrey",
       "actual_predicted_rank": 4,
-      "actual_predicted_prob": 0.06751663639305168,
+      "actual_predicted_prob": 0.06755926013823028,
       "hit_top1": false,
       "hit_top3": false
     },
@@ -45,7 +45,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Patrick Mahomes",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.7973328266440558,
+      "actual_predicted_prob": 0.7973329632880425,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -55,7 +55,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Aaron Rodgers",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.45239807380864744,
+      "actual_predicted_prob": 0.4524535666031873,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -65,7 +65,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Aaron Rodgers",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.4922893839907446,
+      "actual_predicted_prob": 0.49220159017058135,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -75,7 +75,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Lamar Jackson",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.879274807533225,
+      "actual_predicted_prob": 0.8791835558881708,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -85,7 +85,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Patrick Mahomes",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.6002453656661962,
+      "actual_predicted_prob": 0.6001454885448851,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -95,7 +95,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Tom Brady",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.40202205715696404,
+      "actual_predicted_prob": 0.4022027451804428,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -105,7 +105,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Matt Ryan",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.3310079064364462,
+      "actual_predicted_prob": 0.3310320791986889,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -115,7 +115,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Cam Newton",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.5205785412649223,
+      "actual_predicted_prob": 0.5205468656966902,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -125,7 +125,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Aaron Rodgers",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.5236540073626559,
+      "actual_predicted_prob": 0.5235347602879488,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -135,7 +135,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Peyton Manning",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.9347808345639492,
+      "actual_predicted_prob": 0.9347671777304877,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -145,7 +145,7 @@
       "actual_pos": "RB",
       "predicted_mvp": "Peyton Manning",
       "actual_predicted_rank": 8,
-      "actual_predicted_prob": 0.005697352738867997,
+      "actual_predicted_prob": 0.005696686832661592,
       "hit_top1": false,
       "hit_top3": false
     },
@@ -155,7 +155,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Aaron Rodgers",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.8270496448671848,
+      "actual_predicted_prob": 0.826823137110542,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -165,7 +165,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Tom Brady",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.8345690093323068,
+      "actual_predicted_prob": 0.834574808325809,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -175,7 +175,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Peyton Manning",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.3270123263503754,
+      "actual_predicted_prob": 0.32706547999162894,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -185,7 +185,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Peyton Manning",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.37744494759149266,
+      "actual_predicted_prob": 0.37751805271163147,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -195,7 +195,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Tom Brady",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.9718130443411421,
+      "actual_predicted_prob": 0.9718285249093248,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -205,7 +205,7 @@
       "actual_pos": "RB",
       "predicted_mvp": "LaDainian Tomlinson",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.7544589189661802,
+      "actual_predicted_prob": 0.7543800737342587,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -215,7 +215,7 @@
       "actual_pos": "RB",
       "predicted_mvp": "Peyton Manning",
       "actual_predicted_rank": 2,
-      "actual_predicted_prob": 0.15971367965650518,
+      "actual_predicted_prob": 0.15966196374716438,
       "hit_top1": false,
       "hit_top3": true
     },
@@ -225,7 +225,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Peyton Manning",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.7123809369628009,
+      "actual_predicted_prob": 0.7122722981794595,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -235,7 +235,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Priest Holmes",
       "actual_predicted_rank": 2,
-      "actual_predicted_prob": 0.21531566829397755,
+      "actual_predicted_prob": 0.21535379328218995,
       "hit_top1": false,
       "hit_top3": true
     },
@@ -245,7 +245,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Rich Gannon",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.5123119164908688,
+      "actual_predicted_prob": 0.5124223499269872,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -255,7 +255,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Kurt Warner",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.46245868914462684,
+      "actual_predicted_prob": 0.46219363689806325,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -265,7 +265,7 @@
       "actual_pos": "RB",
       "predicted_mvp": "Marshall Faulk",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.36447112513028895,
+      "actual_predicted_prob": 0.3643414608352781,
       "hit_top1": true,
       "hit_top3": true
     },
@@ -275,7 +275,7 @@
       "actual_pos": "QB",
       "predicted_mvp": "Kurt Warner",
       "actual_predicted_rank": 1,
-      "actual_predicted_prob": 0.678211623908515,
+      "actual_predicted_prob": 0.6780892505022074,
       "hit_top1": true,
       "hit_top3": true
     }
