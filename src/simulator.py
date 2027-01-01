@@ -157,6 +157,8 @@ def _simulate_batch(job) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[int, 
         wins[:, j] = (player.team_wins + 0.5 * player.team_ties + won) / season
         draws = rng.integers(len(own), size=(finishes, len(mine)))
         totals[:, j] = current[j] + own[draws].sum(axis=1)
+        # Yards, touchdowns and turnovers count per team game, as they do in the model.
+        totals[:, j, [0, 1, 4]] /= season
 
     raw = {
         "epa_per_play_z": totals[..., 2] / totals[..., 3], "total_tds_z": totals[..., 1],

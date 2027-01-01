@@ -68,9 +68,14 @@ def test_extra_game_at_the_same_pace_changes_nothing():
         (schedules.home_team == "CIN") | (schedules.away_team == "CIN"))
     game = schedules.loc[schedules.index[todo][0]]
     schedules.loc[game.name, ["home_score", "away_score"]] = (20, 20)
-    both = (players.season == 2026) & players.recent_team.isin([game.home_team, game.away_team])
     players[totals] = players[totals].astype(float)
-    players.loc[both, totals] *= (games + 1) / games
+    now = before.loc[before.season == 2026].drop_duplicates("team").set_index("team")
+    for team in (game.home_team, game.away_team):
+        # A team with no candidates can't affect the comparison.
+        if team in now.index:
+            played = now.loc[team, ["team_wins", "team_losses", "team_ties"]].sum()
+            mine = (players.season == 2026) & (players.recent_team == team)
+            players.loc[mine, totals] *= (played + 1) / played
     after = build_candidates(players, schedules)
     row = after.loc[(after.season == 2026) & (after.player_display_name == "Joe Burrow")].iloc[0]
     assert row.team_wins + row.team_losses + row.team_ties == games + 1
