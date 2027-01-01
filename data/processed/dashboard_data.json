@@ -6,14 +6,14 @@
       17,
       18
     ],
-    "generated_at_utc": "2027-01-01T11:33:19Z",
+    "generated_at_utc": "2027-01-01T11:57:13Z",
     "model_name": "Vote-share choice model (multinomial logit)",
     "training_seasons": "1999-2025 (27 seasons)",
     "data_sources": [
       {
         "name": "nflverse (nflreadpy)",
         "status": "live",
-        "pulled_at": "2027-01-01T11:33:19Z",
+        "pulled_at": "2027-01-01T11:57:13Z",
         "note": "1999-2026 regular season stats and schedules through Week 16 (live pull)."
       },
       {
@@ -37,13 +37,13 @@
       {
         "name": "Media buzz",
         "status": "live",
-        "pulled_at": "2027-01-01T11:33:15+00:00",
-        "note": "111 headlines from one Google News search for \"NFL MVP\" over seven days. Buzz is the share that name a player."
+        "pulled_at": "2027-01-01T11:57:07+00:00",
+        "note": "112 headlines from one Google News search for \"NFL MVP\" over seven days. Buzz is the share that name a player."
       },
       {
         "name": "Prediction market",
         "status": "live",
-        "pulled_at": "2027-01-01T11:33:16+00:00",
+        "pulled_at": "2027-01-01T11:57:10+00:00",
         "note": "Polymarket prices, shown for comparison only and never used in a prediction."
       }
     ]
@@ -63,9 +63,11 @@
       "mvp_prob_position_blind": 0.20089930559505126,
       "mvp_prob_today": 0.3127472031929693,
       "mvp_prob_with_execs": 0.15584068339720186,
+      "mvp_prob_position_blind_with_execs": 0.10044965279752563,
+      "exec_share": 0.0,
       "model_score": 9.109011457269968,
       "market_implied_prob": 0.042,
-      "buzz": 0.11374713836130468,
+      "buzz": 0.11243925277726079,
       "headlines": 10,
       "name": "Joe Burrow",
       "stats": {
@@ -208,10 +210,12 @@
       "mvp_prob_position_blind": 0.35841796920253854,
       "mvp_prob_today": 0.28167974743497987,
       "mvp_prob_with_execs": 0.3205786493717738,
+      "mvp_prob_position_blind_with_execs": 0.34920898460126926,
+      "exec_share": 0.34,
       "model_score": 9.004387028799623,
       "market_implied_prob": 0.6195,
-      "buzz": 0.5479798074095443,
-      "headlines": 49,
+      "buzz": 0.5531772189849277,
+      "headlines": 50,
       "name": "Brock Purdy",
       "stats": {
         "passing_yards": 3682,
@@ -353,9 +357,11 @@
       "mvp_prob_position_blind": 0.05601083269471468,
       "mvp_prob_today": 0.13780905859238782,
       "mvp_prob_with_execs": 0.2698482926318393,
+      "mvp_prob_position_blind_with_execs": 0.21800541634735734,
+      "exec_share": 0.38,
       "model_score": 8.289485344255484,
       "market_implied_prob": 0.1865,
-      "buzz": 0.3730921110566473,
+      "buzz": 0.36880222912553856,
       "headlines": 34,
       "name": "Josh Allen",
       "stats": {
@@ -500,9 +506,11 @@
       "mvp_prob_position_blind": 0.2003174036735865,
       "mvp_prob_today": 0.07093671224800549,
       "mvp_prob_with_execs": 0.12608117093077786,
+      "mvp_prob_position_blind_with_execs": 0.20015870183679324,
+      "exec_share": 0.2,
       "model_score": 7.62540435333146,
       "market_implied_prob": 0.135,
-      "buzz": 0.43962389078155184,
+      "buzz": 0.4345690141715741,
       "headlines": 37,
       "name": "Jaxon Smith-Njigba",
       "stats": {
@@ -643,9 +651,11 @@
       "mvp_prob_position_blind": 0.05899717005775869,
       "mvp_prob_today": 0.06178560523581644,
       "mvp_prob_with_execs": 0.06589350374650568,
+      "mvp_prob_position_blind_with_execs": 0.06949858502887934,
+      "exec_share": 0.08,
       "model_score": 7.487286662936947,
       "market_implied_prob": 0.0255,
-      "buzz": 0.0914157543777029,
+      "buzz": 0.09036463916700352,
       "headlines": 7,
       "name": "Jahmyr Gibbs",
       "stats": {
@@ -791,6 +801,8 @@
       "mvp_prob_position_blind": 0.009884712803673408,
       "mvp_prob_today": 0.06479635755117903,
       "mvp_prob_with_execs": 0.024774922198140304,
+      "mvp_prob_position_blind_with_execs": 0.004942356401836704,
+      "exec_share": 0.0,
       "model_score": 7.534865641739728,
       "market_implied_prob": 0.0005,
       "buzz": 0.0,
@@ -932,6 +944,8 @@
       "mvp_prob_position_blind": 0.0459161526200593,
       "mvp_prob_today": 0.01596920998037814,
       "mvp_prob_with_execs": 0.007578620582771965,
+      "mvp_prob_position_blind_with_execs": 0.02295807631002965,
+      "exec_share": 0.0,
       "model_score": 6.1342787426139145,
       "market_implied_prob": 0.0005,
       "buzz": 0.0,
@@ -1073,6 +1087,8 @@
       "mvp_prob_position_blind": 0.0032106008873800424,
       "mvp_prob_today": 0.01249848029273623,
       "mvp_prob_with_execs": 0.007199514532361725,
+      "mvp_prob_position_blind_with_execs": 0.0016053004436900212,
+      "exec_share": 0.0,
       "model_score": 5.889223310927451,
       "market_implied_prob": null,
       "buzz": 0.0,
@@ -1214,6 +1230,8 @@
       "mvp_prob_position_blind": 0.007193814281057651,
       "mvp_prob_today": 0.010928048116938552,
       "mvp_prob_with_execs": 0.005272584781437595,
+      "mvp_prob_position_blind_with_execs": 0.0035969071405288254,
+      "exec_share": 0.0,
       "model_score": 5.754948956497419,
       "market_implied_prob": 0.0085,
       "buzz": 0.0,
@@ -1355,6 +1373,8 @@
       "mvp_prob_position_blind": 0.001096283683292578,
       "mvp_prob_today": 0.00457100718490945,
       "mvp_prob_with_execs": 0.002755373606985885,
+      "mvp_prob_position_blind_with_execs": 0.000548141841646289,
+      "exec_share": 0.0,
       "model_score": 4.883349821786004,
       "market_implied_prob": 0.0005,
       "buzz": 0.0,
@@ -1496,6 +1516,8 @@
       "mvp_prob_position_blind": 0.013032262703867207,
       "mvp_prob_today": 0.005250140802307548,
       "mvp_prob_with_execs": 0.002568720165867663,
+      "mvp_prob_position_blind_with_execs": 0.0065161313519336034,
+      "exec_share": 0.0,
       "model_score": 5.021871146322377,
       "market_implied_prob": null,
       "buzz": 0.0,
@@ -1637,6 +1659,8 @@
       "mvp_prob_position_blind": 0.0013125851072161843,
       "mvp_prob_today": 0.004434310356406868,
       "mvp_prob_with_execs": 0.0024998354866818655,
+      "mvp_prob_position_blind_with_execs": 0.0006562925536080921,
+      "exec_share": 0.0,
       "model_score": 4.852988354014976,
       "market_implied_prob": 0.0005,
       "buzz": 0.0,
@@ -1778,6 +1802,8 @@
       "mvp_prob_position_blind": 0.010128737389651483,
       "mvp_prob_today": 0.003475180320625698,
       "mvp_prob_with_execs": 0.0019592960378371277,
+      "mvp_prob_position_blind_with_execs": 0.005064368694825742,
+      "exec_share": 0.0,
       "model_score": 4.609262619089341,
       "market_implied_prob": null,
       "buzz": 0.0,
@@ -1921,6 +1947,8 @@
       "mvp_prob_position_blind": 0.0014766951189402872,
       "mvp_prob_today": 0.0027456895437780984,
       "mvp_prob_with_execs": 0.0015736447428218692,
+      "mvp_prob_position_blind_with_execs": 0.0007383475594701436,
+      "exec_share": 0.0,
       "model_score": 4.373648493926567,
       "market_implied_prob": 0.0005,
       "buzz": 0.0,
@@ -2062,6 +2090,8 @@
       "mvp_prob_position_blind": 0.005500074253086409,
       "mvp_prob_today": 0.001670473105512818,
       "mvp_prob_with_execs": 0.0011266329905321082,
+      "mvp_prob_position_blind_with_execs": 0.0027500371265432046,
+      "exec_share": 0.0,
       "model_score": 3.8767231336133174,
       "market_implied_prob": null,
       "buzz": 0.0,
@@ -3476,7 +3506,7 @@
         "max_turnovers": 5,
         "best_yards": 472,
         "best_tds": 6,
-        "buzz": 0.11374713836130468,
+        "buzz": 0.11243925277726079,
         "base": {
           "is_qb": 1.0,
           "is_receiver": 0.0,
@@ -3516,7 +3546,7 @@
         "max_turnovers": 10,
         "best_yards": 410,
         "best_tds": 4,
-        "buzz": 0.5479798074095443,
+        "buzz": 0.5531772189849277,
         "base": {
           "is_qb": 1.0,
           "is_receiver": 0.0,
@@ -3556,7 +3586,7 @@
         "max_turnovers": 10,
         "best_yards": 357,
         "best_tds": 5,
-        "buzz": 0.3730921110566473,
+        "buzz": 0.36880222912553856,
         "base": {
           "is_qb": 1.0,
           "is_receiver": 0.0,
@@ -3596,7 +3626,7 @@
         "max_turnovers": 10,
         "best_yards": 171,
         "best_tds": 3,
-        "buzz": 0.43962389078155184,
+        "buzz": 0.4345690141715741,
         "base": {
           "is_qb": 0.0,
           "is_receiver": 1.0,
@@ -3636,7 +3666,7 @@
         "max_turnovers": 10,
         "best_yards": 252,
         "best_tds": 3,
-        "buzz": 0.0914157543777029,
+        "buzz": 0.09036463916700352,
         "base": {
           "is_qb": 0.0,
           "is_receiver": 0.0,
@@ -3786,7 +3816,8 @@
         "blind": 7.736545429137881,
         "prob_aware": 0.3116813667944037,
         "prob_blind": 0.20089930559505126,
-        "buzz": 0.11374713836130468
+        "buzz": 0.11243925277726079,
+        "execs": 0.0
       },
       {
         "name": "Brock Purdy",
@@ -3794,7 +3825,8 @@
         "blind": 8.301093561389708,
         "prob_aware": 0.3011572987435477,
         "prob_blind": 0.35841796920253854,
-        "buzz": 0.5479798074095443
+        "buzz": 0.5531772189849277,
+        "execs": 0.34
       },
       {
         "name": "Josh Allen",
@@ -3802,7 +3834,8 @@
         "blind": 6.329355277379406,
         "prob_aware": 0.15969658526367864,
         "prob_blind": 0.05601083269471468,
-        "buzz": 0.3730921110566473
+        "buzz": 0.36880222912553856,
+        "execs": 0.38
       },
       {
         "name": "Jaxon Smith-Njigba",
@@ -3810,7 +3843,8 @@
         "blind": 8.063701794890846,
         "prob_aware": 0.05216234186155569,
         "prob_blind": 0.2003174036735865,
-        "buzz": 0.43962389078155184
+        "buzz": 0.4345690141715741,
+        "execs": 0.2
       },
       {
         "name": "Jahmyr Gibbs",
@@ -3818,7 +3852,8 @@
         "blind": 6.694792502015693,
         "prob_aware": 0.05178700749301136,
         "prob_blind": 0.05899717005775869,
-        "buzz": 0.0914157543777029
+        "buzz": 0.09036463916700352,
+        "execs": 0.08
       },
       {
         "name": "Jared Goff",
@@ -3826,7 +3861,8 @@
         "blind": 4.963114779653028,
         "prob_aware": 0.04954984439628061,
         "prob_blind": 0.009884712803673408,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Christian McCaffrey",
@@ -3834,7 +3870,8 @@
         "blind": 6.312785294380308,
         "prob_aware": 0.01515724116554393,
         "prob_blind": 0.0459161526200593,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Bryce Young",
@@ -3842,7 +3879,8 @@
         "blind": 3.4584580106737555,
         "prob_aware": 0.01439902906472345,
         "prob_blind": 0.0032106008873800424,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Caleb Williams",
@@ -3850,7 +3888,8 @@
         "blind": 4.479718081446915,
         "prob_aware": 0.01054516956287519,
         "prob_blind": 0.007193814281057651,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Patrick Mahomes",
@@ -3858,7 +3897,8 @@
         "blind": 2.3693130809604783,
         "prob_aware": 0.00551074721397177,
         "prob_blind": 0.001096283683292578,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "James Cook",
@@ -3866,7 +3906,8 @@
         "blind": 5.0118818875372675,
         "prob_aware": 0.005137440331735326,
         "prob_blind": 0.013032262703867207,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Jordan Love",
@@ -3874,7 +3915,8 @@
         "blind": 2.6194914064764316,
         "prob_aware": 0.004999670973363731,
         "prob_blind": 0.0013125851072161843,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Chuba Hubbard",
@@ -3882,7 +3924,8 @@
         "blind": 4.648940922869269,
         "prob_aware": 0.003918592075674255,
         "prob_blind": 0.010128737389651483,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Trevor Lawrence",
@@ -3890,7 +3933,8 @@
         "blind": 2.6999461754663345,
         "prob_aware": 0.0031472894856437385,
         "prob_blind": 0.0014766951189402872,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Kenneth Walker III",
@@ -3898,7 +3942,8 @@
         "blind": 3.904059270097856,
         "prob_aware": 0.0022532659810642164,
         "prob_blind": 0.005500074253086409,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Kirk Cousins",
@@ -3906,7 +3951,8 @@
         "blind": 1.9899240806636478,
         "prob_aware": 0.002099173663391232,
         "prob_blind": 0.0006388501974073841,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Bo Nix",
@@ -3914,7 +3960,8 @@
         "blind": 1.2438849291893908,
         "prob_aware": 0.0012957407572074626,
         "prob_blind": 0.00031993312842099156,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Ja'Marr Chase",
@@ -3922,7 +3969,8 @@
         "blind": 4.627756432810648,
         "prob_aware": 0.0012723755570239683,
         "prob_blind": 0.008700237556837444,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Dak Prescott",
@@ -3930,7 +3978,8 @@
         "blind": 1.2007544982019882,
         "prob_aware": 0.0008375085096947004,
         "prob_blind": 0.0003269954466083454,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "C.J. Stroud",
@@ -3938,7 +3987,8 @@
         "blind": 0.45222588272050196,
         "prob_aware": 0.0007718769069116458,
         "prob_blind": 0.00015933185870388455,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Amon-Ra St. Brown",
@@ -3946,7 +3996,8 @@
         "blind": 4.046314962568242,
         "prob_aware": 0.00043325022110620164,
         "prob_blind": 0.004105062518002151,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Bhayshul Tuten",
@@ -3954,7 +4005,8 @@
         "blind": 2.4729604923913167,
         "prob_aware": 0.00034037315286225583,
         "prob_blind": 0.001138262122331799,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Sam Darnold",
@@ -3962,7 +4014,8 @@
         "blind": 1.0629242667255374,
         "prob_aware": 0.0002862394224486383,
         "prob_blind": 0.0002365830873249121,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "D'Andre Swift",
@@ -3970,7 +4023,8 @@
         "blind": 2.645016138320585,
         "prob_aware": 0.000255371028368045,
         "prob_blind": 0.001225709312618234,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Drake Maye",
@@ -3978,7 +4032,8 @@
         "blind": 1.7048403793288094,
         "prob_aware": 0.00016636870021795593,
         "prob_blind": 0.0007082966746248386,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Jayden Daniels",
@@ -3986,7 +4041,8 @@
         "blind": -0.13980403092123783,
         "prob_aware": 0.00015855665569491334,
         "prob_blind": 7.207589733207135e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Matthew Stafford",
@@ -3994,7 +4050,8 @@
         "blind": -0.7584946668954624,
         "prob_aware": 0.00012953539546581405,
         "prob_blind": 4.4197890819438794e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Jameson Williams",
@@ -4002,7 +4059,8 @@
         "blind": 3.4147043602328884,
         "prob_aware": 0.00011620584139034835,
         "prob_blind": 0.002258678320756393,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Geno Smith",
@@ -4010,7 +4068,8 @@
         "blind": -0.12801114866886842,
         "prob_aware": 9.595114540328863e-05,
         "prob_blind": 6.379566669093374e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Aaron Rodgers",
@@ -4018,7 +4077,8 @@
         "blind": -1.7749153229791264,
         "prob_aware": 8.275064419211197e-05,
         "prob_blind": 1.7213619365420858e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Tee Higgins",
@@ -4026,7 +4086,8 @@
         "blind": 3.298525449659028,
         "prob_aware": 7.546784118030276e-05,
         "prob_blind": 0.0024033112261973195,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Blake Corum",
@@ -4034,7 +4095,8 @@
         "blind": 1.4592018423921271,
         "prob_aware": 6.673988925593928e-05,
         "prob_blind": 0.00035481755472181796,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Christian Watson",
@@ -4042,7 +4104,8 @@
         "blind": 2.1407479347022247,
         "prob_aware": 5.174647168920391e-05,
         "prob_blind": 0.0008354691465188509,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Deshaun Watson",
@@ -4050,7 +4113,8 @@
         "blind": -2.127278142347464,
         "prob_aware": 4.307663152911306e-05,
         "prob_blind": 1.0865754526581247e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Matthew Golden",
@@ -4058,7 +4122,8 @@
         "blind": 1.5039693491117934,
         "prob_aware": 4.0480554327777235e-05,
         "prob_blind": 0.0004107260262197,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Javonte Williams",
@@ -4066,7 +4131,8 @@
         "blind": 0.3342338030609141,
         "prob_aware": 3.0760267216813886e-05,
         "prob_blind": 0.00012062643913063394,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "J.J. McCarthy",
@@ -4074,7 +4140,8 @@
         "blind": -2.7100762740702415,
         "prob_aware": 2.8837606571689695e-05,
         "prob_blind": 6.081438872857821e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Tetairoa McMillan",
@@ -4082,7 +4149,8 @@
         "blind": 1.3559432496791326,
         "prob_aware": 2.829430536834622e-05,
         "prob_blind": 0.0004494284239151596,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Cam Ward",
@@ -4090,7 +4158,8 @@
         "blind": -2.538119391914177,
         "prob_aware": 2.1978837263739488e-05,
         "prob_blind": 7.212017374792093e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Khalil Shakir",
@@ -4098,7 +4167,8 @@
         "blind": 1.8182768564489387,
         "prob_aware": 2.1066841144451527e-05,
         "prob_blind": 0.0006081383724394732,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Rome Odunze",
@@ -4106,7 +4176,8 @@
         "blind": 2.1906370664293053,
         "prob_aware": 1.5964241090903394e-05,
         "prob_blind": 0.0007686956371122591,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Aaron Jones",
@@ -4114,7 +4185,8 @@
         "blind": -0.17729920897767978,
         "prob_aware": 1.4975551604929234e-05,
         "prob_blind": 6.903864659184402e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Jacoby Brissett",
@@ -4122,7 +4194,8 @@
         "blind": -3.073423373834191,
         "prob_aware": 1.4961846870470634e-05,
         "prob_blind": 3.954881226605442e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Bucky Irving",
@@ -4130,7 +4203,8 @@
         "blind": -0.6863214207651465,
         "prob_aware": 1.3341834117384632e-05,
         "prob_blind": 5.457761147308764e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Tyler Shough",
@@ -4138,7 +4212,8 @@
         "blind": -3.371195147053057,
         "prob_aware": 9.615533754694814e-06,
         "prob_blind": 3.907522088977838e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "CeeDee Lamb",
@@ -4146,7 +4221,8 @@
         "blind": -0.4384505224485632,
         "prob_aware": 8.20713270402882e-06,
         "prob_blind": 6.237541121755014e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Jaylen Warren",
@@ -4154,7 +4230,8 @@
         "blind": -1.5280845832665433,
         "prob_aware": 8.082747413541725e-06,
         "prob_blind": 2.1996427693404212e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Rhamondre Stevenson",
@@ -4162,7 +4239,8 @@
         "blind": -1.1111071457688027,
         "prob_aware": 7.152055057457998e-06,
         "prob_blind": 3.772351191944118e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Kyren Williams",
@@ -4170,7 +4248,8 @@
         "blind": -0.8712358607348794,
         "prob_aware": 6.788457434468033e-06,
         "prob_blind": 3.823174002111452e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Bijan Robinson",
@@ -4178,7 +4257,8 @@
         "blind": -2.28699345372323,
         "prob_aware": 6.259611416285144e-06,
         "prob_blind": 1.0444761150931646e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Ashton Jeanty",
@@ -4186,7 +4266,8 @@
         "blind": -1.847993459195516,
         "prob_aware": 5.882896829929322e-06,
         "prob_blind": 1.3844053748213958e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Baker Mayfield",
@@ -4194,7 +4275,8 @@
         "blind": -3.412979283183448,
         "prob_aware": 5.203823000129138e-06,
         "prob_blind": 3.3713597200143064e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Chase Brown",
@@ -4202,7 +4284,8 @@
         "blind": -1.403361062900097,
         "prob_aware": 5.08725898954983e-06,
         "prob_blind": 2.2902620381461343e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Justin Jefferson",
@@ -4210,7 +4293,8 @@
         "blind": -0.5076556902039202,
         "prob_aware": 4.441356950585062e-06,
         "prob_blind": 5.9603473641023685e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Tony Pollard",
@@ -4218,7 +4302,8 @@
         "blind": -2.5786148687022648,
         "prob_aware": 3.571821824048648e-06,
         "prob_blind": 7.082237532239042e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Luther Burden III",
@@ -4226,7 +4311,8 @@
         "blind": -0.13397946986142206,
         "prob_aware": 3.260841508066185e-06,
         "prob_blind": 7.602784364475639e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Derrick Henry",
@@ -4234,7 +4320,8 @@
         "blind": -2.060018435475869,
         "prob_aware": 2.809400105876474e-06,
         "prob_blind": 1.167085136129465e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Cam Skattebo",
@@ -4242,7 +4329,8 @@
         "blind": -2.2466917282604797,
         "prob_aware": 2.2543573078654053e-06,
         "prob_blind": 1.2486270402459594e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "George Pickens",
@@ -4250,7 +4338,8 @@
         "blind": -0.9813661230348582,
         "prob_aware": 2.013696269068608e-06,
         "prob_blind": 3.856957585968474e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Chris Olave",
@@ -4258,7 +4347,8 @@
         "blind": -1.6153341213775678,
         "prob_aware": 1.6454994439915575e-06,
         "prob_blind": 2.036631549382187e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Braelon Allen",
@@ -4266,7 +4356,8 @@
         "blind": -2.4862730490086573,
         "prob_aware": 1.544041631042271e-06,
         "prob_blind": 6.553152646215152e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Justin Herbert",
@@ -4274,7 +4365,8 @@
         "blind": -5.922103301474049,
         "prob_aware": 9.591825444239805e-07,
         "prob_blind": 2.4145737952048953e-07,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Malik Nabers",
@@ -4282,7 +4374,8 @@
         "blind": -2.121930306634178,
         "prob_aware": 8.037352353984036e-07,
         "prob_blind": 1.3281254135170722e-05,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Jonathan Taylor",
@@ -4290,7 +4383,8 @@
         "blind": -3.4451012567281603,
         "prob_aware": 7.966591630005251e-07,
         "prob_blind": 3.092603414495682e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Tyler Allgeier",
@@ -4298,7 +4392,8 @@
         "blind": -3.4461395437479414,
         "prob_aware": 5.373013743062769e-07,
         "prob_blind": 3.168950711186729e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Michael Penix Jr.",
@@ -4306,7 +4401,8 @@
         "blind": -7.392959459812553,
         "prob_aware": 3.0395610471894074e-07,
         "prob_blind": 6.192989888906338e-08,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Justice Hill",
@@ -4314,7 +4410,8 @@
         "blind": -3.641246129799189,
         "prob_aware": 2.5114755076819353e-07,
         "prob_blind": 2.26902672753877e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Brock Bowers",
@@ -4322,7 +4419,8 @@
         "blind": -2.579120305303163,
         "prob_aware": 1.37364409310358e-07,
         "prob_blind": 8.511273837391289e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Drake London",
@@ -4330,7 +4428,8 @@
         "blind": -3.8072546346758758,
         "prob_aware": 1.1711883756928168e-07,
         "prob_blind": 2.232232214168038e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Zay Flowers",
@@ -4338,7 +4437,8 @@
         "blind": -3.8607898127418077,
         "prob_aware": 1.0966204528987924e-07,
         "prob_blind": 2.052157709608397e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Trey McBride",
@@ -4346,7 +4446,8 @@
         "blind": -3.8069622866089516,
         "prob_aware": 8.693293548526494e-08,
         "prob_blind": 2.216301737624149e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Garrett Wilson",
@@ -4354,7 +4455,8 @@
         "blind": -3.7529469775341755,
         "prob_aware": 7.217997100819076e-08,
         "prob_blind": 2.2123086315733567e-06,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Daniel Jones",
@@ -4362,7 +4464,8 @@
         "blind": -9.357759191976562,
         "prob_aware": 5.4943788905282573e-08,
         "prob_blind": 7.864001896497038e-09,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Malik Willis",
@@ -4370,7 +4473,8 @@
         "blind": -8.972572452116554,
         "prob_aware": 4.312461028542459e-08,
         "prob_blind": 1.1298341200282538e-08,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Omarion Hampton",
@@ -4378,7 +4482,8 @@
         "blind": -5.8891597717522455,
         "prob_aware": 3.815815652568099e-08,
         "prob_blind": 2.537406715588237e-07,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       },
       {
         "name": "Carnell Tate",
@@ -4386,61 +4491,62 @@
         "blind": -5.564917032534103,
         "prob_aware": 7.273949644597038e-09,
         "prob_blind": 4.639260260490847e-07,
-        "buzz": 0.0
+        "buzz": 0.0,
+        "execs": 0.0
       }
     ]
   },
   "final_call": {
-    "winner": "Joe Burrow",
+    "winner": "Brock Purdy",
     "simulations": 1000000,
     "candidates": [
       {
-        "name": "Joe Burrow",
-        "leads": 471310,
-        "lead_share": 0.47131,
-        "avg_prob": 0.3116813667944037,
-        "avg_prob_blind": 0.20089930559505126,
-        "market_prob": 0.042
-      },
-      {
         "name": "Brock Purdy",
-        "leads": 452268,
-        "lead_share": 0.452268,
+        "leads": 702649,
+        "lead_share": 0.702649,
         "avg_prob": 0.3011572987435477,
         "avg_prob_blind": 0.35841796920253854,
         "market_prob": 0.6195
       },
       {
         "name": "Josh Allen",
-        "leads": 74977,
-        "lead_share": 0.074977,
+        "leads": 268082,
+        "lead_share": 0.268082,
         "avg_prob": 0.15969658526367864,
         "avg_prob_blind": 0.05601083269471468,
         "market_prob": 0.1865
       },
       {
+        "name": "Joe Burrow",
+        "leads": 29180,
+        "lead_share": 0.02918,
+        "avg_prob": 0.3116813667944037,
+        "avg_prob_blind": 0.20089930559505126,
+        "market_prob": 0.042
+      },
+      {
         "name": "Jaxon Smith-Njigba",
-        "leads": 695,
-        "lead_share": 0.000695,
+        "leads": 89,
+        "lead_share": 8.9e-05,
         "avg_prob": 0.05216234186155569,
         "avg_prob_blind": 0.2003174036735865,
         "market_prob": 0.135
       },
       {
-        "name": "Jahmyr Gibbs",
-        "leads": 556,
-        "lead_share": 0.000556,
-        "avg_prob": 0.05178700749301136,
-        "avg_prob_blind": 0.05899717005775869,
-        "market_prob": 0.0255
-      },
-      {
         "name": "Jared Goff",
-        "leads": 194,
-        "lead_share": 0.000194,
+        "leads": 0,
+        "lead_share": 0.0,
         "avg_prob": 0.04954984439628061,
         "avg_prob_blind": 0.009884712803673408,
         "market_prob": 0.0005
+      },
+      {
+        "name": "Jahmyr Gibbs",
+        "leads": 0,
+        "lead_share": 0.0,
+        "avg_prob": 0.05178700749301136,
+        "avg_prob_blind": 0.05899717005775869,
+        "market_prob": 0.0255
       },
       {
         "name": "Christian McCaffrey",
@@ -4477,262 +4583,262 @@
     ],
     "samples": [
       {
-        "finish": 961464,
-        "winner": "Brock Purdy",
-        "chances": {
-          "Joe Burrow": 0.2437,
-          "Brock Purdy": 0.2474,
-          "Josh Allen": 0.2411,
-          "Jaxon Smith-Njigba": 0.0729,
-          "Jahmyr Gibbs": 0.0912,
-          "Jared Goff": 0.0291,
-          "Christian McCaffrey": 0.012,
-          "Bryce Young": 0.005
-        }
-      },
-      {
-        "finish": 550007,
+        "finish": 389149,
         "winner": "Josh Allen",
         "chances": {
-          "Joe Burrow": 0.209,
-          "Brock Purdy": 0.2661,
-          "Josh Allen": 0.3895,
-          "Jaxon Smith-Njigba": 0.0145,
-          "Jahmyr Gibbs": 0.0131,
-          "Jared Goff": 0.0165,
-          "Christian McCaffrey": 0.0085,
-          "Bryce Young": 0.0289
+          "Joe Burrow": 0.1483,
+          "Brock Purdy": 0.271,
+          "Josh Allen": 0.2876,
+          "Jaxon Smith-Njigba": 0.1661,
+          "Jahmyr Gibbs": 0.0577,
+          "Jared Goff": 0.0219,
+          "Christian McCaffrey": 0.004,
+          "Bryce Young": 0.0144
         }
       },
       {
-        "finish": 550009,
+        "finish": 134507,
         "winner": "Brock Purdy",
         "chances": {
-          "Joe Burrow": 0.3209,
-          "Brock Purdy": 0.3676,
-          "Josh Allen": 0.1302,
-          "Jaxon Smith-Njigba": 0.0569,
-          "Jahmyr Gibbs": 0.0362,
-          "Jared Goff": 0.0422,
-          "Christian McCaffrey": 0.0148,
-          "Bryce Young": 0.0032
+          "Joe Burrow": 0.1046,
+          "Brock Purdy": 0.346,
+          "Josh Allen": 0.2829,
+          "Jaxon Smith-Njigba": 0.1289,
+          "Jahmyr Gibbs": 0.0671,
+          "Jared Goff": 0.0425,
+          "Christian McCaffrey": 0.0038,
+          "Bryce Young": 0.003
         }
       },
       {
-        "finish": 505597,
+        "finish": 479222,
+        "winner": "Josh Allen",
+        "chances": {
+          "Joe Burrow": 0.2216,
+          "Brock Purdy": 0.2378,
+          "Josh Allen": 0.2633,
+          "Jaxon Smith-Njigba": 0.1298,
+          "Jahmyr Gibbs": 0.0722,
+          "Jared Goff": 0.0314,
+          "Christian McCaffrey": 0.0054,
+          "Bryce Young": 0.0119
+        }
+      },
+      {
+        "finish": 290003,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Joe Burrow": 0.1767,
+          "Brock Purdy": 0.272,
+          "Josh Allen": 0.271,
+          "Jaxon Smith-Njigba": 0.115,
+          "Jahmyr Gibbs": 0.0744,
+          "Jared Goff": 0.0354,
+          "Christian McCaffrey": 0.0063,
+          "Bryce Young": 0.0188
+        }
+      },
+      {
+        "finish": 349351,
         "winner": "Joe Burrow",
         "chances": {
-          "Joe Burrow": 0.3179,
-          "Brock Purdy": 0.1017,
-          "Josh Allen": 0.2211,
-          "Jaxon Smith-Njigba": 0.0718,
-          "Jahmyr Gibbs": 0.0152,
-          "Jared Goff": 0.0679,
-          "Christian McCaffrey": 0.0696,
-          "Bryce Young": 0.0549
+          "Joe Burrow": 0.2765,
+          "Brock Purdy": 0.2492,
+          "Josh Allen": 0.2387,
+          "Jaxon Smith-Njigba": 0.1182,
+          "Jahmyr Gibbs": 0.0577,
+          "Jared Goff": 0.024,
+          "Christian McCaffrey": 0.0095,
+          "Bryce Young": 0.0043
         }
       },
       {
-        "finish": 630024,
+        "finish": 545596,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Joe Burrow": 0.1246,
+          "Brock Purdy": 0.3459,
+          "Josh Allen": 0.2878,
+          "Jaxon Smith-Njigba": 0.1299,
+          "Jahmyr Gibbs": 0.0576,
+          "Jared Goff": 0.0083,
+          "Christian McCaffrey": 0.0047,
+          "Bryce Young": 0.0072
+        }
+      },
+      {
+        "finish": 184319,
+        "winner": "Jaxon Smith-Njigba",
+        "chances": {
+          "Joe Burrow": 0.1068,
+          "Brock Purdy": 0.2573,
+          "Josh Allen": 0.2494,
+          "Jaxon Smith-Njigba": 0.261,
+          "Jahmyr Gibbs": 0.0542,
+          "Jared Goff": 0.0152,
+          "Christian McCaffrey": 0.003,
+          "Bryce Young": 0.01
+        }
+      },
+      {
+        "finish": 691651,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Joe Burrow": 0.1693,
+          "Brock Purdy": 0.2536,
+          "Josh Allen": 0.2444,
+          "Jaxon Smith-Njigba": 0.1514,
+          "Jahmyr Gibbs": 0.1165,
+          "Jared Goff": 0.0183,
+          "Christian McCaffrey": 0.0039,
+          "Bryce Young": 0.0078
+        }
+      },
+      {
+        "finish": 662747,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Joe Burrow": 0.1733,
+          "Brock Purdy": 0.3042,
+          "Josh Allen": 0.2402,
+          "Jaxon Smith-Njigba": 0.155,
+          "Jahmyr Gibbs": 0.0583,
+          "Jared Goff": 0.0158,
+          "Christian McCaffrey": 0.0088,
+          "Bryce Young": 0.0147
+        }
+      },
+      {
+        "finish": 619486,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Joe Burrow": 0.072,
+          "Brock Purdy": 0.4388,
+          "Josh Allen": 0.2763,
+          "Jaxon Smith-Njigba": 0.1183,
+          "Jahmyr Gibbs": 0.0505,
+          "Jared Goff": 0.0171,
+          "Christian McCaffrey": 0.007,
+          "Bryce Young": 0.0052
+        }
+      },
+      {
+        "finish": 259424,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Joe Burrow": 0.1505,
+          "Brock Purdy": 0.3238,
+          "Josh Allen": 0.3223,
+          "Jaxon Smith-Njigba": 0.1244,
+          "Jahmyr Gibbs": 0.0472,
+          "Jared Goff": 0.008,
+          "Christian McCaffrey": 0.0104,
+          "Bryce Young": 0.0027
+        }
+      },
+      {
+        "finish": 891137,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Joe Burrow": 0.1255,
+          "Brock Purdy": 0.2977,
+          "Josh Allen": 0.2936,
+          "Jaxon Smith-Njigba": 0.1442,
+          "Jahmyr Gibbs": 0.059,
+          "Jared Goff": 0.0277,
+          "Christian McCaffrey": 0.0202,
+          "Bryce Young": 0.0068
+        }
+      },
+      {
+        "finish": 915064,
         "winner": "Josh Allen",
         "chances": {
-          "Joe Burrow": 0.2325,
-          "Brock Purdy": 0.1874,
-          "Josh Allen": 0.2855,
-          "Jaxon Smith-Njigba": 0.1162,
-          "Jahmyr Gibbs": 0.0477,
-          "Jared Goff": 0.0902,
-          "Christian McCaffrey": 0.0082,
+          "Joe Burrow": 0.0988,
+          "Brock Purdy": 0.2755,
+          "Josh Allen": 0.3967,
+          "Jaxon Smith-Njigba": 0.1159,
+          "Jahmyr Gibbs": 0.0575,
+          "Jared Goff": 0.0165,
+          "Christian McCaffrey": 0.0032,
+          "Bryce Young": 0.0109
+        }
+      },
+      {
+        "finish": 453619,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Joe Burrow": 0.1945,
+          "Brock Purdy": 0.3268,
+          "Josh Allen": 0.2625,
+          "Jaxon Smith-Njigba": 0.1166,
+          "Jahmyr Gibbs": 0.0536,
+          "Jared Goff": 0.0151,
+          "Christian McCaffrey": 0.0067,
+          "Bryce Young": 0.0022
+        }
+      },
+      {
+        "finish": 510001,
+        "winner": "Brock Purdy",
+        "chances": {
+          "Joe Burrow": 0.0998,
+          "Brock Purdy": 0.3701,
+          "Josh Allen": 0.2572,
+          "Jaxon Smith-Njigba": 0.1327,
+          "Jahmyr Gibbs": 0.0771,
+          "Jared Goff": 0.041,
+          "Christian McCaffrey": 0.006,
+          "Bryce Young": 0.003
+        }
+      },
+      {
+        "finish": 626341,
+        "winner": "Josh Allen",
+        "chances": {
+          "Joe Burrow": 0.1241,
+          "Brock Purdy": 0.3265,
+          "Josh Allen": 0.3327,
+          "Jaxon Smith-Njigba": 0.1102,
+          "Jahmyr Gibbs": 0.0612,
+          "Jared Goff": 0.0139,
+          "Christian McCaffrey": 0.0089,
           "Bryce Young": 0.0051
         }
       },
       {
-        "finish": 160002,
-        "winner": "Brock Purdy",
+        "finish": 790003,
+        "winner": "Josh Allen",
         "chances": {
-          "Joe Burrow": 0.2545,
-          "Brock Purdy": 0.3625,
-          "Josh Allen": 0.0599,
-          "Jaxon Smith-Njigba": 0.0463,
-          "Jahmyr Gibbs": 0.1239,
-          "Jared Goff": 0.0915,
-          "Christian McCaffrey": 0.014,
-          "Bryce Young": 0.0168
-        }
-      },
-      {
-        "finish": 910006,
-        "winner": "Joe Burrow",
-        "chances": {
-          "Joe Burrow": 0.3374,
-          "Brock Purdy": 0.2482,
-          "Josh Allen": 0.0493,
-          "Jaxon Smith-Njigba": 0.1019,
-          "Jahmyr Gibbs": 0.0993,
-          "Jared Goff": 0.0933,
-          "Christian McCaffrey": 0.0251,
-          "Bryce Young": 0.0093
-        }
-      },
-      {
-        "finish": 928061,
-        "winner": "Joe Burrow",
-        "chances": {
-          "Joe Burrow": 0.2968,
-          "Brock Purdy": 0.2607,
-          "Josh Allen": 0.2029,
-          "Jaxon Smith-Njigba": 0.0705,
-          "Jahmyr Gibbs": 0.0333,
-          "Jared Goff": 0.0326,
-          "Christian McCaffrey": 0.0098,
+          "Joe Burrow": 0.2309,
+          "Brock Purdy": 0.2015,
+          "Josh Allen": 0.3094,
+          "Jaxon Smith-Njigba": 0.1121,
+          "Jahmyr Gibbs": 0.0566,
+          "Jared Goff": 0.0161,
+          "Christian McCaffrey": 0.0064,
           "Bryce Young": 0.0127
         }
       },
       {
-        "finish": 797265,
-        "winner": "Joe Burrow",
-        "chances": {
-          "Joe Burrow": 0.3135,
-          "Brock Purdy": 0.289,
-          "Josh Allen": 0.1673,
-          "Jaxon Smith-Njigba": 0.0795,
-          "Jahmyr Gibbs": 0.0213,
-          "Jared Goff": 0.0314,
-          "Christian McCaffrey": 0.0097,
-          "Bryce Young": 0.0326
-        }
-      },
-      {
-        "finish": 73846,
-        "winner": "Jahmyr Gibbs",
-        "chances": {
-          "Joe Burrow": 0.2134,
-          "Brock Purdy": 0.1445,
-          "Josh Allen": 0.1914,
-          "Jaxon Smith-Njigba": 0.0601,
-          "Jahmyr Gibbs": 0.2406,
-          "Jared Goff": 0.0686,
-          "Christian McCaffrey": 0.0103,
-          "Bryce Young": 0.0153
-        }
-      },
-      {
-        "finish": 924692,
-        "winner": "Jared Goff",
-        "chances": {
-          "Joe Burrow": 0.2073,
-          "Brock Purdy": 0.2182,
-          "Josh Allen": 0.1179,
-          "Jaxon Smith-Njigba": 0.0534,
-          "Jahmyr Gibbs": 0.067,
-          "Jared Goff": 0.2545,
-          "Christian McCaffrey": 0.0092,
-          "Bryce Young": 0.0104
-        }
-      },
-      {
-        "finish": 900001,
+        "finish": 280001,
         "winner": "Brock Purdy",
         "chances": {
-          "Joe Burrow": 0.1198,
-          "Brock Purdy": 0.4068,
-          "Josh Allen": 0.2697,
-          "Jaxon Smith-Njigba": 0.042,
-          "Jahmyr Gibbs": 0.0326,
-          "Jared Goff": 0.0353,
-          "Christian McCaffrey": 0.0375,
-          "Bryce Young": 0.0106
-        }
-      },
-      {
-        "finish": 760486,
-        "winner": "Joe Burrow",
-        "chances": {
-          "Joe Burrow": 0.3738,
-          "Brock Purdy": 0.2294,
-          "Josh Allen": 0.1777,
-          "Jaxon Smith-Njigba": 0.0656,
-          "Jahmyr Gibbs": 0.0135,
-          "Jared Goff": 0.0468,
-          "Christian McCaffrey": 0.0149,
-          "Bryce Young": 0.0175
-        }
-      },
-      {
-        "finish": 335929,
-        "winner": "Brock Purdy",
-        "chances": {
-          "Joe Burrow": 0.2965,
-          "Brock Purdy": 0.3902,
-          "Josh Allen": 0.1591,
-          "Jaxon Smith-Njigba": 0.0445,
-          "Jahmyr Gibbs": 0.0368,
-          "Jared Goff": 0.0117,
-          "Christian McCaffrey": 0.0145,
-          "Bryce Young": 0.0175
-        }
-      },
-      {
-        "finish": 70001,
-        "winner": "Joe Burrow",
-        "chances": {
-          "Joe Burrow": 0.4058,
-          "Brock Purdy": 0.3172,
-          "Josh Allen": 0.0746,
-          "Jaxon Smith-Njigba": 0.0268,
-          "Jahmyr Gibbs": 0.0373,
-          "Jared Goff": 0.0264,
-          "Christian McCaffrey": 0.0446,
-          "Bryce Young": 0.0128
-        }
-      },
-      {
-        "finish": 786812,
-        "winner": "Joe Burrow",
-        "chances": {
-          "Joe Burrow": 0.4646,
-          "Brock Purdy": 0.279,
-          "Josh Allen": 0.1005,
-          "Jaxon Smith-Njigba": 0.0394,
-          "Jahmyr Gibbs": 0.0258,
-          "Jared Goff": 0.0413,
-          "Christian McCaffrey": 0.021,
-          "Bryce Young": 0.0042
-        }
-      },
-      {
-        "finish": 64355,
-        "winner": "Jaxon Smith-Njigba",
-        "chances": {
-          "Joe Burrow": 0.1871,
-          "Brock Purdy": 0.2016,
-          "Josh Allen": 0.1845,
-          "Jaxon Smith-Njigba": 0.2162,
-          "Jahmyr Gibbs": 0.0699,
-          "Jared Goff": 0.0544,
-          "Christian McCaffrey": 0.0165,
-          "Bryce Young": 0.0081
-        }
-      },
-      {
-        "finish": 170223,
-        "winner": "Brock Purdy",
-        "chances": {
-          "Joe Burrow": 0.3252,
-          "Brock Purdy": 0.3945,
-          "Josh Allen": 0.0937,
-          "Jaxon Smith-Njigba": 0.0331,
-          "Jahmyr Gibbs": 0.0184,
-          "Jared Goff": 0.0746,
-          "Christian McCaffrey": 0.0106,
-          "Bryce Young": 0.0196
+          "Joe Burrow": 0.1923,
+          "Brock Purdy": 0.2569,
+          "Josh Allen": 0.2301,
+          "Jaxon Smith-Njigba": 0.1441,
+          "Jahmyr Gibbs": 0.0771,
+          "Jared Goff": 0.0381,
+          "Christian McCaffrey": 0.0209,
+          "Bryce Young": 0.0075
         }
       }
     ]
   },
   "buzz": {
-    "updated": "2027-01-01T11:33:15+00:00",
-    "headlines": 111,
+    "updated": "2027-01-01T11:57:07+00:00",
+    "headlines": 112,
     "poll": {
       "title": "Tom Pelissero's survey of 25 team executives",
       "published": "2026-12-30",
