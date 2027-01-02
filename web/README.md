@@ -18,3 +18,5 @@ npm run build    # type check and production build
 `python scripts/update.py` writes the data straight to `public/data/dashboard_data.json`. The format is in [`docs/SCHEMA.md`](../docs/SCHEMA.md).
 
 The site follows the device's reduced-motion setting and has its own switch in the menu.
+
+Visits are counted with Vercel Web Analytics. When testing the live site, open it with `?nocount` so the visit stays out of the numbers. That browser is then skipped until it opens `?count`. A fresh browser profile needs `?nocount` again.
