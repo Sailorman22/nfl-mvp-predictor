@@ -9,7 +9,7 @@ It started with one question: can Seahawks receiver Jaxon Smith-Njigba become th
 ## What it does
 - **Ranks the race** from stats and team record. The stats half of each chance is an average over 1,000,000 simulated finishes, so games still to play count for everybody. Betting odds are never used in a prediction.
 - **Adds the league's consensus.** Every chance on the site is half stats model and half a yearly survey of team executives. They don't vote for MVP (a panel of 50 media members does), but their picks show where opinion is heading.
-- **Shows the position bias.** Two models, one that knows who plays quarterback and one that doesn't.
+- **Shows the position bias.** Both models grade players against their own position and count team wins. One also learns voters' habit of picking quarterbacks, and the other leaves it out.
 - **Finds similar seasons** among 2,471 since 1999, matched by position, with MVP and OPOY winners labelled.
 - **Lets you finish the season.** Change stats for several players and pick the remaining games. Playoff seeds follow the NFL's tie-break rules, so impossible finishes never appear.
 - **Makes a final call** from 1,000,000 simulated finishes.

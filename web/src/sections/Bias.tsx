@@ -32,7 +32,7 @@ export function Bias({ data, runners, focus, mode, motion, onMode }: {
         <p>The stats model learned that from the voters, so it keeps a defender on <b>{name}</b>. Turn the bias off and watch him shake it: he fakes the slant, then goes straight.</p>
         <button className="switch" role="switch" aria-checked={on} onClick={() => onMode(on ? "blind" : "aware")}><i />Position bias is {on ? "on" : "off"}</button>
         <p aria-live="polite">{on ? "Covered, he sits" : "Wide open, he's"} {ordinal(place)} at <b>{pct(focus[key])}</b>.</p>
-        <p className="fine">Off is a second model that never learned positions. The executives' half doesn't change, and it all adds up to 100%, so one player's jump costs somebody else.</p>
+        <p className="fine">Off leaves out the voters' habit of picking quarterbacks. It goes by how much a player dominates his own position and how much his team wins. The executives' half doesn't change, and it all adds up to 100%, so one player's jump costs somebody else.</p>
       </div>
       <PlayBoard runners={runners} start={values} options={OPTIONS} onReady={ready} />
     </section>
