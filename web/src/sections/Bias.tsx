@@ -19,7 +19,7 @@ export function Bias({ data, runners, focus, mode, motion, onMode }: {
   useEffect(() => {
     if (last.current === mode) return;
     last.current = mode;
-    board.current?.release(mode === "blind", values, motion ? 1900 : 0);
+    board.current?.release(mode === "blind", values, motion ? 2400 : 0);
   }, [mode, values, motion]);
 
   const place = 1 + data.candidates.filter((c) => c[key] > focus[key]).length;
@@ -29,7 +29,7 @@ export function Bias({ data, runners, focus, mode, motion, onMode }: {
     <section id="bias">
       <div className="copy">
         <h2>{focus.position === "RB" ? "Running backs don't win anymore" : "No receiver has ever won MVP"}</h2>
-        <p>The stats model learned that from the voters, so it keeps a defender on <b>{name}</b>. Turn the bias off and watch him shake it: he sells the slant, then goes.</p>
+        <p>The stats model learned that from the voters, so it keeps a defender on <b>{name}</b>. Turn the bias off and watch him shake it: he fakes the slant, then goes straight.</p>
         <button className="switch" role="switch" aria-checked={on} onClick={() => onMode(on ? "blind" : "aware")}><i />Position bias is {on ? "on" : "off"}</button>
         <p aria-live="polite">{on ? "Covered, he sits" : "Wide open, he's"} {ordinal(place)} at <b>{pct(focus[key])}</b>.</p>
         <p className="fine">Off is a second model that never learned positions. The executives' half doesn't change, and it all adds up to 100%, so one player's jump costs somebody else.</p>
