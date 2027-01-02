@@ -9,7 +9,7 @@
 ## The page
 1. **The race.** Routes draw themselves upfield. Anyone who loses ground later on the page runs a curl.
 2. **The cards.** Pinned up with magnets. Each flips around its magnet to show similar seasons.
-3. **Position bias.** A defender sits on Jaxon Smith-Njigba's slant. Turn the bias off and he runs a sluggo past him.
+3. **Position bias.** A defender sits on Jaxon Smith-Njigba's slant. Turn the bias off and the slant becomes a fake: he runs a sluggo, straight past him.
 4. **The simulator.** Change stats and results, and the routes redraw.
 5. **The final call.** Every simulated finish is a stroke along its winner's route. The winner gets circled.
 6. **What everyone else needs.** Each player's way to first, by his own play or a collapse ahead of him.

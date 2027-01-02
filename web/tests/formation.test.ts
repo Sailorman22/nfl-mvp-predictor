@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { across, curl, lineUp, SELL, sluggoAcross } from "../src/board/formation.ts";
+import { across, curl, fakeAt, lineUp, sluggoAcross } from "../src/board/formation.ts";
 import type { Dashboard } from "../src/types.ts";
 
 const data: Dashboard = JSON.parse(readFileSync(new URL("../public/data/dashboard_data.json", import.meta.url), "utf8"));
@@ -33,11 +33,20 @@ test("every route ends where the player finishes", () => {
 });
 
 test("a sluggo goes straight, slants in, then turns upfield", () => {
-  const at = (yard: number) => sluggoAcross(yard, 7);
-  assert.ok(at(1) < 0.05);
-  assert.ok(at(4) > 0.3 && at(4) < 0.7);
-  assert.ok(at(7 + SELL) > at(7));
-  assert.ok(Math.abs(at(20) - at(30)) < 1e-9);
+  const at = (yard: number) => sluggoAcross(yard, 6);
+  assert.ok(at(2) < 0.05);
+  assert.ok(at(4.5) > 0.3 && at(4.5) < 0.8);
+  assert.ok(Math.abs(at(7) - 1) < 1e-9 && Math.abs(at(30) - 1) < 1e-9);
+});
+
+test("covered he runs a slant, and free he fakes it and goes straight, at any chance", () => {
+  for (const chance of [4, 7, 12.6, 20, 45]) {
+    const star = lineUp(players, { ...chances, [focus]: chance }, focus).find((r) => r.name === focus)!;
+    // Covered, he is still moving sideways most of the way up.
+    assert.ok(sluggoAcross(chance * 0.7, star.sluggo!) < 0.7);
+    // Free, more than half the route is straight, however small the gain.
+    assert.ok(Math.abs(sluggoAcross(chance * 0.45, fakeAt(chance)) - 1) < 1e-9);
+  }
 });
 
 test("a curl turns at the top and ends where he landed", () => {

@@ -3,7 +3,7 @@
 
 import { headshot, lastName } from "../lib/format";
 import { teamColors } from "../lib/teams";
-import { across, curl, SELL, sluggoAcross, type Runner } from "./formation";
+import { across, curl, fakeAt, sluggoAcross, type Runner } from "./formation";
 import { animate, clamp, cross, draw, ease, isPhone, loop, wobble } from "./ink";
 
 const INK = "#15181b";
@@ -40,6 +40,10 @@ interface Piece {
   /** Where he stood when the board was drawn. Dropping below it turns his route into a curl. */
   peak: number;
   back: boolean;
+  /** For the sluggo: the yard where he stops slanting and goes straight. */
+  turn: number;
+  /** Where he is while he runs the play again. Null the rest of the time. */
+  spot: number | null;
   line: SVGPathElement;
   grain: SVGPathElement;
   start: SVGPathElement;
@@ -88,7 +92,7 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     magnet.append(disc, words);
     el.append(magnet);
     return {
-      runner, seed, value: start[runner.name], peak: start[runner.name], back: false, shown: 1, x: 0, magnet, tag, number,
+      runner, seed, value: start[runner.name], peak: start[runner.name], back: false, turn: runner.sluggo ?? 0, spot: null, shown: 1, x: 0, magnet, tag, number,
       line: draw("path", ROUND, ink), grain: draw("path", { ...ROUND, opacity: 0.45 }, ink),
       start: draw("path", { ...ROUND, stroke: INK }, ink),
     };
@@ -115,7 +119,7 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     for (let k = 0; k <= n; k++) {
       const u = (k / n) * p.shown;
       const yard = tip * u;
-      const side = sluggo === undefined ? across(route, u) : sluggoAcross(yard, sluggo);
+      const side = sluggo === undefined ? across(route, u) : sluggoAcross(yard, p.turn);
       points.push([x0 + (p.x - x0) * side * off + wobble(p.seed, u * 1.4), y(yard)]);
     }
     if (back) {
@@ -136,15 +140,16 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     el.append(call);
   }
   let beaten = 0;
+  /** The yard where the defender bites on the fake. */
+  let bite = 0;
   function cover() {
     if (!defender || !call || !star) return;
     const r = phone ? 13 : 24;
-    const spot = star.runner.sluggo!;
     const inside = Math.max(step * 0.5, size / 2 + r + 5);
-    // He jumps the slant: in and downhill, while the receiver goes over the top.
-    const x = star.x + inside + (step * 0.44 - inside) * ease(beaten);
-    const from = y(spot) - size * 0.3;
-    const at = from + (y(Math.min(spot * 0.4, 2.6)) - r - from) * ease(beaten);
+    // He jumps the slant and stays there, while the receiver goes over the top.
+    const x = star.x + inside + (step * (phone ? 0.35 : 0.44) - inside) * ease(beaten);
+    const from = y(star.runner.sluggo!) - size * 0.3;
+    const at = from + (y(bite) - from) * ease(beaten);
     defender.setAttribute("d", cross(x, at, r, 4));
     defender.setAttribute("stroke-width", String(phone ? 5.5 : 8));
     defender.setAttribute("opacity", String(1 - beaten * 0.6));
@@ -153,7 +158,7 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     call.style.color = burned ? "#8b959a" : RED;
     // Clear of the next man's route and starting spot.
     call.style.left = `${burned ? star.x + step * 0.2 - (phone ? 22 : 28) : x - (phone ? 30 : 44)}px`;
-    call.style.top = `${burned ? y(0) + 12 : at + r + 8}px`;
+    call.style.top = `${burned ? y(0) + (phone ? 24 : 12) : at + r + 8}px`;
   }
 
   const ring = draw("path", { ...ROUND, stroke: RED, "stroke-width": 6, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, art);
@@ -190,7 +195,7 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     const pen = canvas?.getContext("2d");
     pen?.clearRect(0, 0, width, height);
     for (const p of cast) {
-      const points = path(p, p.value);
+      const points = path(p, p.spot ?? p.value);
       const first = p === lead && p.value > 0;
       const color = first ? BLUE : INK;
       if (pen && options.strokes) {
@@ -277,9 +282,13 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
 
   const reach = (to: Values) => Math.max(options.yards, ...cast.map((p) => Math.max(to[p.runner.name], options.strokes ? 0 : p.peak) * 1.05));
 
-  function move(to: Values, ms: number, timing: (t: number) => number = (t) => 1 - (1 - t) ** 3, each?: (t: number) => void) {
+  function move(to: Values, ms: number, timing: (t: number) => number = (t) => 1 - (1 - t) ** 3, each?: (t: number) => void, free?: boolean) {
     stop();
+    // Interrupted in the middle of a play, he carries on from where he is.
+    if (star && star.spot !== null) [star.value, star.spot] = [star.spot, null];
     const before = pieces.map((p) => p.value);
+    // Any real gain on his covered chance means he shook the coverage.
+    const turns = star && [star.turn, free ?? to[star.runner.name] - star.runner.sluggo! > 3 ? fakeAt(to[star.runner.name]) : star.runner.sluggo!];
     const zoom = [yards, reach(to)];
     // A yard or two is just a shorter route. More than that, he ran it and came back.
     const comingBack = pieces.map((p) => !options.strokes && p.peak - to[p.runner.name] > 3);
@@ -290,6 +299,7 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
         p.value = before[i] + (to[p.runner.name] - before[i]) * e;
         p.shown = 1;
       });
+      if (star && turns) star.turn = turns[0] + (turns[1] - turns[0]) * e;
       each?.(t);
       if (t === 1) pieces.forEach((p, i) => (p.back = comingBack[i]));
       if (zoom[0] !== zoom[1]) {
@@ -319,19 +329,22 @@ export function createBoard(el: HTMLElement, runners: Runner[], start: Values, o
     release(free, to, ms) {
       if (!star) return move(to, ms);
       const was = beaten;
-      const begin = star.value;
-      const end = to[star.runner.name];
-      const spot = star.runner.sluggo!;
       if (!free) {
-        return move(to, ms * 0.45, ease, (t) => (beaten = was * (1 - ease(t))));
+        return move(to, ms * 0.45, ease, (t) => (beaten = was * (1 - ease(t))), false);
       }
-      // Sell the slant until the defender jumps it, plant, then go.
-      move(to, ms, (t) => ease(clamp((t - 0.36) / 0.64)), (t) => {
-        beaten = Math.max(was, clamp((t - 0.1) / 0.32));
-        const sold = Math.max(begin, Math.min(end, spot + SELL));
-        star.value = t < 0.3 ? begin + (sold - begin) * (1 - (1 - t / 0.3) ** 2)
-          : t < 0.4 ? sold : sold + (end - sold) * ease((t - 0.4) / 0.6);
-      });
+      const begin = star.spot ?? star.value;
+      const slant = star.turn;
+      const end = to[star.runner.name];
+      bite = fakeAt(end);
+      // Run it again from the line: slant until the defender bites, plant, then straight upfield.
+      move(to, ms, (t) => ease(clamp((t - 0.5) / 0.5)), (t) => {
+        beaten = Math.max(was, ease(clamp((t - 0.2) / 0.24)));
+        star.turn = t < 0.2 ? slant : bite;
+        star.spot = t === 1 ? null
+          : t < 0.2 ? begin * (1 - ease(t / 0.2))
+          : t < 0.42 ? bite * ease((t - 0.2) / 0.22)
+          : t < 0.5 ? bite : bite + (end - bite) * ease((t - 0.5) / 0.5);
+      }, true);
     },
     circle(name, ms) {
       circled = name;

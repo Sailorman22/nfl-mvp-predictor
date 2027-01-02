@@ -11,7 +11,7 @@ export interface Runner {
   from: number;
   /** Share of the way upfield, then sideways progress from his start (0) to his finish (1). */
   route: [number, number][];
-  /** Set for the one player on a sluggo: the yard where his slant ends and he turns upfield. */
+  /** Set for the one player on a sluggo: how deep his slant runs while he is covered. */
   sluggo?: number;
 }
 
@@ -69,20 +69,13 @@ export function curl(peak: number, yard: number, side: 1 | -1, width: number, li
   return [...turn, [over, (peak + yard) / 2], [over, yard]];
 }
 
-/** How far past the break he sells the slant before turning upfield, in yards. */
-export const SELL = 0.9;
+/** Once he's free, the slant is only a fake: he plants this far up and the rest is straight. */
+export const fakeAt = (yard: number) => yard * 0.3;
 
-/** The same, for a sluggo: a short stem, a slant inside, then straight up the field. */
+/** The same, for a sluggo: a short stem, a slant inside, then a hard cut straight up the field. */
 export function sluggoAcross(yard: number, breakAt: number): number {
-  const points: [number, number][] = [[0, 0], [breakAt * 0.26, 0], [breakAt, 1], [breakAt + SELL, 1.2], [breakAt + SELL + 1.6, 1.17], [200, 1.17]];
+  const stem = breakAt * 0.35;
   let total = 0;
-  for (let k = -2; k <= 2; k++) {
-    const y = clamp(yard + k * 0.14, 0, 199);
-    let i = 1;
-    while (points[i][0] < y) i++;
-    const [a, x] = points[i - 1];
-    const [b, z] = points[i];
-    total += x + ((z - x) * (y - a)) / Math.max(1e-6, b - a);
-  }
+  for (let k = -2; k <= 2; k++) total += clamp((yard + k * 0.1 - stem) / Math.max(1e-6, breakAt - stem));
   return total / 5;
 }
